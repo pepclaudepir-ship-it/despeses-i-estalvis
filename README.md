@@ -13,4 +13,5 @@ Les dades es guarden només al dispositiu: en aquest repositori no n'hi ha cap.
 
 - `index.html`: l'app.
 - `local.js`: desa les dades al dispositiu i fa les còpies de seguretat.
+- `importa.js`: llegeix extractes de Revolut o del banc (CSV i XLSX) dins del telèfon.
 - `sw.js`: permet obrir-la sense connexió. Si canvies un fitxer, canvia també el valor de `V` perquè els mòbils rebin la versió nova.

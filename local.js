@@ -30,6 +30,7 @@
   };
   const col = {
     onSnapshot(next, error) { listener = next; fire().catch(error); return () => (listener = null); },
+    batch: async ops => { await tx('readwrite', s => { for (const [id, d] of ops) d ? s.put(d, id) : s.delete(id); }); await fire(); },
     doc: id => ({
       set: async d => { await tx('readwrite', s => s.put(d, id)); await fire(); },
       delete: async () => { await tx('readwrite', s => s.delete(id)); await fire(); },
@@ -52,7 +53,7 @@
 
   // Còpia de seguretat
   const valid = d => d && typeof d === 'object' && (
-    (d.k === 's' && Number.isFinite(d.a)) || (d.k === 'l' && Number.isFinite(d.a) && typeof d.c === 'string') ||
+    (d.k === 's' && Number.isFinite(d.a)) || (d.k === 'r' && typeof d.key === 'string' && /^(x$|[die]:)/.test(d.v)) || (d.k === 'l' && Number.isFinite(d.a) && typeof d.c === 'string') ||
     (d.k === 'o' && Number.isFinite(d.a) && typeof d.name === 'string') ||
     (d.k === 'm' && Number.isFinite(d.a) && /^[die]$/.test(d.t) && /^\d{4}-\d\d-\d\d$/.test(d.d)) ||
     (d.k === 'f' && Number.isFinite(d.a) && /^[die]$/.test(d.t) && /^\d{4}-\d\d$/.test(d.from) && d.day >= 1 && d.day <= 31));
