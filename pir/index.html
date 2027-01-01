@@ -8,7 +8,7 @@
 <script src="local.js"></script><script src="support.js"></script>
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--ink:#fff;--line:#ffffff24;--soft:#ffffff12;--est:#2cc4a0;--bad:#ffa39a;--badfill:#ff5b4d;--g:max(18px,3.2vw);
+:root{color-scheme:dark;--ink:#fff;--line:#ffffff24;--soft:#ffffff12;--est:#5aa68c;--bad:#e3aaa3;--badfill:#c9655c;--g:max(18px,3.2vw);
 --sp:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--out:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.42 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:108%;overflow-x:clip;font-variant-numeric:tabular-nums;padding-bottom:130px}
@@ -38,7 +38,7 @@ main{padding-inline:var(--g);max-width:1560px;margin:auto}
 .neg .br svg{fill:url(#br2)}.ent .br svg{animation:wipe .75s .12s cubic-bezier(.6,0,.2,1) both}@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 .ent .br{animation:up .65s .05s var(--out) both}.ent .sm,.ent .h,.ent .tx,.ent .tag,.ent .glass,.ent .in2{animation:up .65s var(--out) both}.ent .h{animation-delay:.12s}.ent .tx,.ent .tag{animation-delay:.2s}.ent .glass,.ent .in2{animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(34px)}}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:clamp(20px,5vw,90px);align-items:center;min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);padding-block:clamp(20px,9vh,110px) 30px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.glass.pn{padding:24px 14px 14px}.pn .head{padding:0 12px;margin-bottom:8px}.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;background:none;padding:9px 12px;font-weight:500;align-items:center}.pr b{font-size:18px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.pr .v{font-size:19px;font-weight:800;text-align:right}.pr .s{color:var(--t2)}.pr .s+.s{text-align:right;font-weight:600}.pr .over{color:var(--bad)!important}.pr .ok{color:#8deaae!important}
+.glass.pn{padding:24px 14px 14px}.pn .head{padding:0 12px;margin-bottom:8px}.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;background:none;padding:9px 12px;font-weight:500;align-items:center}.pr b{font-size:18px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.pr .v{font-size:19px;font-weight:800;text-align:right}.pr .s{color:var(--t2)}.pr .s+.s{text-align:right;font-weight:600}.pr .over{color:var(--bad)!important}.pr .ok{color:#a3cfb2!important}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:18px;flex-wrap:wrap}
 .trio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.tile{border-radius:28px;padding:clamp(20px,2.4vw,32px)}
 .spend{background:var(--y);color:var(--on);display:flex;flex-direction:column}.spend .n,.save .n{font-size:clamp(42px,5vw,76px);font-weight:900;font-stretch:116%;line-height:1.05;letter-spacing:-.05em;white-space:nowrap}.sub{font-weight:650}#sp{display:block;width:100%;height:clamp(110px,13vw,190px);margin-top:16px;touch-action:pan-y;cursor:crosshair;overflow:visible}
@@ -59,7 +59,7 @@ dialog[open]{opacity:1;transform:translateY(var(--dy,0px))}@starting-style{dialo
 .grab{display:flex;align-items:center;justify-content:space-between;padding:16px 14px 6px 24px;touch-action:none}.grab button{width:44px;padding:0;display:grid;place-items:center}
 form{display:grid;gap:16px;padding:6px 20px 20px}form>label{display:grid;gap:6px;font-weight:700;font-size:14px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{min-height:54px}.acts .p{flex:1 0 150px}.acts .del{flex:0 1 auto}#mCb{scroll-margin-top:12px}.acts .del{color:var(--bad)}.err{color:var(--bad);font-weight:700;font-size:15px}.err:empty{display:none}
-#toast{position:fixed;z-index:8;left:50%;bottom:112px;translate:-50% 0;display:flex;align-items:center;gap:4px;background:#fff;color:var(--on);border-radius:16px;padding:4px 8px 4px 20px;width:max-content;max-width:calc(100vw - 24px);min-height:52px;font-weight:700;transition:transform .5s var(--sp),opacity .3s}@starting-style{#toast{transform:translateY(40px) scale(.9);opacity:0}}#toast button{background:none;text-decoration:underline;text-underline-offset:3px}
+#toast{position:fixed;z-index:8;left:50%;bottom:112px;translate:-50% 0;display:flex;align-items:center;gap:4px;background:#fff;color:#111;border-radius:16px;padding:4px 8px 4px 20px;width:max-content;max-width:calc(100vw - 24px);min-height:52px;font-weight:700;transition:transform .5s var(--sp),opacity .3s}@starting-style{#toast{transform:translateY(40px) scale(.9);opacity:0}}#toast button{background:none;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:min(23vh,190px);gap:30px}.trio{grid-template-columns:minmax(0,1fr)}.br{font-size:clamp(56px,17vw,112px)}.br.l{font-size:clamp(40px,12.2vw,84px)}.h{font-size:clamp(33px,10vw,58px)}}
 @media(max-width:640px){.exp .in{padding-left:16px}.tools .rad{width:100%}.rad span{padding:0 2px;font-size:14px;font-stretch:88%}#year{padding-left:44px}.logo{width:84px}#dock button{font-stretch:68%;font-size:12.5px;letter-spacing:0;min-height:56px;padding:0}.pill{padding:0 13px 0 15px;gap:5px}#add .ic{display:none}
 dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:94dvh;opacity:1;transform:translateY(100%)}@starting-style{dialog[open]{opacity:1;transform:translateY(100%)}}.grab{position:relative;padding-top:24px}.grab::before{content:"";position:absolute;top:10px;left:50%;margin-left:-22px;width:44px;height:5px;border-radius:9px;background:#ffffff59}}
@@ -67,9 +67,9 @@ dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:28px 28px 0 0;m
 html{-webkit-text-size-adjust:100%}header{padding-top:calc(10px + env(safe-area-inset-top,0px))}body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(112px + env(safe-area-inset-bottom,0px))}@media(max-width:640px){form{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 /* un color base per secció */
 body{--bg:#0a0a0a;--pop:#1d1d1d;--pan:#171717;--y:#ffffff;--ya:#ffffff30;--on:#0a0a0a;--mut:#bdbdbd;--m2:#b0b0b0;--m3:#949494;--t2:#dedede;--yl:#ffffff;--d2:#a8a8a8;--hd:#101010;--b1:#575757;--b2:#3a3a3a;--b3:#242424;--b4:#6a6a6a;--gl1:#ffffff26;--gl2:#ffffff14;--dk:#262626d9;--k1:#707070;--k2:#5a5a5a;--k3:#4c4c4c;--w1:#ffffff;--w2:#9a9a9a;--w3:#ffffff;--desp:#ffffff}
-body[data-v=simulacres]{--bg:#04201a;--pop:#0a3324;--pan:#08291d;--y:#35d07f;--ya:#35d07f38;--on:#02170d;--mut:#b5d9c5;--m2:#a5cdb7;--m3:#86ad98;--t2:#d6efe0;--yl:#e3f6ea;--d2:#a8c9b6;--hd:#06301f;--b1:#1f9a5c;--b2:#13774a;--b3:#0a4a2e;--b4:#23a865;--gl1:#4fe09a33;--gl2:#1a9a5c2e;--dk:#07361fc7;--k1:#46b57c;--k2:#369a67;--k3:#2d875a;--w1:#9cf0c2;--w2:#35c97d;--w3:#d6ffe6;--desp:#e3f6ea}
-body[data-v=errors]{--bg:#260708;--pop:#42100f;--pan:#350c0d;--y:#ff5f55;--ya:#ff5f5538;--on:#2a0403;--mut:#ecc2bd;--m2:#e2b3ad;--m3:#c48f89;--t2:#f8dedb;--yl:#ffb3ab;--d2:#e08c84;--hd:#420d0d;--b1:#c8362f;--b2:#99231f;--b3:#661414;--b4:#d8403a;--gl1:#ff7a7033;--gl2:#b02a242e;--dk:#4a100fc7;--k1:#d4625a;--k2:#ba4c45;--k3:#a3403a;--w1:#ffb9b2;--w2:#f0564d;--w3:#ffe0dc;--desp:#ff5f55}
-body[data-v=prelectura]{--bg:#06163a;--pop:#0b2152;--pan:#0a2050;--y:#12a0ff;--ya:#12a0ff38;--on:#03102b;--mut:#b4c6e8;--m2:#a9bde2;--m3:#8ea6d3;--t2:#d5e2f8;--yl:#6cc3ff;--d2:#7cb4ee;--hd:#08205a;--b1:#2f6fe0;--b2:#1b56c4;--b3:#0a2a72;--b4:#2b6ae6;--gl1:#4f8dff3d;--gl2:#1a4bb02e;--dk:#0a2358c7;--k1:#5b97dd;--k2:#477fc8;--k3:#3f74ba;--w1:#9cc8ff;--w2:#3f84f5;--w3:#d6e9ff;--desp:#12a0ff}
+body[data-v=simulacres]{--bg:#0c1813;--pop:#1a2c24;--pan:#14241d;--y:#43775c;--ya:#43775c4d;--on:#ffffff;--mut:#b3c5bb;--m2:#a7bab0;--m3:#87998f;--t2:#d3dfd8;--yl:#dfe9e3;--d2:#9fb3a8;--hd:#11211a;--b1:#376350;--b2:#294d3e;--b3:#1a3429;--b4:#42755f;--gl1:#8fc4a826;--gl2:#3f755a26;--dk:#192e25d9;--k1:#5f8f78;--k2:#507c67;--k3:#466e5b;--w1:#b8d6c6;--w2:#5f9479;--w3:#dcebe3;--desp:#dfe9e3}
+body[data-v=errors]{--bg:#1b0f10;--pop:#331f20;--pan:#291819;--y:#9c4a46;--ya:#9c4a464d;--on:#ffffff;--mut:#cfbab7;--m2:#c5aeab;--m3:#a38b88;--t2:#e8dad8;--yl:#dfada7;--d2:#b88a85;--hd:#261415;--b1:#70393a;--b2:#572c2d;--b3:#3a1e1f;--b4:#804344;--gl1:#d69a9526;--gl2:#80464326;--dk:#341d1ed9;--k1:#9a5f5b;--k2:#86504d;--k3:#764644;--w1:#dcb8b4;--w2:#a0615d;--w3:#f0dfdd;--desp:#9c4a46}
+body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--ya:#4a729c4d;--on:#ffffff;--mut:#b3c0d1;--m2:#a7b5c8;--m3:#8796ab;--t2:#d3dce8;--yl:#a9c5e3;--d2:#8ba7c6;--hd:#101d31;--b1:#35547a;--b2:#28435f;--b3:#182a43;--b4:#41648e;--gl1:#8fb0d626;--gl2:#3f628c26;--dk:#182943d9;--k1:#5f7fa3;--k2:#4f6e91;--k3:#456283;--w1:#b5cbe4;--w2:#5f83ab;--w3:#dbe6f2;--desp:#4a729c}
 /* PIR: peces pròpies */
 .logo{font-size:25px;line-height:1;font-weight:900;font-stretch:125%;letter-spacing:-.05em;transform:skewX(-11deg);display:block;width:auto!important}.logo b,#intro b{color:var(--y);font-weight:inherit}
 .pill.cd{min-height:44px;cursor:default;align-items:center;padding:0 16px}
@@ -89,7 +89,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
 #simu p{text-wrap:pretty}#simu [role=radiogroup] button{font-weight:600}#simu aside button[aria-label]{min-height:34px!important;font-weight:700}#simu details summary{color:var(--yl)!important}
 @media(pointer:coarse){#simu .kbdhint{display:none}}
 #simu table td,#simu table th{text-align:right}#simu table td:first-child,#simu table th:first-child{text-align:left}
-#cua{--paper:transparent;--sheet:var(--pan);--ink:#fff;--muted:var(--mut);--line:#ffffff24;--soft:#ffffff12;--accent:var(--y);--accent-ink:var(--on);--accent-bg:var(--ya);--treat:#ffc24b;--treat-bg:#ffc24b2b;--conc:#6fe0c0;--conc-bg:#2cc4a033;--ok:#6fe0c0;--danger:#ffa39a;--danger-bg:#ff5b4d29;--f-display:inherit;--f-ui:inherit;--f-read:inherit;--f-num:inherit}
+#cua{--paper:transparent;--sheet:var(--pan);--ink:#fff;--muted:var(--mut);--line:#ffffff24;--soft:#ffffff12;--accent:var(--y);--accent-ink:var(--on);--accent-bg:var(--ya);--treat:#d9b065;--treat-bg:#d9b0652b;--conc:#93cbb6;--conc-bg:#5aa68c33;--ok:#93cbb6;--danger:#e3aaa3;--danger-bg:#c9655c29;--f-display:inherit;--f-ui:inherit;--f-read:inherit;--f-num:inherit}
 #cua .wrap{display:flex;flex-direction:column;gap:18px}#cua .panel{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:14px}#cua form{padding:0}#cua form.addRow{gap:8px}#cua form.quick{padding:clamp(18px,2.2vw,28px)}
 #cua .eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
 #cua .muted{color:var(--muted)}
@@ -209,12 +209,12 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
 #cua .eyebrow{text-transform:none;letter-spacing:0;font-size:14px}[data-view=inici] .pan .head{flex-wrap:nowrap}#cua .vh .tx{display:block;font-family:inherit;font-size:17px;max-width:46ch}@media(min-width:800px){main .acts .p{flex:0 1 auto;padding-inline:34px}}
 /* Prelectura */
 #pre .h{font-size:clamp(27px,7.9vw,60px);max-width:none}
-#pre .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;text-align:left;background:none;border-radius:18px;padding:13px 10px;font-weight:500}#pre .sub:hover{background:#ffffff12}#pre .sub+.sub{border-top:1px solid #ffffff12}#pre .sub b{font-size:18px;font-weight:700}#pre .sub small{font-size:14px;color:var(--mut)}#pre .sub i{font-style:normal;grid-area:1/2/3/3;text-align:right;font-size:14px;color:var(--mut)}#pre .sub.ok i b{color:#6fe0c0;font-size:16px}
+#pre .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;text-align:left;background:none;border-radius:18px;padding:13px 10px;font-weight:500}#pre .sub:hover{background:#ffffff12}#pre .sub+.sub{border-top:1px solid #ffffff12}#pre .sub b{font-size:18px;font-weight:700}#pre .sub small{font-size:14px;color:var(--mut)}#pre .sub i{font-style:normal;grid-area:1/2/3/3;text-align:right;font-size:14px;color:var(--mut)}#pre .sub.ok i b{color:#93cbb6;font-size:16px}
 #pre .list{padding:10px}#pre .map{background:var(--y);color:var(--on);margin-bottom:14px}#pre .map ol{margin:14px 0 0;padding-left:1.3em;font-size:17px;font-weight:600}#pre .map li{margin:7px 0}#pre .map b{font-weight:900}
 #pre section{margin-bottom:12px}#pre .hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}#pre h3{font-size:21px;line-height:1.15;padding-top:8px}#pre .mk{flex:none;font-size:14px;padding:0 14px}#pre .mk[aria-pressed=true]{background:var(--bad);color:#3a0b06}
 #pre .why{color:var(--mut);font-size:15px;margin-top:4px}#pre ul{margin:12px 0 0;padding-left:1.15em;font-size:17px}#pre li{margin:5px 0}#pre ul ul{margin:3px 0;font-size:16px}#pre .trap{margin-top:12px;color:var(--bad);font-weight:600}#pre .body{position:relative}#pre td,#pre th{text-align:left;vertical-align:top;white-space:normal;border:1px solid #ffffff24;padding:8px 10px;font-size:15px}#pre th{background:#ffffff12}#pre .scroll{margin-top:12px}
 #pre .cov .body:not(.on){cursor:pointer;border-radius:16px;background:#ffffff12;min-height:64px;margin-top:12px;overflow:hidden}#pre .cov .body:not(.on)>*{visibility:hidden}#pre .cov .body:not(.on)::after{content:"Digues-ho de memòria i toca per comprovar";position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);text-align:center;padding:10px}
-#pre .acts{margin:20px 0 26px}#pre .acts [aria-pressed=true]{background:#fff;color:var(--on)}#pre h2{margin:26px 4px 14px}#pre .map h2{margin:0}
+#pre .acts{margin:20px 0 26px}#pre .acts [aria-pressed=true]{background:#fff;color:#111}#pre h2{margin:26px 4px 14px}#pre .map h2{margin:0}
 #dE{width:min(560px,calc(100vw - 24px))}#dE .qq{color:var(--mut);font-size:15px}@media(max-width:640px){#dE{width:100vw}#pre td,#pre th{font-size:14px;padding:7px}}
 </style></head><body data-v="inici">
 <div id="intro" aria-hidden="true"><p><span style="--k:0">P</span><span style="--k:1">I</span><b style="--k:2">R</b></p></div><script>try{if(sessionStorage.introP)document.getElementById("intro").remove();else sessionStorage.introP=1}catch{}</script>
@@ -246,15 +246,15 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
   <div class="card" style="text-align: center; padding: 48px">Carregant el banc de preguntes…</div>
 </sc-if>
 <sc-if value="{{loadErr}}" hint-placeholder-val="{{ false }}">
-  <div class="card" style="border-color: #ff5b4d80; color: #ffa39a">{{loadErrMsg}}</div>
+  <div class="card" style="border-color: #c9655c80; color: #e3aaa3">{{loadErrMsg}}</div>
 </sc-if>
 
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; flex-direction: column; gap: 20px">
     <div class="vh"><p class="sm">{{storageLabel}}</p><div class="br"><span>{{kpiGlobal}}</span><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#brp"></use></svg></div><p class="h"><span>d’encert global</span></p><p class="tx">{{kpiGlobalGoal}}. {{kpiGlobalSub}}.</p><div class="acts" style="margin-top: 22px"><button class="p" onClick="{{quickFull}}">Simulacre de 210</button><button onClick="{{goConfig}}">Tria’n un altre</button></div></div><sc-if value="{{hasPaused}}" hint-placeholder-val="{{ false }}">
-      <div class="card" style="border: 2px solid #ffc24b; background: #ffb65c24; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
-        <div><div class="lbl" style="color: #ffd479">Simulacre en pausa</div><div style="font-size: 16px; font-weight: 600; margin-top: 4px">{{pausedTitle}}</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">{{pausedInfo}}</div></div>
+      <div class="card" style="border: 2px solid #d9b065; background: #d3a56c24; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+        <div><div class="lbl" style="color: #e0c48b">Simulacre en pausa</div><div style="font-size: 16px; font-weight: 600; margin-top: 4px">{{pausedTitle}}</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">{{pausedInfo}}</div></div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn pri" onClick="{{resumeExam}}">Continua</button><button class="btn danger" onClick="{{discardPaused}}">Descarta</button></div>
       </div>
     </sc-if>
@@ -284,7 +284,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px">
           <sc-for list="{{historyRows}}" as="h" hint-placeholder-count="4">
             <div style="{{h.rowStyle}}">
-              <div style="min-width: 0"><div style="font-weight: 500">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #2CC4A0; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="font-size: 12px; color: var(--mut)">{{h.date}}</div></div>
+              <div style="min-width: 0"><div style="font-weight: 500">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="font-size: 12px; color: var(--mut)">{{h.date}}</div></div>
               <div style="text-align: right; max-width: 48%"><div style="{{h.netStyle}}">{{h.net}}</div><div style="{{h.detailStyle}}">{{h.detail}}</div></div>
             </div>
           </sc-for>
@@ -301,8 +301,8 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{m.label}}</span><span style="{{m.tagStyle}}">{{m.tag}}</span></div>
                 <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; align-items: baseline">
                   <div><div class="lbl">% d’encert mitjà</div><div class="serif" style="{{m.pctStyle}}">{{m.pct}}</div></div>
-                  <div><div class="lbl">Encerts mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #6fe0c0">{{m.ok}}</div></div>
-                  <div><div class="lbl">Errors mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #ffa39a">{{m.ko}}</div></div>
+                  <div><div class="lbl">Encerts mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #93cbb6">{{m.ok}}</div></div>
+                  <div><div class="lbl">Errors mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #e3aaa3">{{m.ko}}</div></div>
                 </div>
                 <div style="font-size: 12px; color: var(--m2); margin-top: 6px">{{m.detail}}</div>
               </div>
@@ -405,7 +405,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
     <div style="display: flex; gap: 12px; flex-wrap: wrap">
       <button class="btn pri" onClick="{{startExam}}" disabled="{{cfgDisabled}}">Comença</button>
       <button class="btn" onClick="{{goHome}}">Cancel·la</button>
-      <span style="align-self: center; color: #ffa39a; font-size: 14px">{{cfgError}}</span>
+      <span style="align-self: center; color: #e3aaa3; font-size: 14px">{{cfgError}}</span>
     </div>
   </div>
 </sc-if>
@@ -421,7 +421,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
 
       <div class="card" style="padding: 26px">
         <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline">
-          <div class="serif" style="font-size: 22px; font-weight: 700">Pregunta {{qNum}}<span style="font-size: 14px; font-weight: 500; color: #ffd479">{{qReserve}}</span></div>
+          <div class="serif" style="font-size: 22px; font-weight: 700">Pregunta {{qNum}}<span style="font-size: 14px; font-weight: 500; color: #e0c48b">{{qReserve}}</span></div>
           <button style="{{flagStyle}}" onClick="{{toggleFlag}}" aria-pressed="{{qFlagged}}">{{flagText}}</button>
         </div>
         <p style="font-size: 18px; line-height: 1.5; margin: 14px 0 20px">{{qText}}</p>
@@ -463,7 +463,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
       <div class="lbl">Full de respostes</div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--mut); margin: 8px 0 12px">
         <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--y); border-radius: 3px"></span> resposta</span>
-        <span><span style="display: inline-block; width: 10px; height: 10px; background: #ffc24b; border-radius: 3px"></span> marcada</span>
+        <span><span style="display: inline-block; width: 10px; height: 10px; background: #d9b065; border-radius: 3px"></span> marcada</span>
         <span><span style="display: inline-block; width: 10px; height: 10px; border: 1px solid #ffffff26; border-radius: 3px"></span> en blanc</span>
       </div>
       <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px">
@@ -486,7 +486,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
         </div>
       </sc-if>
       <sc-if value="{{confirmAbandon}}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 12px; padding: 14px; background: #ff5b4d33; border-radius: 10px; font-size: 14px">
+        <div style="margin-top: 12px; padding: 14px; background: #c9655c33; border-radius: 10px; font-size: 14px">
           <div>Si abandones es perdran les respostes. També pots pausar-lo i continuar més tard des del tauler.</div>
           <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap">
             <button class="btn pri" onClick="{{pauseExam}}">Pausa</button>
@@ -516,8 +516,8 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-      <div class="card"><div class="lbl">Encerts</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #6fe0c0">{{rsOk}}</div></div>
-      <div class="card"><div class="lbl">Errors</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #ffa39a">{{rsKo}}</div></div>
+      <div class="card"><div class="lbl">Encerts</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #93cbb6">{{rsOk}}</div></div>
+      <div class="card"><div class="lbl">Errors</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #e3aaa3">{{rsKo}}</div></div>
       <div class="card"><div class="lbl">En blanc</div><div class="serif" style="font-size: 32px; font-weight: 700">{{rsBl}}</div></div>
       <div class="card"><div class="lbl">Punts</div><div class="serif" style="font-size: 32px; font-weight: 700; color: var(--yl)">{{rsNet}}</div></div>
       <div class="card"><div class="lbl">Temps</div><div class="serif" style="font-size: 32px; font-weight: 700">{{rsTime}}</div></div>
@@ -525,8 +525,8 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
     <div class="card">
       <h2 class="serif" style="margin: 0 0 4px; font-size: 22px">Gràfiques de resultats</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--t2); margin: 6px 0 14px">
-        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2cc4a0"></span>Correctes</span>
-        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #ff5b4d"></span>Fallades</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #5aa68c"></span>Correctes</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c9655c"></span>Fallades</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--m3)"></span>Sense contestar</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--yl)"></span>Netes (encerts − errors ÷ 3)</span>
       </div>
@@ -605,7 +605,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
       <p style="margin: 6px 0 0; color: var(--mut)">Barra gran: % d’encert sobre les preguntes respostes (encerts ÷ (encerts + errors); les que són en blanc no compten). A sota, els punts nets (+3 per encert, −1 per error). Barra petita: % de preguntes sense respondre.</p>
     </div>
     <sc-if value="{{hasWeak}}" hint-placeholder-val="{{ false }}">
-      <div style="padding: 12px 14px; background: #ffb65c2b; border-radius: 10px; font-size: 15px; color: #ffe0a8">Àrees per reforçar: <strong>{{weakText}}</strong></div>
+      <div style="padding: 12px 14px; background: #d3a56c2b; border-radius: 10px; font-size: 15px; color: #ffe0a8">Àrees per reforçar: <strong>{{weakText}}</strong></div>
     </sc-if>
     <div class="card" style="padding: 26px">
       <sc-if value="{{noAreaData}}" hint-placeholder-val="{{ false }}">
@@ -615,7 +615,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
       <div style="display: grid; grid-template-columns: 1fr; gap: 4px">
         <sc-for list="{{areaRows}}" as="r" hint-placeholder-count="6">
           <div style="{{r.rowStyle}}">
-            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div style="font-size: 16px; font-weight: 600"><span style="color: var(--m2); font-variant-numeric: tabular-nums; margin-right: 6px">{{r.rank}}</span>{{r.name}}<sc-if value="{{r.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #2CC4A0; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="{{r.pctStyle}}">{{r.pctText}}</div></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div style="font-size: 16px; font-weight: 600"><span style="color: var(--m2); font-variant-numeric: tabular-nums; margin-right: 6px">{{r.rank}}</span>{{r.name}}<sc-if value="{{r.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="{{r.pctStyle}}">{{r.pctText}}</div></div>
             <div style="position: relative; height: 16px; background: #ffffff1f; border-radius: 8px; overflow: hidden"><div style="{{r.bar}}"></div><div style="{{r.mark}}" title="Objectiu d’encert"></div></div>
             <div style="display: flex; gap: 12px; align-items: center"><div style="flex: 1; height: 7px; background: #ffffff1c; border-radius: 4px; overflow: hidden"><div style="{{r.blBar}}"></div></div><div style="font-size: 13px; color: var(--mut); white-space: nowrap">{{r.blText}}</div></div>
             <div style="font-size: 12px; color: var(--m2)">{{r.detail}}</div>
@@ -659,7 +659,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
     <sc-for list="{{histList}}" as="h" hint-placeholder-count="5">
       <div class="card" style="{{h.cardStyle}}">
         <div style="min-width: 0">
-          <div style="font-size: 16px; font-weight: 600">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #2CC4A0; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div>
+          <div style="font-size: 16px; font-weight: 600">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div>
           <div style="font-size: 13px; color: var(--mut); margin-top: 2px">{{h.date}}</div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
@@ -690,8 +690,8 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
     <div class="card">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 class="serif" style="margin: 0 0 4px; font-size: 22px">Encerts i errors per assignatura</h2><span style="font-size: 13px; color: var(--t2)">{{rvScoreLine}}</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--t2); margin: 6px 0 14px">
-        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #2cc4a0"></span>Correctes</span>
-        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #ff5b4d"></span>Fallades</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #5aa68c"></span>Correctes</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c9655c"></span>Fallades</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--m3)"></span>Sense contestar</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--yl)"></span>Netes (encerts − errors ÷ 3)</span>
       </div>
@@ -869,7 +869,7 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
         <sc-if value="{{rpNoConc}}" hint-placeholder-val="{{ false }}"><p style="color: var(--m2); margin: 0">Encara no hi ha conceptes. Escriu-los al camp «Conceptes que confonc» de cada nota, o analitza les notes amb Claude.</p></sc-if>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <sc-for list="{{rpConc}}" as="c" hint-placeholder-count="3">
-            <div style="padding: 12px 14px; border: 1px solid #ffffff26; border-left: 5px solid #ffb65c; border-radius: 10px; background: #ffb65c1c">
+            <div style="padding: 12px 14px; border: 1px solid #ffffff26; border-left: 5px solid #d3a56c; border-radius: 10px; background: #d3a56c1c">
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between"><span style="font-weight: 600; font-size: 16px">{{c.pair}}</span><span style="font-size: 12px; color: var(--m2)">{{c.meta}}</span></div>
               <div style="font-size: 14px; color: var(--t2); margin-top: 4px; line-height: 1.45">{{c.diff}}</div>
             </div>
@@ -887,9 +887,9 @@ body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{
                 <span style="{{r.stStyle}}">{{r.st}}</span>
               </div>
               <p style="font-size: 16px; line-height: 1.45; margin: 10px 0 8px">{{r.q}}</p>
-              <div style="font-size: 14px; line-height: 1.45; color: #6fe0c0"><strong>Correcta:</strong> {{r.correct}}</div>
-              <sc-if value="{{r.showUser}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; line-height: 1.45; color: #ffa39a; margin-top: 2px"><strong>La teva resposta:</strong> {{r.user}}</div></sc-if>
-              <sc-if value="{{r.hasConc}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; margin-top: 6px; color: #ffd479"><strong>Confons:</strong> {{r.conc}}</div></sc-if>
+              <div style="font-size: 14px; line-height: 1.45; color: #93cbb6"><strong>Correcta:</strong> {{r.correct}}</div>
+              <sc-if value="{{r.showUser}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; line-height: 1.45; color: #e3aaa3; margin-top: 2px"><strong>La teva resposta:</strong> {{r.user}}</div></sc-if>
+              <sc-if value="{{r.hasConc}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; margin-top: 6px; color: #e0c48b"><strong>Confons:</strong> {{r.conc}}</div></sc-if>
               <sc-if value="{{r.hasText}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; margin-top: 6px; color: var(--t2); white-space: pre-wrap"><strong>La teva nota:</strong> {{r.text}}</div></sc-if>
               <sc-if value="{{r.hasKey}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; padding: 12px; background: #ffffff12; border-radius: 8px; font-size: 14px; line-height: 1.5"><strong>Per repassar.</strong> {{r.key}}</div></sc-if>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px">
@@ -1359,13 +1359,13 @@ class Component extends DCLogic {
     var yOf = function (p) { return Y0 - (Y0 - Y1) * p / 100; };
     var pct = function (n, d) { return (n / d * 100).toFixed(3) + '%'; };
     vals.evGrid = [0, 20, 40, 60, 80, 100].map(function (v) { return { y: yOf(v), label: v + ' %', lblStyle: 'position: absolute; left: 0; width: ' + pct(56, 900) + '; text-align: right; top: ' + pct(yOf(v), 340) + '; transform: translateY(-50%); font-size: 12px; color: var(--m2); padding-right: 4px; box-sizing: border-box' }; });
-    var goal = this.goalAcc(); vals.evGoalY = yOf(goal); vals.evGoalTy = yOf(goal) - 6; vals.evGoalLabel = 'Objectiu ' + this.fmt(goal, 1) + ' %'; vals.evGoalLblStyle = 'position: absolute; right: ' + pct(900 - 884, 900) + '; top: ' + pct(yOf(goal), 340) + '; transform: translateY(-120%); font-size: 12px; font-weight: 600; color: #6fe0c0; background: #0a2050d9; padding: 0 4px';
+    var goal = this.goalAcc(); vals.evGoalY = yOf(goal); vals.evGoalTy = yOf(goal) - 6; vals.evGoalLabel = 'Objectiu ' + this.fmt(goal, 1) + ' %'; vals.evGoalLblStyle = 'position: absolute; right: ' + pct(900 - 884, 900) + '; top: ' + pct(yOf(goal), 340) + '; transform: translateY(-120%); font-size: 12px; font-weight: 600; color: #93cbb6; background: #0a2050d9; padding: 0 4px';
     var step = Math.ceil(nB / 12);
     vals.evX = order.map(function (bk, i) { return { x: xOf(i), label: B[bk].label, show: i % step === 0 || i === nB - 1, style: 'position: absolute; top: ' + pct(312, 340) + '; left: ' + pct(xOf(i), 900) + '; transform: translateX(-50%); font-size: 11px; color: var(--m2); white-space: nowrap' }; }).filter(function (x) { return x.show; });
     vals.evLines = series.map(function (sr) { return { color: colorOf(sr.k), d: sr.pts.map(function (p, j) { return (j ? 'L' : 'M') + xOf(p.i).toFixed(1) + ' ' + yOf(p.ok / (p.ok + p.ko) * 100).toFixed(1); }).join(' ') }; });
     vals.evPts = [];
     series.forEach(function (sr) { sr.pts.forEach(function (p) { var pc = p.ok / (p.ok + p.ko) * 100; vals.evPts.push({ x: xOf(p.i), y: yOf(pc), color: colorOf(sr.k), tip: labelOf(sr.k) + ' · ' + B[order[p.i]].label + ': ' + self.fmt(pc, 1) + ' % (' + p.ok + ' A · ' + p.ko + ' E)' + (E.cum ? ' acumulat' : '') }); }); });
-    vals.evLegend = series.map(function (sr) { var last = sr.pts[sr.pts.length - 1], first = sr.pts[0], lp = last.ok / (last.ok + last.ko) * 100, fp = first.ok / (first.ok + first.ko) * 100, dl = lp - fp; return { label: labelOf(sr.k), swatch: 'display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: ' + colorOf(sr.k), last: 'últim: ' + self.fmt(lp, 1) + ' %', delta: sr.pts.length > 1 ? (dl >= 0 ? '▲ ' : '▼ ') + self.fmt(Math.abs(dl), 1) + ' des de l’inici' : '', deltaStyle: 'font-size: 12px; font-weight: 600; color: ' + (dl >= 0 ? '#6fe0c0' : '#ffa39a') }; });
+    vals.evLegend = series.map(function (sr) { var last = sr.pts[sr.pts.length - 1], first = sr.pts[0], lp = last.ok / (last.ok + last.ko) * 100, fp = first.ok / (first.ok + first.ko) * 100, dl = lp - fp; return { label: labelOf(sr.k), swatch: 'display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: ' + colorOf(sr.k), last: 'últim: ' + self.fmt(lp, 1) + ' %', delta: sr.pts.length > 1 ? (dl >= 0 ? '▲ ' : '▼ ') + self.fmt(Math.abs(dl), 1) + ' des de l’inici' : '', deltaStyle: 'font-size: 12px; font-weight: 600; color: ' + (dl >= 0 ? '#93cbb6' : '#e3aaa3') }; });
     vals.evNote = 'Toca un punt per veure’n el detall. Cada punt és el % d’encert ' + (E.cum ? 'acumulat fins a aquell ' : 'd’aquell ') + ({ exam: 'examen', week: 'setmana', month: 'mes' })[E.group] + '. La línia discontínua és l’objectiu d’encert.';
   }
   /* ---------- notas por pregunta y repaso ---------- */
@@ -1439,7 +1439,7 @@ class Component extends DCLogic {
     vals.rpSummary = all.length + (all.length === 1 ? ' pregunta anotada' : ' preguntes anotades') + (pending.length ? ' · ' + pending.length + ' sense analitzar' : ' · totes analitzades');
     vals.rpCanAi = true; vals.rpAiBusy = !!s.rpAi.busy;
     vals.rpAiText = s.rpAi.busy ? 'Analitzant…' : (pending.length ? 'Analitza ' + pending.length + ' nota(es) amb Claude' : 'Torna a analitzar-les totes');
-    vals.rpAiMsg = s.rpAi.msg || 'Claude classifica cada pregunta per tema, detecta els conceptes que confons i resumeix l’essencial per repassar.'; vals.rpAiMsgColor = s.rpAi.err ? '#ffa39a' : 'var(--mut)';
+    vals.rpAiMsg = s.rpAi.msg || 'Claude classifica cada pregunta per tema, detecta els conceptes que confons i resumeix l’essencial per repassar.'; vals.rpAiMsgColor = s.rpAi.err ? '#e3aaa3' : 'var(--mut)';
     vals.rpAnalyze = function () { self.analyzeNotes((pending.length ? pending : all).map(function (x) { return x.k; })); };
     var F = s.rp || { tag: 'all', area: 'all' };
     var tagCount = { all: all.length }; all.forEach(function (x) { (x.n.tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
@@ -1462,7 +1462,7 @@ class Component extends DCLogic {
     var rows = [], groups = {};
     list.forEach(function (x) { var a = x.n.a, t = (x.n.ai && x.n.ai.tema) || 'Encara sense classificar'; (groups[a] = groups[a] || {}); (groups[a][t] = groups[a][t] || []).push(x); });
     var aKeys = Object.keys(groups).sort(function (a, b) { return (PL.indexOf(a) < 0 ? 99 : PL.indexOf(a)) - (PL.indexOf(b) < 0 ? 99 : PL.indexOf(b)); });
-    var tagStyle = function (t) { var col = { fallo: ['#A12A1F', '#ff5b4d33'], duda: ['#7A4B00', '#ffb65c30'], confusion: ['#7A4B00', '#ffb65c30'], nosabia: ['#A12A1F', '#ff5b4d33'], despiste: ['#33424F', '#ffffff1c'], repasar: ['var(--yl)', 'var(--ya)'] }[t] || ['var(--t2)', '#ffffff1c']; return 'font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + col[0] + '; background: ' + col[1]; };
+    var tagStyle = function (t) { var col = { fallo: ['#A12A1F', '#c9655c33'], duda: ['#7A4B00', '#d3a56c30'], confusion: ['#7A4B00', '#d3a56c30'], nosabia: ['#A12A1F', '#c9655c33'], despiste: ['#33424F', '#ffffff1c'], repasar: ['var(--yl)', 'var(--ya)'] }[t] || ['var(--t2)', '#ffffff1c']; return 'font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + col[0] + '; background: ' + col[1]; };
     aKeys.forEach(function (a) {
       var tk = Object.keys(groups[a]).sort(function (x, y) { if (x === 'Encara sense classificar') return 1; if (y === 'Encara sense classificar') return -1; return x.localeCompare(y, 'es'); });
       var tot = tk.reduce(function (t, k) { return t + groups[a][k].length; }, 0);
@@ -1471,7 +1471,7 @@ class Component extends DCLogic {
         rows.push({ isArea: false, isTema: true, isCard: false, tema: t, count: String(groups[a][t].length) });
         groups[a][t].sort(function (x, y) { return (y.n.t || 0) - (x.n.t || 0); }).forEach(function (x) {
           var n = x.n, ci = n.c >= 0 ? n.c : (n.ai && n.ai.correcta ? n.ai.correcta - 1 : -1);
-          var st = n.u == null || n.u < 0 ? ['En blanc / sense respondre', 'var(--t2)', '#ffffff1c'] : (ci < 0 ? ['Sense clau', '#ffd479', '#ffb65c30'] : (n.u === ci ? ['Encertada', '#6fe0c0', '#2cc4a033'] : ['Fallada', '#ffa39a', '#ff5b4d33']));
+          var st = n.u == null || n.u < 0 ? ['En blanc / sense respondre', 'var(--t2)', '#ffffff1c'] : (ci < 0 ? ['Sense clau', '#e0c48b', '#d3a56c30'] : (n.u === ci ? ['Encertada', '#93cbb6', '#5aa68c33'] : ['Fallada', '#e3aaa3', '#c9655c33']));
           var confirmDel = s.rpDel === x.k;
           rows.push({ isArea: false, isTema: false, isCard: true, q: n.q,
             correct: ci >= 0 ? (ci + 1) + '. ' + (n.o || [])[ci] + (n.c < 0 ? ' (segons Claude)' : '') : 'sense clau',
@@ -1522,14 +1522,14 @@ class Component extends DCLogic {
         var pct = (g.ok + g.ko) ? g.ok / (g.ok + g.ko) * 100 : 0, on = pct >= tPct - 1e-9;
         row.pct = self.fmt(pct, 1) + ' %'; row.ok = self.fmt(g.ok / g.n * 200, 0); row.ko = self.fmt(g.ko / g.n * 200, 0);
         row.detail = g.c + (g.c === 1 ? ' examen' : ' exàmens') + (g.xc ? ' (inclou ' + g.xc + ' tests de ' + g.xl + ')' : '') + ' · ' + g.n + ' preguntes · ' + g.ok + ' A · ' + g.ko + ' E · ' + g.bl + ' B en total' + (cur ? ' · el mes encara no s’ha acabat' : '') + ' · ' + (on ? 'per sobre del ritme recomanat' : 'per sota del ritme recomanat (' + self.fmt(tPct - pct, 1) + ' punts)');
-        row.pctStyle = 'font-size: 26px; font-weight: 800; color: ' + (on ? '#6fe0c0' : '#fff');
-        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 10px; border: 1px solid ' + (on ? '#2cc4a066' : '#ffffff26') + '; background: ' + (on ? '#2cc4a026' : '#ffffff12') + (on ? '; border-left: 6px solid #2cc4a0' : '');
+        row.pctStyle = 'font-size: 26px; font-weight: 800; color: ' + (on ? '#93cbb6' : '#fff');
+        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 10px; border: 1px solid ' + (on ? '#5aa68c66' : '#ffffff26') + '; background: ' + (on ? '#5aa68c26' : '#ffffff12') + (on ? '; border-left: 6px solid #5aa68c' : '');
       } else {
         row.pct = '—'; row.ok = '—'; row.ko = '—'; row.detail = k > nowK ? 'Encara no ha començat' : 'Cap examen aquest mes';
         row.pctStyle = 'font-size: 26px; font-weight: 800; color: var(--m3)';
         row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 10px; border: 1px solid #ffffff26; background: #ffffff08';
       }
-      row.tagStyle = 'font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ' + (closed ? '#ffffff1f' : (cur ? '#ffb65c30' : '#ffffff1c')) + '; color: ' + (cur ? '#ffd479' : 'var(--mut)');
+      row.tagStyle = 'font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ' + (closed ? '#ffffff1f' : (cur ? '#d3a56c30' : '#ffffff1c')) + '; color: ' + (cur ? '#e0c48b' : 'var(--mut)');
       rows.push(row);
     }
     vals.mRows = rows.reverse();
@@ -1844,7 +1844,7 @@ class Component extends DCLogic {
     vals.kpiCount = String(res.length);
     var last = res[res.length - 1];
     vals.kpiLast = last ? this.fmt(this.rAcc(last), 1) + ' %' : '—';
-    var GREEN = '#6fe0c0';
+    var GREEN = '#93cbb6';
     vals.kpiLastStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + (last && this.meetsGoal(last.ok, last.ko) ? GREEN : '#fff');
     vals.kpiLastSub = last ? '% d’encert · ' + last.title + ' · ' + this.fmt(this.rPts(last), 2) + ' de ' + (3 * last.n) + ' pts (' + this.fmt(this.rPct(last), 1) + ' % de la nota màxima)' : 'sense dades';
     var l3 = fulls.slice(-3);
@@ -1864,14 +1864,14 @@ class Component extends DCLogic {
     var mOk = (mA + mE) > 0 && ansPct(mA, mE) >= mNeed - 1e-9;
     vals.kpiMonthLbl = '% d’encert · ' + MNs[nowD.getMonth()];
     vals.kpiMonth = (mA + mE) ? this.fmt(ansPct(mA, mE), 1) + ' %' : '—';
-    vals.kpiMonthStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + ((mA + mE) ? (mOk ? '#6fe0c0' : '#fff') : 'var(--m3)');
+    vals.kpiMonthStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + ((mA + mE) ? (mOk ? '#93cbb6' : '#fff') : 'var(--m3)');
     var diffM = (mA + mE) && (gA + gE) ? ansPct(mA, mE) - ansPct(gA, gE) : null;
     vals.kpiMonthGoal = !(mA + mE) ? 'Cap examen aquest mes' : (mOk ? '✓ Objectiu del mes superat (' + this.fmt(mNeed, 1) + ' %)' : 'Objectiu del mes: ' + this.fmt(mNeed, 1) + ' % · falten ' + this.fmt(mNeed - ansPct(mA, mE), 1) + ' punts') + (diffM !== null ? ' · ' + (diffM >= 0 ? '+' : '') + this.fmt(diffM, 1) + ' vs global' : '');
-    vals.kpiMonthGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (!(mA + mE) ? 'var(--m2)' : (mOk ? '#6fe0c0' : '#ffd479'));
+    vals.kpiMonthGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (!(mA + mE) ? 'var(--m2)' : (mOk ? '#93cbb6' : '#e0c48b'));
     vals.kpiMonthSub = (!(mA + mE) && mT ? 'Objectiu del mes: ' + this.fmt(mNeed, 1) + ' % · ' : '') + ((mA + mE + mB) ? mA + ' A · ' + mE + ' E · ' + mB + ' B · ' + mC + (mC === 1 ? ' examen' : ' exàmens') + ' aquest mes' : 'Fes un examen per començar el mes');
-    vals.kpiGlobalStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + (gOk ? '#6fe0c0' : 'var(--yl)');
+    vals.kpiGlobalStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + (gOk ? '#93cbb6' : 'var(--yl)');
     vals.kpiGlobalGoal = !(gA + gE) ? 'Objectiu: ' + this.fmt(gNeed, 1) + ' % (150 A / 48 E)' : (gOk ? '✓ Objectiu superat (≥ ' + this.fmt(gNeed, 1) + ' %)' : 'Objectiu: ' + this.fmt(gNeed, 1) + ' % · falten ' + this.fmt(gNeed - ansPct(gA, gE), 1) + ' punts');
-    vals.kpiGlobalGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (gOk ? '#6fe0c0' : '#ffd479');
+    vals.kpiGlobalGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (gOk ? '#93cbb6' : '#e0c48b');
     vals.kpiGlobalSub = (gA + gE + gB) ? gA + ' A · ' + gE + ' E · ' + gB + ' B de ' + (gA + gE + gB) + ' preguntes (' + this.fmt(gB / (gA + gE + gB) * 100, 1) + ' % en blanc)' : 'sense dades';
     vals.hasPaused = !!s.paused && !s.exam;
     if (s.paused) { var pz = s.paused, pAns = Object.keys(pz.ans || {}).length; vals.pausedTitle = pz.title; vals.pausedInfo = pAns + ' de ' + pz.items.length + ' respostes · ' + (pz.timed ? 'temps restant ' + this.fmtTime(pz.limit - pz.elapsed) : 'temps usat ' + this.fmtTime(pz.elapsed)) + ' · pausat el ' + new Date(pz.pausedAt).toLocaleString('ca-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
@@ -1883,14 +1883,14 @@ class Component extends DCLogic {
     var areaList = (s.areas.length ? s.areas : Object.keys(this.WEIGHTS));
     
     var ROW0 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 0; border-top: 1px solid #ffffff26';
-    var ROW1 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; margin: 4px -14px; background: #2cc4a026; border: 1px solid #2cc4a066; border-left: 6px solid #2cc4a0; border-radius: 8px';
+    var ROW1 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; margin: 4px -14px; background: #5aa68c26; border: 1px solid #5aa68c66; border-left: 6px solid #5aa68c; border-radius: 8px';
     var MARK = 'position: absolute; top: 0; bottom: 0; left: ' + this.goalAcc() + '%; width: 2px; background: #fff; opacity: .55';
     vals.goalPctText = this.fmt(this.goalAcc(), 1) + ' %';
     var rows = this.projList(areaList).map(function (key) {
       var g = agg[key], a = self.areaLabel(key);
       if (!g) return { goal: false, rowStyle: ROW0, mark: 'display: none', name: a, pct: null, pctText: 'sense dades', pctStyle: 'font-size: 15px; color: var(--m2)', bar: 'height: 100%; width: 0', blBar: 'height: 100%; width: 0', blText: '', detail: '' };
       var n = g[0] + g[1] + g[2], p = ansPct(g[0], g[1]), w = Math.max(0, Math.min(100, p)), bp = n ? g[2] / n * 100 : 0;
-      var okG = self.meetsGoal(g[0], g[1]); var col = okG ? '#2cc4a0' : (p >= 60 ? 'var(--yl)' : (p >= 40 ? 'var(--d2)' : '#ffb65c'));
+      var okG = self.meetsGoal(g[0], g[1]); var col = okG ? '#5aa68c' : (p >= 60 ? 'var(--yl)' : (p >= 40 ? 'var(--d2)' : '#d3a56c'));
       return { goal: okG, rowStyle: okG ? ROW1 : ROW0, mark: MARK, _n: g[0] + g[1], name: a, pct: (g[0] + g[1]) ? p : null, pctText: (g[0] + g[1]) ? self.fmt(p, 1) + ' %' : '—', pctStyle: 'flex: none; white-space: nowrap; font-family: Archivo, sans-serif; font-size: 26px; font-weight: 800; color: ' + col,
         bar: 'height: 100%; border-radius: 8px; background: ' + col + '; width: ' + w + '%',
         blBar: 'height: 100%; border-radius: 4px; background: var(--m3); width: ' + Math.min(100, bp) + '%', blText: self.fmt(bp, 1) + ' % sense respondre',
@@ -1906,10 +1906,10 @@ class Component extends DCLogic {
     var weak = rows.filter(function (r) { return r.pct !== null && !r.goal; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 3);
     vals.hasWeak = weak.length > 0; vals.weakText = weak.map(function (r) { return r.name + ' (' + self.fmt(r.pct, 0) + ' %)'; }).join(', ');
     vals.noHistory = !res.length;
-    vals.chartBars = res.slice(-12).map(function (r) { var rp = self.rPct(r); var h = Math.max(2, Math.min(100, rp)); return { style: 'height: ' + h + '%; background: ' + (self.meetsGoal(r.ok, r.ko) ? (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? '#2cc4a0' : '#7fe3c6') : (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? 'var(--yl)' : 'var(--d2)')) + '; border-radius: 4px 4px 0 0', tip: r.title + ': ' + self.fmt(rp, 1) + ' % de la nota màxima · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' + (self.meetsGoal(r.ok, r.ko) ? ' · objectiu superat' : '') }; });
+    vals.chartBars = res.slice(-12).map(function (r) { var rp = self.rPct(r); var h = Math.max(2, Math.min(100, rp)); return { style: 'height: ' + h + '%; background: ' + (self.meetsGoal(r.ok, r.ko) ? (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? '#5aa68c' : '#9fd0bf') : (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? 'var(--yl)' : 'var(--d2)')) + '; border-radius: 4px 4px 0 0', tip: r.title + ': ' + self.fmt(rp, 1) + ' % de la nota màxima · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' + (self.meetsGoal(r.ok, r.ko) ? ' · objectiu superat' : '') }; });
     if (v === 'evo') this.evoVals(vals, res); else { vals.evAreas = []; vals.evGroups = []; vals.evLegend = []; vals.evGrid = []; vals.evX = []; vals.evLines = []; vals.evPts = []; }
     if (v === 'repaso') this.repasoVals(vals); else { vals.rpRows = []; vals.rpConc = []; vals.rpTagF = []; vals.rpAreaF = []; }
-    vals.historyRows = res.slice(-8).reverse().map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, rowStyle: 'display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-top: 1px solid #ffffff26; padding: 8px' + (okG ? ' 10px; margin: 0 -10px; background: #2cc4a026; border-left: 4px solid #2cc4a0; border-radius: 6px' : ' 0 0'), netStyle: 'font-weight: 600; color: ' + (okG ? '#6fe0c0' : '#fff'), detailStyle: 'font-size: 12px; color: ' + (okG ? '#6fe0c0' : 'var(--mut)'), title: r.title, date: d.toLocaleDateString('ca-ES') + ' · ' + r.n + ' preguntes', net: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts', detail: r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' }; });
+    vals.historyRows = res.slice(-8).reverse().map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, rowStyle: 'display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-top: 1px solid #ffffff26; padding: 8px' + (okG ? ' 10px; margin: 0 -10px; background: #5aa68c26; border-left: 4px solid #5aa68c; border-radius: 6px' : ' 0 0'), netStyle: 'font-weight: 600; color: ' + (okG ? '#93cbb6' : '#fff'), detailStyle: 'font-size: 12px; color: ' + (okG ? '#93cbb6' : 'var(--mut)'), title: r.title, date: d.toLocaleDateString('ca-ES') + ' · ' + r.n + ' preguntes', net: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts', detail: r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' }; });
     var HF = s.histFilter || { size: 'all', sort: 'new' };
     var setHF = function (p) { self.setState({ histFilter: Object.assign({}, s.histFilter || { size: 'all', sort: 'new' }, p) }); };
     var examSize = function (r) { return r.it ? r.it.filter(function (e) { return !e[3]; }).length : r.n; };
@@ -1925,7 +1925,7 @@ class Component extends DCLogic {
     vals.hasHistory = res.length > 0;
     vals.histEmptyFilter = res.length > 0 && hres.length === 0;
     vals.histCount = hres.length + (hres.length === 1 ? ' examen' : ' exàmens') + (HF.size === 'all' ? '' : ' de ' + HF.size + ' preguntes') + ' · ordenat per ' + ({ new: 'data (més recents primer)', old: 'data (més antics primer)', accDesc: '% d’encert (de més a menys)', accAsc: '% d’encert (de menys a més)' })[HF.sort];
-    vals.histList = hres.map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, cardStyle: 'display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 20px' + (okG ? '; background: #2cc4a026; border: 1px solid #2cc4a066; border-left: 6px solid #2cc4a0' : ''), pctStyle: 'font-weight: 800; font-size: 18px; color: ' + (okG ? '#6fe0c0' : '#fff'), title: r.title, date: d.toLocaleString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.n + ' preguntes', pct: self.fmt(self.rAcc(r), 1) + ' % d’encert', detail: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts (' + self.fmt(self.rPct(r), 1) + ' % de la nota màxima) · ' + r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B', ko: String(r.ko), noDetail: !r.it, errors: function () { self.openStored(r, 'ko'); }, open: function () { self.openStored(r, null); } }; });
+    vals.histList = hres.map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, cardStyle: 'display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 20px' + (okG ? '; background: #5aa68c26; border: 1px solid #5aa68c66; border-left: 6px solid #5aa68c' : ''), pctStyle: 'font-weight: 800; font-size: 18px; color: ' + (okG ? '#93cbb6' : '#fff'), title: r.title, date: d.toLocaleString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.n + ' preguntes', pct: self.fmt(self.rAcc(r), 1) + ' % d’encert', detail: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts (' + self.fmt(self.rPct(r), 1) + ' % de la nota màxima) · ' + r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B', ko: String(r.ko), noDetail: !r.it, errors: function () { self.openStored(r, 'ko'); }, open: function () { self.openStored(r, null); } }; });
     vals.quickFull = function () { self.setState({ cfg: Object.assign({}, s.cfg, { mode: 'full' }) }, function () { self.startExam(); }); };
 
     // ---- config
@@ -1991,13 +1991,13 @@ class Component extends DCLogic {
       vals.exProgress = answered + ' de ' + ex.items.length + ' respostes · ' + flagged + ' marcades';
       var left = ex.limit - (Date.now() - ex.start) / 1000, el = (Date.now() - ex.start) / 1000;
       vals.timerText = ex.timed ? this.fmtTime(left) : this.fmtTime(el);
-      vals.timerStyle = 'font-family: Archivo, sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + (ex.timed && left < 900 ? '#ffa39a' : '#fff');
+      vals.timerStyle = 'font-family: Archivo, sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + (ex.timed && left < 900 ? '#e3aaa3' : '#fff');
       vals.qNum = String(ex.idx + 1); vals.qReserve = it.reserve ? '  · reserva (no puntúa)' : '';
       vals.qText = it.q;
       this.noteVals(vals, it, function () { var e2 = self.state.exam; return { title: e2.title, u: e2.ans[e2.idx] != null ? e2.ans[e2.idx] : -1 }; });
       vals.qFlagged = ex.flag[ex.idx] ? 'true' : 'false';
       vals.flagText = ex.flag[ex.idx] ? 'Marcada per revisar' : 'Marca per revisar';
-      vals.flagStyle = this.toggleStyle(!!ex.flag[ex.idx]).replace('var(--y)', '#FFC24B');
+      vals.flagStyle = this.toggleStyle(!!ex.flag[ex.idx]).replace('var(--y)', '#d9b065').replace('var(--on)', '#1a1405');
       vals.qOpts = it.o.map(function (t, i) {
         var sel = ans === i;
         return { n: String(i + 1), text: t, sel: sel ? 'true' : 'false',
@@ -2012,9 +2012,9 @@ class Component extends DCLogic {
       vals.toggleFlag = function () { var f = Object.assign({}, s.exam.flag); f[s.exam.idx] = !f[s.exam.idx]; self.setState({ exam: Object.assign({}, s.exam, { flag: f }) }); };
       vals.navCells = ex.items.map(function (q, i) {
         var a = ex.ans[i] !== undefined, f = !!ex.flag[i], cur = i === ex.idx;
-        var bg = f ? '#ffc24b' : (a ? 'var(--y)' : '#ffffff12'), fg = f ? 'var(--on)' : (a ? 'var(--on)' : (q.reserve ? '#ffd479' : 'var(--t2)'));
+        var bg = f ? '#d9b065' : (a ? 'var(--y)' : '#ffffff12'), fg = f ? '#1a1405' : (a ? 'var(--on)' : (q.reserve ? '#e0c48b' : 'var(--t2)'));
         return { n: String(i + 1), aria: 'Ves a la pregunta ' + (i + 1) + (a ? ', respondida' : ', en blanco') + (f ? ', marcada' : ''), go: function () { setIdx(i); },
-          style: 'min-height: 30px; padding: 0; font-size: 11px; font-variant-numeric: tabular-nums; border-radius: 6px; border: ' + (cur ? '2px solid #fff' : '1px solid ' + (q.reserve ? '#ffc24b99' : '#ffffff26')) + '; background: ' + bg + '; color: ' + fg };
+          style: 'min-height: 30px; padding: 0; font-size: 11px; font-variant-numeric: tabular-nums; border-radius: 6px; border: ' + (cur ? '2px solid #fff' : '1px solid ' + (q.reserve ? '#d9b06599' : '#ffffff26')) + '; background: ' + bg + '; color: ' + fg };
       });
       var blank = ex.items.filter(function (q, i) { return !q.reserve && ex.ans[i] === undefined; }).length;
       vals.finishMsg = blank ? 'Tens ' + blank + ' preguntes puntuables en blanc. Entregar i corregir?' : 'Entregar i corregir l’examen?';
@@ -2037,13 +2037,13 @@ class Component extends DCLogic {
       vals.rsHeadline = this.fmt(rpts, 2) + ' punts de ' + (3 * rc.n) + (rc.n !== 200 && rc.n ? ' (' + this.fmt(rpts / rc.n * 200, 1) + ' sobre 600)' : '');
       var rsOkG = this.meetsGoal(rc.ok, rc.ko);
       vals.rsGoal = (rc.ok + rc.ko) ? (rsOkG ? '✓ Per sobre de l’objectiu (' + this.fmt(this.goalAcc(), 1) + ' % d’encert, equivalent a 150 A / 48 E)' : 'Per sota de l’objectiu del ' + this.fmt(this.goalAcc(), 1) + ' % d’encert (150 A / 48 E)') : '';
-      vals.rsGoalStyle = 'margin: 4px 0 0; font-weight: 600; color: ' + (rsOkG ? '#6fe0c0' : '#ffd479');
+      vals.rsGoalStyle = 'margin: 4px 0 0; font-weight: 600; color: ' + (rsOkG ? '#93cbb6' : '#e0c48b');
       vals.rsSub = this.fmt(this.rAcc(rc), 1) + ' % d’encert (sobre respostes) · ' + this.fmt(this.rPct(rc), 1) + ' % de la nota màxima · ' + rc.n + ' preguntes puntuables' + (rc.nk ? ' · ' + rc.nk + ' sense clau (no puntuen)' : '') + (rc.annulled ? ' · ' + rc.annulled + ' anul·lades, ' + (rc.usedRes || 0) + ' substituïdes per reserva' : '');
       vals.rsOk = String(rc.ok); vals.rsKo = String(rc.ko); vals.rsBl = String(rc.bl); vals.rsNet = this.fmt(rpts, 2); vals.rsTime = this.fmtTime(rc.dur);
       var niceMax = function (m) { if (m <= 5) return 5; var st = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], e = Math.pow(10, Math.floor(Math.log10(m / 5))); for (var i = 0; i < st.length; i++) { var step = st[i] * e; if (step * 5 >= m) return step * 5; } return Math.ceil(m / 5) * 5; };
       var mkTicks = function (mx) { var out = []; for (var i = 0; i <= 5; i++) { var v = mx * i / 5, pc = i * 20; out.push({ v: String(Math.round(v * 10) / 10).replace('.', ','), lblStyle: 'position: absolute; right: 2px; bottom: calc(' + pc + '% - 7px); line-height: 14px', lineStyle: 'position: absolute; left: 0; right: 0; bottom: ' + pc + '%; height: 1px; background: ' + (i ? '#ffffff1c' : 'transparent') }); } return out; };
       var netas = Math.round((rc.ok - rc.ko / 3) * 100) / 100;
-      var gv = [['Correctes', rc.ok, '#2cc4a0'], ['Fallades', rc.ko, '#ff5b4d'], ['Sense contestar', rc.bl, 'var(--m3)'], ['Netes', Math.max(0, netas), 'var(--yl)']];
+      var gv = [['Correctes', rc.ok, '#5aa68c'], ['Fallades', rc.ko, '#c9655c'], ['Sense contestar', rc.bl, 'var(--m3)'], ['Netes', Math.max(0, netas), 'var(--yl)']];
       var gMax = niceMax(1.1 * Math.max.apply(null, gv.map(function (g) { return g[1]; }).concat([1])));
       vals.chG = { ticks: mkTicks(gMax), bars: gv.map(function (g, i) { var shown = i === 3 ? netas : g[1]; return { label: g[0], v: self.fmt(shown, 2), tip: g[0] + ': ' + self.fmt(shown, 2), style: 'width: 100%; border-radius: 4px 4px 0 0; background: ' + g[2] + '; height: ' + (g[1] / gMax * 100) + '%; min-height: ' + (g[1] > 0 ? 2 : 0) + 'px' }; }) };
       var AB = { 'Psicopatología': 'PSP', 'Clínica adultos': 'CLA', 'Tratamientos adultos': 'TRA', 'Clínica infanto-juvenil': 'CIJ', 'Tratamientos infantil': 'TIJ', 'Psicoterapias': 'PST', 'Evaluación Psicológica': 'EVA', 'Psicología de la Salud': 'SAL', 'Personalidad y Diferencial': 'PER', 'Psicología Básica': 'BAS', 'Metodología y Psicometría': 'MET', 'Psicología Evolutiva': 'EVO', 'Psicología Social': 'SOC', 'Psicobiología': 'BIO' };
@@ -2052,7 +2052,7 @@ class Component extends DCLogic {
       var seg = function (n, col, last) { return 'flex: ' + n + ' 1 0; background: ' + col + (last ? '' : '') + '; display: ' + (n > 0 ? 'block' : 'none') + '; min-height: 2px'; };
       vals.rvShowCh = s.rvCh !== false; vals.rvChText = s.rvCh !== false ? 'Amaga la gràfica per assignatures' : 'Mostra la gràfica per assignatures'; vals.toggleRvCh = function () { self.setState({ rvCh: !(self.state.rvCh !== false) }); };
       vals.rvScoreLine = rc.ok + ' encerts · ' + rc.ko + ' errors · ' + rc.bl + ' en blanc · ' + self.fmt(self.pts(rc.ok, rc.ko), 2) + ' / ' + (3 * rc.n) + ' pts' + (rc.annulled ? ' · ' + rc.annulled + (rc.annulled === 1 ? ' anul·lada' : ' anul·lades') + (rc.usedRes ? ', substituïdes per reserva' : '') : '');
-      vals.chA = { ticks: mkTicks(aMax), key: aKeys.map(function (a) { return (AB[a] || a.slice(0, 3).toUpperCase()) + ' = ' + self.areaLabel(a); }).join(' · '), bars: aKeys.map(function (a) { var g = rc.by[a], t = g[0] + g[1] + g[2]; return { abbr: AB[a] || a.slice(0, 3).toUpperCase(), name: self.areaLabel(a), top: g[0] + '/' + t, tip: self.areaLabel(a) + ': ' + g[0] + ' correctes · ' + g[1] + ' fallades · ' + g[2] + ' sense contestar' + ((g[0] + g[1]) ? ' · ' + self.fmt(g[0] / (g[0] + g[1]) * 100, 1) + ' % d’encert' : ''), col: 'display: flex; flex-direction: column; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden; height: ' + (t / aMax * 100) + '%', blS: seg(g[2], '#ffffff26'), koS: seg(g[1], '#ffffff26'), okS: seg(g[0], '#2cc4a0') }; }) };
+      vals.chA = { ticks: mkTicks(aMax), key: aKeys.map(function (a) { return (AB[a] || a.slice(0, 3).toUpperCase()) + ' = ' + self.areaLabel(a); }).join(' · '), bars: aKeys.map(function (a) { var g = rc.by[a], t = g[0] + g[1] + g[2]; return { abbr: AB[a] || a.slice(0, 3).toUpperCase(), name: self.areaLabel(a), top: g[0] + '/' + t, tip: self.areaLabel(a) + ': ' + g[0] + ' correctes · ' + g[1] + ' fallades · ' + g[2] + ' sense contestar' + ((g[0] + g[1]) ? ' · ' + self.fmt(g[0] / (g[0] + g[1]) * 100, 1) + ' % d’encert' : ''), col: 'display: flex; flex-direction: column; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden; height: ' + (t / aMax * 100) + '%', blS: seg(g[2], '#ffffff26'), koS: seg(g[1], '#ffffff26'), okS: seg(g[0], '#5aa68c') }; }) };
       var PL = this.projList(areaList); vals.rsAreas = Object.keys(rc.by).sort(function (a, b) { return PL.indexOf(a) - PL.indexOf(b); }).map(function (a) { var g = rc.by[a], n = g[0] + g[1] + g[2]; return { name: self.areaLabel(a), n: String(n), ok: String(g[0]), ko: String(g[1]), bl: String(g[2]), pts: self.fmt(self.pts(g[0], g[1]), 2), pct: (g[0] + g[1]) ? self.fmt(g[0] / (g[0] + g[1]) * 100, 1) + ' %' : '—' }; });
       vals.rsNote = R.items.length ? 'Punts = 3 × encerts − errors; les preguntes en blanc no sumen ni resten. Els resultats se sumen a la teva projecció per àrea.' : 'Aquest simulacre es va fer abans que es desés el detall de cada pregunta, així que només se’n pot veure el resum.';
       vals.rsNoDetail = !R.items.length;
@@ -2066,15 +2066,15 @@ class Component extends DCLogic {
       if (list.length) {
         var pos = Math.min(s.rv.pos, list.length - 1), cur = list[pos], q = cur.q;
         vals.rvNum = String(cur.i + 1); vals.rvPos = (pos + 1) + ' de ' + list.length;
-        var ST = { ok: ['Encert', '#6fe0c0', '#2cc4a033'], ko: ['Error', '#ffa39a', '#ff5b4d33'], blank: ['En blanc', 'var(--t2)', '#ffffff1c'], nokey: ['Sense clau', '#ffd479', '#ffb65c30'], reserve: ['Reserva (no puntúa)', '#ffd479', '#ffb65c30'], annul: ['Anul·lada', 'var(--mut)', '#ffffff1f'] }[q.status] || ['', 'var(--t2)', '#ffffff1c'];
+        var ST = { ok: ['Encert', '#93cbb6', '#5aa68c33'], ko: ['Error', '#e3aaa3', '#c9655c33'], blank: ['En blanc', 'var(--t2)', '#ffffff1c'], nokey: ['Sense clau', '#e0c48b', '#d3a56c30'], reserve: ['Reserva (no puntúa)', '#e0c48b', '#d3a56c30'], annul: ['Anul·lada', 'var(--mut)', '#ffffff1f'] }[q.status] || ['', 'var(--t2)', '#ffffff1c'];
         vals.rvStatus = ST[0]; vals.rvStatusStyle = 'padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: ' + ST[1] + '; background: ' + ST[2];
         vals.rvArea = self.areaLabel(q.a) + (q.bank ? '' : ' (àrea assignada automàticament)');
         vals.rvText = q.q;
         this.noteVals(vals, q, function () { return { title: R.rec.title, u: q.user != null ? q.user : -1 }; });
         vals.rvOpts = q.o.map(function (t, i) {
           var isC = i === q.c, isU = i === q.user, bg = '#ffffff12', bd = '#ffffff26', tag = '';
-          if (isC) { bg = '#2cc4a033'; bd = '#2cc4a0'; tag = isU ? 'La teva resposta ✓' : 'Correcta'; }
-          else if (isU) { bg = '#ff5b4d33'; bd = '#ff5b4d'; tag = 'La teva resposta'; }
+          if (isC) { bg = '#5aa68c33'; bd = '#5aa68c'; tag = isU ? 'La teva resposta ✓' : 'Correcta'; }
+          else if (isU) { bg = '#c9655c33'; bd = '#c9655c'; tag = 'La teva resposta'; }
           return { n: String(i + 1), text: t, tag: tag, style: 'display: flex; flex-wrap: ' + (tag ? 'wrap' : 'nowrap') + '; gap: 6px 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; font-size: 16px; line-height: 1.45; border: 2px solid ' + bd + '; background: ' + bg };
         });
         vals.rvHasExpl = !!q.e; vals.rvExpl = q.e; vals.rvSrc = q.s || '';
@@ -2097,7 +2097,7 @@ class Component extends DCLogic {
     vals.onPdf = function (e) { self.onPdf(e); };
     vals.impText = imp.text; vals.onImpText = function (e) { self.setImp({ text: e.target.value }); };
     vals.parsePasted = function () { self.afterParse(self.parseText(s.imp.text || '')); if (!s.imp.name) self.setImp({ name: 'Examen enganxat' }); };
-    vals.impStatus = imp.status; vals.impStatusStyle = 'font-size: 14px; color: ' + (imp.err ? '#ffa39a' : '#6fe0c0');
+    vals.impStatus = imp.status; vals.impStatusStyle = 'font-size: 14px; color: ' + (imp.err ? '#e3aaa3' : '#93cbb6');
     vals.impReady = !!imp.qs;
     vals.impName = imp.name; vals.onImpName = function (e) { self.setImp({ name: e.target.value }); };
     vals.impKey = imp.key; vals.onImpKey = function (e) { self.setImp({ key: e.target.value }); };
