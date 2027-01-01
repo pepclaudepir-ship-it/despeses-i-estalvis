@@ -15,3 +15,14 @@ Les dades es guarden només al dispositiu: en aquest repositori no n'hi ha cap.
 - `local.js`: desa les dades al dispositiu i fa les còpies de seguretat.
 - `importa.js`: llegeix extractes de Revolut o del banc (CSV i XLSX) dins del telèfon.
 - `sw.js`: permet obrir-la sense connexió. Si canvies un fitxer, canvia també el valor de `V` perquè els mòbils rebin la versió nova.
+
+# PIR
+
+A la carpeta `pir/` hi ha una segona app, per estudiar el PIR: simulacres, llibreta d'errors i prelectures. S'instal·la igual, des de l'adreça web acabada en `/pir/`.
+
+Aquí només hi ha el codi: ni les preguntes ni els resultats. El primer cop es carreguen al mòbil amb el fitxer que desa la versió de Claude.
+
+- `index.html`, `app.js`: l'app. Es generen a partir de la versió de Claude.
+- `local.js`: desa les dades al dispositiu.
+- `copia.js`: passa les dades entre el mòbil i la versió de Claude amb un fitxer.
+- `sw.js`: permet obrir-la sense connexió. Si canvies un fitxer, canvia també el valor de `V`.
