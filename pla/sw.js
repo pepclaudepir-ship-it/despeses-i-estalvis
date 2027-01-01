@@ -1,5 +1,5 @@
 // Desa l'app al dispositiu perquè s'obri sense connexió
-const V = 'pla-1', FILES = ["./", "app.js", "estil.css", "local.js", "archivo.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
+const V = 'pla-2', FILES = ["./", "app.js", "estil.css", "local.js", "archivo.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pla-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
