@@ -61,7 +61,7 @@
     const $ = i => document.getElementById(i), say = t => ($('bkMsg').textContent = t);
     let pending = null;
     $('bkSave').onclick = async () => {
-      try { await save({ filename: 'copia-despeses-i-estalvis.json', data: JSON.stringify({ app: 'despeses-i-estalvis', v: 1, docs: await all() }) }); }
+      try { await save({ filename: 'copia-banc.json', data: JSON.stringify({ app: 'despeses-i-estalvis', v: 1, docs: await all() }) }); }
       catch { say("No s'ha pogut desar la còpia."); }
     };
     $('bkLoad').onclick = () => $('bkFile').click();

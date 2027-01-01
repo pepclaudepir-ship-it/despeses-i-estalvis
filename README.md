@@ -1,4 +1,4 @@
-# Despeses i estalvis
+# BANC
 
 App per portar els estalvis i les despeses mes a mes. S'instal·la al mòbil des del navegador i funciona sense connexió.
 
