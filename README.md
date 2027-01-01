@@ -35,3 +35,13 @@ Les dades es guarden només al dispositiu. Els avisos es fan amb el calendari de
 
 - `index.html`, `estil.css`, `app.js`: l'app.
 - `sw.js`: permet obrir-la sense connexió. Si canvies un fitxer, canvia també el valor de `V`.
+
+# PLA
+
+A la carpeta `pla/` hi ha una quarta app: dies que falten per a l'examen, cronòmetre, tasques del dia, calendari d'assignatures, simulacres i estratègia. S'instal·la igual, des de l'adreça web acabada en `/pla/`.
+
+Aquí només hi ha el codi: ni el calendari ni els resultats. El primer cop es carreguen al mòbil amb el fitxer que desa la versió de Claude. El cronòmetre només se sincronitza amb els widgets a la versió de Claude; l'app instal·lada funciona pel seu compte.
+
+- `index.html`, `estil.css`, `app.js`: l'app. La versió de Claude és la mateixa sense la línia marcada `<!--local-->`.
+- `local.js`: desa les dades al dispositiu.
+- `sw.js`: permet obrir-la sense connexió. Si canvies un fitxer, canvia també el valor de `V`.
