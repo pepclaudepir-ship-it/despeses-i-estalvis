@@ -165,9 +165,11 @@ const inp=c=>c?(Math.abs(c)/100).toFixed(c%100?2:0).replace('.',','):'',nid=()=>
 
 let real=new Map,demo=null,ym=today().slice(0,7),col=null,ready=false,mem=false,ed=null,edG=null,touched=false,queue=Promise.resolve(),undo=null,tt=0,pend=null,dl=null;
 const docs=()=>demo||real,of=k=>[...docs()].filter(([,d])=>d.k===k).map(([id,d])=>({id,...d}));
-const date=(f,m)=>m+'-'+p2(Math.min(f.day,dim(m)));
+// La nòmina no compta fins al dia 30 (28 al febrer): abans surt com a pendent
+const isN=x=>x.t==='i'&&norm(x.c||'')==='nomina',dN=m=>m.endsWith('-02')?28:30,penN=(x,m)=>isN(x)&&m===today().slice(0,7)&&+today().slice(8)<dN(m),txN=(p,m)=>p?`La nòmina (${eur(p)}) comptarà el dia ${dN(m)}.`:'';
+const date=(f,m)=>m+'-'+p2(isN(f)?dN(m):Math.min(f.day,dim(m)));
 const items=m=>[...of('m').filter(x=>x.d.startsWith(m)),...of('f').filter(f=>f.from<=m&&(!f.to||f.to>=m)).map(f=>({...f,d:date(f,m)}))];
-const tot=m=>{const r={d:0,i:0,e:0};for(const x of items(m))r[x.t]+=x.a;r.q=r.i-r.d-r.e;return r};
+const tot=m=>{const r={d:0,i:0,e:0,p:0};for(const x of items(m))r[penN(x,m)?'p':x.t]+=x.a;r.q=r.i-r.d-r.e;return r};
 // Estalvi acumulat fins avui, per objectiu ('' = general)
 const saved=(t=today())=>{const r={};for(const s of of('s'))r['']=(r['']||0)+s.a;const put=x=>{if(x.t==='e'&&x.d<=t){const g=docs().has(x.g)?x.g:'';r[g]=(r[g]||0)+x.a}};of('m').forEach(put);
  for(const f of of('f'))for(let m=f.from;m<=t.slice(0,7)&&(!f.to||m<=f.to);m=shift(m,1))put({...f,d:date(f,m)});for(const o of of('o'))r[o.id]=(r[o.id]||0)+(o.init||0);return r};
@@ -220,7 +222,7 @@ function render(){
  const lead=(p,s,v,f,h,x,ns)=>{$(p+'s').textContent=s;const n=$(p+'n');n.parentNode.classList.toggle('l',f!=='n'&&Math.abs(v)>=999950);num(n,v,f);$(p+'h').innerHTML=esc(h)+(!ns&&ym>=cur?'<i aria-hidden="true">*</i>':'');$(p+'t').textContent=x};
  const ov=of('l').filter(l=>l.a<list.reduce((a,x)=>x.t==='d'&&x.c===l.c?a+x.a:a,0)).length,nl=of('l').length,lt=nl?ov?` ${ov} de ${nl} límits superats.`:' Cap límit superat.':'';
  lead('hv',ml+(now?` · Dia ${+today().slice(8)} de ${dim(ym)}`:''),Math.abs(t.q),'',t.q<0?(ym<cur?'Van faltar '+A_+mn:'Et falten '+(now?'aquest mes':A_+mn)):now?'Per gastar aquest mes':ym<cur?'Van sobrar '+A_+mn:'Previst '+A_+mn,
-  !t.i?(t.d||t.e?'Encara no hi ha cap ingrés aquest mes.':'Encara no hi ha cap moviment aquest mes.'):t.q<0?`Han entrat ${e0(t.i)}, i has gastat i estalviat més.`+lt:now?(left>1?`${e0(Math.floor(t.q/left/100)*100)} al dia durant ${left} dies, amb els fixos ja descomptats.`:"És l'últim dia del mes.")+lt:`El ${Math.round(t.q/t.i*100)} % dels ${e0(t.i)} que han entrat.`+lt);
+  !t.i?t.p?txN(t.p,ym)+lt:(t.d||t.e?'Encara no hi ha cap ingrés aquest mes.':'Encara no hi ha cap moviment aquest mes.'):t.q<0?`Han entrat ${e0(t.i)}, i has gastat i estalviat més.${t.p?' '+txN(t.p,ym):''}`+lt:now?(left>1?`${e0(Math.floor(t.q/left/100)*100)} al dia durant ${left} dies, amb els fixos ja descomptats.`:"És l'últim dia del mes.")+(t.p?' '+txN(t.p,ym):'')+lt:`El ${Math.round(t.q/t.i*100)} % dels ${e0(t.i)} que han entrat.`+lt);
  $('hero').classList.toggle('neg',t.q<0);$('tag').hidden=ym<cur;$('tag').textContent=now?'Mes en curs':'Previsió';
  // Despesa acumulada
  num($('dv'),t.d);const day=ym===cur?+today().slice(8):dim(ym),A=accum(ym,day),P=accum(shift(ym,-1),dim(shift(ym,-1))),pa=P[Math.min(day,P.length-1)],df=A[day]-pa;
@@ -250,12 +252,12 @@ function render(){
 // Pàgina global: tot el que hi ha estalviat, sigui quin sigui el mes triat
 const first=()=>[...of('m').map(x=>x.d.slice(0,7)),...of('f').map(x=>x.from)].sort()[0],results=to=>{let a=0;const f=first();if(f)for(let m=f;m<=to;m=shift(m,1))a+=tot(m).q;return a},wealth=m=>Object.values(saved(m+'-31')).reduce((a,b)=>a+b,0)+results(m);
 function globalV(){const T=today(),cur=T.slice(0,7),c=tot(cur),has=docs().size>0,ms=Array.from({length:+cur.slice(5)+1},(_,i)=>shift(cur.slice(0,4)+'-01',i-1)),Z=ms.length-1,V=ms.map(wealth),sum=V[Z],sv=saved(cur+'-31'),res=results(cur),hd=m=>M[m.slice(5)-1];
- $('ghero').classList.toggle('neg',sum<0);lead2('vg',`Fins a final ${de(cur)}`,sum,sum<0?'En negatiu en total':'Estalviats en total',!has?'Aquí veuràs el teu estalvi general més el que et sobri cada mes.':`Estalvi general${of('o').length?', objectius':''} i resultat de cada mes, tot sumat.${sum-V[0]?` Són ${e0(Math.abs(sum-V[0]))} ${sum>V[0]?'més':'menys'} que a principi d'any.`:''}`);
+ $('ghero').classList.toggle('neg',sum<0);lead2('vg',`Fins a final ${de(cur)}`,sum,sum<0?'En negatiu en total':'Estalviats en total',!has?'Aquí veuràs el teu estalvi general més el que et sobri cada mes.':`Estalvi general${of('o').length?', objectius':''} i resultat de cada mes, tot sumat.${c.p?' '+txN(c.p,cur):''}${sum-V[0]?` Són ${e0(Math.abs(sum-V[0]))} ${sum>V[0]?'més':'menys'} que a principi d'any.`:''}`);
  $('gp0').hidden=$('s4').hidden=has;$('s4').hidden=has||!!demo;$('gpan').hidden=$('gpe').hidden=!has;$('gph').textContent=has?'On els tens':'Per començar';
  const gs=of('o').sort((a,b)=>(sv[b.id]||0)-(sv[a.id]||0)),rw=(k,n,s,v,z,at)=>`<button class="pr" data-key="${esc(k)}" ${at}><b>${esc(n)}</b><span class="v">${v}</span><span class="s">${esc(s)}</span><span class="s">${z}</span></button>`;
  put('gpan',rw('_','Estalvi general',of('s').length?`Punt de partida: ${eur(of('s')[0].a)}`:'Toca per posar el que ja tens',e0(sv['']||0),'Edita','data-sal="1"')+rw('q','Resultat dels mesos',`${cap(hd(cur))}: ${c.q>0?'+':''}${e0(c.q)}`,(res>0?'+':'')+e0(res),'Mes a mes','data-go="any"')+gs.slice(0,4).map(g=>rw(g.id,g.name,`Objectiu: ${eur(g.a)}`,e0(sv[g.id]||0),Math.floor(Math.max(0,sv[g.id]||0)/g.a*100)+' % fet','data-go="objectius"')).join('')+(gs.length?'':rw('n','Crea un objectiu','Un coixí, unes vacances, un cotxe','+','','data-ng="1"')));
  $('nh').textContent=cap(hd(cur));num($('nn'),Math.abs(c.q));$('ns').textContent=c.q<0?'Et falten aquest mes':'Et queden per gastar';
- put('last',of('m').concat(items(cur).filter(x=>x.k==='f')).filter(x=>x.d<=T).sort((a,b)=>a.d<b.d?1:-1).slice(0,4).map(rowH).join('')||'<p class="mut">Encara no hi ha cap moviment.</p>',1);
+ put('last',of('m').concat(items(cur).filter(x=>x.k==='f')).filter(x=>x.d<=T&&!penN(x,x.d.slice(0,7))).sort((a,b)=>a.d<b.d?1:-1).slice(0,4).map(rowH).join('')||'<p class="mut">Encara no hi ha cap moviment.</p>',1);
  const s=$('evo'),W=s.clientWidth||400,H=s.clientHeight||200,lo=Math.min(0,...V),hi=Math.max(1,...V),X=i=>8+i/Z*(W-16),Y=v=>H-26-(v-lo)/(hi-lo||1)*(H-40),p=V.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');EV={V,X,Y,W,ms};
  s.innerHTML=`<path d="${p}L${X(Z)} ${H-24}L${X(0)} ${H-24}z" fill="#03102b" fill-opacity=".14"/><path d="${p}" fill="none" stroke="#03102b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><text x="${X(0)}" y="${H-4}">Principi d'any</text><text x="${X(Z)}" y="${H-4}" text-anchor="end">${cap(hd(cur))}</text><line id="evl" y1="0" y2="${H-24}" stroke="#03102b" opacity="0"/><circle id="evd" r="7" fill="#03102b" stroke="var(--y)" stroke-width="2"/>`;evoAt(Z)}
 let EV=null;const lead2=(p,s,v,h,x)=>{$(p+'s').textContent=s;$(p+'b').classList.toggle('l',Math.abs(v)>=999950);num($(p+'n'),v);$(p+'h').textContent=h;$(p+'t').textContent=x};
@@ -280,8 +282,8 @@ function drawYear(){
  put('taula','<table><thead><tr><th>Mes</th><th>Ingressos</th><th>Despeses</th><th>Estalvi</th><th>Sobrant</th></tr></thead><tbody>'+ys.map(y=>`<tr${y.m>cur?' class="mut"':''}><td>${cap(mname(y.m))}${y.m>cur?' (previst)':''}</td><td>${eur(y.i)}</td><td>${eur(y.d)}</td><td>${eur(y.e)}</td><td>${eur(y.q)}</td></tr>`).join('')+'</tbody></table>')}
 const read=m=>{const v=tot(m);$('read').textContent=m>today().slice(0,7)?`${cap(mname(m))}, previst: entraran ${e0(v.i)}, en gastaràs ${e0(v.d)} i n'estalviaràs ${e0(v.e)}.`:`${cap(mname(m))}: entren ${e0(v.i)}, en gastes ${e0(v.d)} i n'estalvies ${e0(v.e)}.`};
 $('cols').onpointerover=$('cols').onfocusin=e=>{const c=e.target.closest('[data-m]');if(c)read(c.dataset.m)};$('cols').onpointerleave=()=>read(ym);$('cols').addEventListener('focusin',$('cols').onfocusin);
-const rowH=x=>{const t=today();return`<div class="row" data-key="${esc(x.id)}"><button class="mv${x.d>t?' pen':''}" data-mv="${esc(x.id)}">${ico(x.t==='e'?'\u0002':x.c,x.t)}<span><b>${esc(label(x))}</b><span class="s mut">${[x.t==='e'?x.a<0?"Retirada d'estalvi":'Estalvi':'',esc(x.n),x.k==='f'?'Cada mes':'',x.d>t?'Pendent':''].filter(Boolean).join(' · ')}</span></span><span class="a">${x.t==='i'?'+':x.t==='d'?'−':''}${eur(x.a)}</span></button></div>`};
-const rowF=x=>`<div class="row" data-key="${esc(x.id)}"><button class="mv fx" data-mv="${esc(x.id)}" aria-label="Edita ${esc(x.n||label(x))}, ${eur(x.a)}">${ico(x.t==='e'?'\u0002':x.c,x.t)}<span><b>${esc(x.n||label(x))}</b><span class="s mut">${x.n?esc(label(x))+' · ':''}Dia ${x.day}</span></span><span class="a">${eur(x.a)}</span>${PEN}</button></div>`;
+const rowH=x=>{const t=today(),pd=x.d>t||penN(x,x.d.slice(0,7));return`<div class="row" data-key="${esc(x.id)}"><button class="mv${pd?' pen':''}" data-mv="${esc(x.id)}">${ico(x.t==='e'?'\u0002':x.c,x.t)}<span><b>${esc(label(x))}</b><span class="s mut">${[x.t==='e'?x.a<0?"Retirada d'estalvi":'Estalvi':'',esc(x.n),x.k==='f'?'Cada mes':'',pd?'Pendent':''].filter(Boolean).join(' · ')}</span></span><span class="a">${x.t==='i'?'+':x.t==='d'?'−':''}${eur(x.a)}</span></button></div>`};
+const rowF=x=>`<div class="row" data-key="${esc(x.id)}"><button class="mv fx" data-mv="${esc(x.id)}" aria-label="Edita ${esc(x.n||label(x))}, ${eur(x.a)}">${ico(x.t==='e'?'\u0002':x.c,x.t)}<span><b>${esc(x.n||label(x))}</b><span class="s mut">${x.n?esc(label(x))+' · ':''}Dia ${isN(x)?dN(ym):x.day}</span></span><span class="a">${eur(x.a)}</span>${PEN}</button></div>`;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const WD=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'],ahir=()=>{const d=new Date;d.setDate(d.getDate()-1);return`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`};
 function drawList(list=items(ym)){
@@ -310,6 +312,7 @@ const sc=()=>document.documentElement.style.setProperty('--sc',Math.min(1,scroll
 // Intro: el rètol s'encén i vola fins a la capçalera
 function intro(){const n=$('intro'),lit=()=>{document.body.classList.add('lit');shown()?.closest('[data-view]').classList.add('ent')};if(!n)return lit();if(calm.matches||pend?.ym){n.remove();return lit()}
  let done=false;const out=()=>{if(done)return;done=true;const g=n.firstChild,a=g.getBoundingClientRect(),b=document.querySelector('.logo').getBoundingClientRect();lit();g.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`}],{duration:650,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});n.style.pointerEvents='none';n.animate([{backgroundColor:'#06163a',opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:750,fill:'forwards'}).onfinish=()=>n.remove()};n.onclick=out;setTimeout(out,2300)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)render()});
 $('avui').onclick=()=>{go(today().slice(0,7));pmO(false)};
 $('q').oninput=()=>drawList();$('ft').onchange=e=>{fil=e.target.value;drawList()};$('all').onclick=()=>{all=!all;render()};
 addEventListener('keydown',e=>{if(!ready||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.matches('input,select'))return;if((view==='global'||view==='objectius')&&/^Arrow/.test(e.key))return;if(e.key==='Escape'){pmO(false);dockO(false)}else if(e.key==='ArrowLeft')go(shift(ym,-1));else if(e.key==='ArrowRight')go(shift(ym,1));else if(e.key==='n'){e.preventDefault();openM()}});
@@ -334,11 +337,11 @@ function drawC(){const t=ty(),e=t==='e',it=(k,l)=>`<button type="button" class="
 const setT=c=>{const t=ty(),e=t==='e';$('fM').dataset.t=t;$('lR').hidden=!e;const n={};for(const x of[...of('m'),...of('f')])if(x.t===t)n[x.c]=(n[x.c]||0)+1;
  const o=e?['',...of('o').map(g=>g.id)]:[...cats(t),'\u0001'];cat=o.includes(c)?c:e?'':t==='i'?cats(t).sort((a,b)=>(n[b]||0)-(n[a]||0))[0]:null;
  const g=!e&&groups(t).find(g=>g[2].includes(cat)),l=cat===null?'Tria el tipus de despesa':cat==='\u0001'?'Nova categoria':e?docs().get(cat)?.name||'Estalvi general':cat;
- $('mCb').innerHTML=`${!e&&cat&&cat!=='\u0001'?ico(cat,''):''}<span><b>${esc(l)}</b>${g&&g[0]&&g[0]!==cat?`<small>${esc(g[0])}</small>`:''}</span>${CH}`;$('mCb').classList.toggle('no',cat===null);$('mN').hidden=e||cat!=='\u0001';ddO(false)};
+ $('mCb').innerHTML=`${!e&&cat&&cat!=='\u0001'?ico(cat,''):''}<span><b>${esc(l)}</b>${g&&g[0]&&g[0]!==cat?`<small>${esc(g[0])}</small>`:''}</span>${CH}`;$('mCb').classList.toggle('no',cat===null);$('mN').hidden=e||cat!=='\u0001';ddO(false);fixUI()};
 // Una despesa fixa es corregeix tota o només a partir del mes que s'està mirant
 const fixed=()=>ed&&docs().get(ed)?.k==='f'&&$('mF').checked,allM=()=>$('w2').checked;
-function fixUI(){const o=ed&&docs().get(ed),f=o?.k==='f',on=!!fixed(),past=f&&o.from<ym,d=de(ym);$('dtR').hidden=on;$('mDL').hidden=!on;$('lS').hidden=!on||!past;$('w1s').textContent='Des '+d;
- $('mH').hidden=!f||!past&&on;$('mH').textContent=!on?`Quedarà com un sol moviment. Deixarà de repetir-se des ${d}.`:allM()?'Es corregirà a tots els mesos, també els que ja han passat.':`Els mesos abans ${d} queden igual.`;
+function fixUI(){const o=ed&&docs().get(ed),f=o?.k==='f',on=!!fixed(),past=f&&o.from<ym,d=de(ym);const nm=$('mF').checked&&isN({t:ty(),c:cat});$('dtR').hidden=on;$('mDL').hidden=!on||nm;$('lS').hidden=!on||!past;$('w1s').textContent='Des '+d;
+ $('mH').hidden=!f||!past&&on;$('mH').textContent=!on?`Quedarà com un sol moviment. Deixarà de repetir-se des ${d}.`:allM()?'Es corregirà a tots els mesos, també els que ja han passat.':`Els mesos abans ${d} queden igual.`;if(nm){$('mH').textContent=(on&&past?$('mH').textContent+' ':'')+'La nòmina compta a partir del dia 30 de cada mes (28 al febrer).';$('mH').hidden=false}
  const t=f?o.t:ty();$('mT').textContent=ed?f?{d:'Edita la despesa fixa',i:"Edita l'ingrés fix",e:"Edita l'estalvi fix"}[t]:'Edita':$('mF').checked?'Nou fix mensual':'Nou moviment';
  $('mX').hidden=!ed;$('mX').textContent=f&&past&&!(on&&allM())?`Atura des ${d}`:f?'Elimina de tots els mesos':'Elimina'}
 function openM(x={},id=null){
@@ -356,7 +359,7 @@ function saveM(){
  const t=ty(),a=parse($('mA').value),err=(m,f)=>bad('mE',m,f);
  if(!(a>0))return err('Escriu un import més gran que zero, per exemple 12,50.','mA');
  let c=cat;if(c===null){ddO(true);return err('Tria el tipus de despesa.','mCb')}if(t!=='e'&&c==='\u0001'){c=$('mN').value.trim();if(!c)return err('Posa un nom a la categoria nova.','mN');c=cats(t).find(k=>norm(k)===norm(c))||c}
- const fx=fixed(),dd=+$('mDd').value;if(fx&&!(Number.isInteger(dd)&&dd>=1&&dd<=31))return err('El dia ha de ser entre 1 i 31.','mDd');
+ if($('mF').checked&&isN({t,c}))$('mDd').value=30;const fx=fixed(),dd=+$('mDd').value;if(fx&&!(Number.isInteger(dd)&&dd>=1&&dd<=31))return err('El dia ha de ser entre 1 i 31.','mDd');
  let d=fx?date({day:dd},ym):$('mD').value;if(!/^\d{4}-\d\d-\d\d$/.test(d))return err('Tria una data.','mD');if(!ed&&!touched&&ym===today().slice(0,7))d=today();
  const b={t,a:t==='e'&&$('r2').checked?-a:a,n:$('mO').value.trim(),...(t==='e'?{g:cat}:{c})},old=ed&&docs().get(ed),m=d.slice(0,7),ops=[];
  if($('mF').checked){const f={k:'f',...b,day:+d.slice(8),from:m};
