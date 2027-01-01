@@ -27,66 +27,25 @@ const MES = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'ago
 let mes = -1, view = '', docs = {}, marks = {}, db = null, cur = '', cover = false, state = 'load';
 const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 const next = d => { const t = today(); for (const x of d.split(' ').filter(Boolean)) { const k = x < 0 ? new Date(2026, 11, 31) : new Date(2027, 0, +x); if (k >= t) return +k === +t ? 'Avui' : k.getDate() + (k.getMonth() ? ' de desembre' : ' de gener'); } return d ? 'Ja repassada' : 'Sense dia al calendari'; };
-const say = t => { const o = $('toast'); o.textContent = t; o.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => (o.hidden = true), 4000); };
+const say = t => { const o = $('toast'); o.textContent = t; o.style.padding = '12px 20px'; o.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => (o.hidden = true), 4000); };
 const errs = a => (window.CUA ? CUA.S.concepts.filter(c => c.area === a).length : 0);
 
 /* ---------- navegació ---------- */
 const where = () => { const h = location.hash.slice(1); return h.startsWith('errors') ? 'errors' : h === 'prelectura' || SUBJ.some(s => s[0] === h) ? 'prelectura' : VS.includes(h) ? h : 'inici'; };
-/* rail de vidre líquid: la vora del davant arriba abans que la del darrere i el color actiu només es veu dins la lent */
-const RAIL = [['dock', '[aria-current]'], ['svn', '[aria-current]'], ['cst', '[aria-current]']].map(([i, q]) => {
-  const el = $(i), base = el.querySelector('.rl'), cl = base.cloneNode(true), th = document.createElement('span');
-  cl.classList.add('cl'); cl.inert = true; cl.setAttribute('aria-hidden', 'true'); cl.querySelectorAll('button').forEach(b => { b.tabIndex = -1; delete b.dataset.h; delete b.dataset.sv; }); th.className = 'th'; el.append(th, cl);
-  return { el, q, base, cl, th, l: 0, r: 0, L: 0, a: null, raf: 0 };
-});
-const lim = x => Math.min(1, Math.max(0, x)), suau = x => { x = lim(x); return x * x * (3 - 2 * x); }, frena = x => 1 - (1 - lim(x)) ** 3;
-function pon(o) {
-  const { base, cl, th, l, r, L, a } = o, ox = base.offsetLeft, oy = base.offsetTop, W = base.offsetWidth, H = base.offsetHeight, ex = 12 * L, ey = 3 * L, x = l - ex, y = a.offsetTop - ey, w = r - l + 2 * ex, h = a.offsetHeight + 2 * ey;
-  th.style.cssText = `--L:${L.toFixed(3)};width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform:translate(${(ox + x).toFixed(1)}px,${(oy + y).toFixed(1)}px)`;
-  if (L < .01) { base.style.clipPath = ''; cl.style.visibility = ''; o.el.style.scale = ''; return; }
-  const R = h / 2, m = 1 + .16 * L, cx = x + w / 2, cy = y + h / 2, B = 99, rr = (x, y, w, h, R) => `M${x + R} ${y}H${x + w - R}A${R} ${R} 0 0 1 ${x + w - R} ${y + h}H${x + R}A${R} ${R} 0 0 1 ${x + R} ${y}Z`;
-  base.style.clipPath = `path(evenodd,"M${-B} ${-B}H${W + B}V${H + B}H${-B}Z${rr(x, y, w, h, R)}")`;
-  cl.style.cssText = `visibility:visible;left:${ox}px;top:${oy}px;width:${W}px;height:${H}px;transform-origin:${cx}px ${cy}px;transform:scale(${m.toFixed(3)});clip-path:path("${rr(cx - w / 2 / m, cy - h / 2 / m, w / m, h / m, R / m)}")`;
-  o.el.style.scale = (1 + .025 * L).toFixed(4);
-}
-function rail(now, solo) {
-  for (const o of RAIL) {
-    if (solo && o.el !== solo) continue;
-    const a = o.base.querySelector(o.q); if (!a) { cancelAnimationFrame(o.raf); if (o.a) { o.L = 0; pon(o); o.el.classList.remove('mv'); } o.a = null; o.th.style.visibility = 'hidden'; continue; }
-    if (!a.offsetWidth) continue;
-    const l = a.offsetLeft, r = l + a.offsetWidth;
-    if (now === true && o.a === a && o.L && o.l1 === l && o.r1 === r) continue;
-    if (now === true || calm.matches || !o.a || !o.r) { cancelAnimationFrame(o.raf); o.el.classList.remove('mv'); Object.assign(o, { a, l, r, L: 0 }); pon(o); if (o.el.scrollWidth > o.el.clientWidth) o.el.scrollLeft = l - 40; continue; }
-    if (o.a === a) continue;
-    cancelAnimationFrame(o.raf); const l0 = o.l, r0 = o.r, L0 = o.L, der = l > l0, t0 = performance.now(); Object.assign(o, { a, l1: l, r1: r }); o.el.classList.add('mv');
-    if (o.el.scrollWidth > o.el.clientWidth) o.el.scrollTo({ left: l - 40, behavior: 'smooth' });
-    const pas = t => { const d = Math.max(0, t - t0), f = frena(d / 280), b = suau(d / 400); o.l = l0 + (l - l0) * (der ? b : f); o.r = r0 + (r - r0) * (der ? f : b); o.L = d < 140 ? L0 + (1 - L0) * suau(d / 140) : 1 - suau((d - 420) / 300); if (d < 720) { pon(o); o.raf = requestAnimationFrame(pas); } else { o.L = 0; o.l = l; o.r = r; o.el.classList.remove('mv'); pon(o); } };
-    o.raf = requestAnimationFrame(pas);
-  }
-}
-const mark = (id, f) => $(id).querySelectorAll('.rl:not(.cl) button').forEach(b => (f(b) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
-const subnav = () => { mark('svn', b => b.dataset.sv === document.body.dataset.sv); rail(); };
-$('svn').addEventListener('click', e => { const b = e.target.closest('[data-sv]'); if (b && window.SIM) SIM.setState({ view: b.dataset.sv, confirm: '', cfgError: '' }); });
+const dockO = on => { $('dock').classList.toggle('open', on); for (const b of $('dock').querySelectorAll('button')) b.hasAttribute('aria-current') ? b.setAttribute('aria-expanded', on) : b.removeAttribute('aria-expanded'); };
+const sc = () => document.documentElement.style.setProperty('--sc', Math.min(1, scrollY / Math.max(300, innerHeight * .7)).toFixed(3));
 const draw = () => (view === 'inici' ? home() : view === 'errors' ? CUA.render() : view === 'prelectura' ? pre() : 0);
-const views = [...document.querySelectorAll('main>[data-view]')];
-let tv = 0;
 function route() {
-  const v = where(), old = view, ch = v !== old, y0 = scrollY; view = v;
-  clearTimeout(tv); views.forEach(s => { s.classList.remove('entra', 'surt'); s.style.cssText = ''; });
-  const A = views.find(s => s.dataset.view === old), B = views.find(s => s.dataset.view === v), anim = ch && A && !calm.matches, box = anim && A.getBoundingClientRect();
-  document.body.dataset.v = v; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = getComputedStyle(document.body).getPropertyValue('--hd').trim();
-  mark('dock', b => b.dataset.h === v); mark('cst', b => b.dataset.h === (location.hash.slice(1) || 'errors'));
-  views.forEach(s => { s.hidden = s !== B && !(anim && s === A); });
-  draw(); if (ch || v === 'prelectura') scrollTo(0, 0);
-  if (anim) {
-    const dir = VS.indexOf(v) > VS.indexOf(old) ? 1 : -1;
-    for (const s of [A, B]) s.style.setProperty('--dir', dir);
-    Object.assign(A.style, { top: box.top + 'px', left: box.left + 'px', width: box.width + 'px' }); A.inert = true; A.classList.add('surt'); B.classList.add('entra');
-    tv = setTimeout(() => { A.hidden = true; views.forEach(s => { s.classList.remove('entra', 'surt'); s.style.cssText = ''; }); }, 430);
-  }
-  views.forEach(s => (s.inert = s !== B)); rail();
+  const v = where(), ch = v !== view; view = v; document.body.dataset.v = v; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = getComputedStyle(document.body).getPropertyValue('--hd').trim();
+  document.querySelectorAll('main>[data-view]').forEach(s => { s.hidden = s.dataset.view !== v; if (ch && !s.hidden) { s.classList.add('ent'); setTimeout(() => s.classList.remove('ent'), 1000); } });
+  $('dock').querySelectorAll('button').forEach((b, i) => { const on = b.dataset.h === v; on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); if (on) { $('dock').style.setProperty('--i', i); $('dock').style.setProperty('--c', VS.map((_, k) => (k === i ? '1fr' : '0fr')).join(' ')); } });
+  dockO(false); draw(); if (ch || v === 'prelectura') scrollTo(0, 0); sc();
 }
 const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
-addEventListener('hashchange', route);
+addEventListener('hashchange', route); addEventListener('scroll', sc, { passive: true });
+$('dock').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = $('dock').classList.contains('open'); if (!on || b.hasAttribute('aria-current')) { e.stopPropagation(); dockO(!on); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#dock')) dockO(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') dockO(false); });
 document.addEventListener('click', e => {
   const h = e.target.closest('[data-h]'), a = e.target.closest('[data-ar]'), p = e.target.closest('[data-pr]');
   if (h) go(h.dataset.h);
@@ -146,21 +105,22 @@ function home() {
 $('hEv').addEventListener('click', e => { const b = e.target.closest('[data-mes]'); if (b) { mes = +b.dataset.mes; home(); document.querySelector(`[data-mes="${mes}"]`).focus({ preventScroll: true }); } });
 
 /* ---------- prelectura ---------- */
+const BR = '<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#brp"/></svg>';
 const list = a => '<ul>' + a.map(x => (Array.isArray(x) ? `<li>${F(x[0])}${list(x.slice(1))}</li>` : `<li>${F(x)}</li>`)).join('') + '</ul>';
 const con = (c, id) => `<section class="pan"><div class="hd"><h3>${F(c.t)}</h3><button class="mk" data-k="${id}" aria-pressed="${!!(marks[cur] || {})[id]}">Repassar</button></div>${c.why ? `<p class="why">${F(c.why)}</p>` : ''}<div class="body">${c.tb ? `<div class="scroll"><table><tr>${c.tb[0].map(x => `<th>${F(x)}</th>`).join('')}</tr>${c.tb.slice(1).map(r => `<tr>${r.map(x => `<td>${F(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}${c.l ? list(c.l) : ''}${c.x ? `<p class="trap"><b>Compte:</b> ${F(c.x)}</p>` : ''}</div></section>`;
-const esc = $('ePre').innerHTML, rows = v => (typeof v === 'string' ? JSON.parse(v) : v || []);
+const rows = v => (typeof v === 'string' ? JSON.parse(v) : v || []);
 function pre() {
   const s = SUBJ.find(x => x[0] === location.hash.slice(1)), d = s && docs[s[0]], m = $('pre'); cur = s ? s[0] : '';
   if (!s) {
     const done = SUBJ.filter(x => docs[x[0]]).length;
-    m.innerHTML = esc + `<div class="vh"><p class="sm">Assignatures</p><div class="br"><span>${state === 'load' ? '…' : done + ' de ' + SUBJ.length}</span></div><p class="h">prelectures fetes</p><p class="tx">${state === 'off' ? 'No s’han pogut carregar les prelectures. Torna a obrir l’app.' : 'Primer el mapa, després el detall. Una assignatura en menys de 10 minuts.'}</p></div><div class="pan list">${SUBJ.map(x => { const q = docs[x[0]], e = errs(x[3]); return `<button class="sub${q ? ' ok' : ''}" data-h="${x[0]}"><b>${E(x[1])}</b><small>${next(x[2])}${e ? ' · ' + e + ' errors a la llibreta' : ''}</small><i>${q ? '<b>' + E(q.min) + ' min</b><br>' + E(q.n) + ' conceptes' : 'Per fer'}</i></button>`; }).join('')}</div>`;
+    m.innerHTML = `<div class="vh"><p class="sm">Assignatures</p><div class="br"><span>${state === 'load' ? '…' : done + ' de ' + SUBJ.length}</span>${BR}</div><p class="h">prelectures fetes</p><p class="tx">${state === 'off' ? 'No s’han pogut carregar les prelectures. Torna a obrir l’app.' : 'Primer el mapa, després el detall. Una assignatura en menys de 10 minuts.'}</p></div><div class="pan list">${SUBJ.map(x => { const q = docs[x[0]], e = errs(x[3]); return `<button class="sub${q ? ' ok' : ''}" data-h="${x[0]}"><b>${E(x[1])}</b><small>${next(x[2])}${e ? ' · ' + e + ' errors a la llibreta' : ''}</small><i>${q ? '<b>' + E(q.min) + ' min</b><br>' + E(q.n) + ' conceptes' : 'Per fer'}</i></button>`; }).join('')}</div>`;
     return;
   }
   const e = errs(s[3]), acts = `<div class="acts"><button data-h="prelectura">Totes</button>${d ? `<button id="cov" aria-pressed="${cover}">Tapar i recordar</button>${d.pdf ? '<button id="pdf" class="p">Baixa el PDF</button>' : ''}` : ''}${e ? `<button data-ar="${E(s[3])}">Els meus ${e} errors</button>` : ''}<button data-pr='${E(JSON.stringify(s[4]))}'>Practica 25 preguntes</button></div>`;
-  const top = esc + `<div class="vh as"><p class="sm">${d ? `Uns ${E(d.min)} minuts de lectura. ${E(d.day || '')}` : next(s[2])}</p><p class="h" style="margin-top:8px">${E(s[1].split('. ')[0])}</p>${s[1].includes('. ') ? `<p class="tx">${E(s[1].split('. ')[1])}</p>` : ''}</div>${acts}`;
+  const top = `<div class="vh" style="padding-bottom:0"><p class="sm">${d ? `Uns ${E(d.min)} minuts de lectura. ${E(d.day || '')}` : next(s[2])}</p><p class="h" style="margin-top:14px;">${E(s[1].split('. ')[0])}</p>${s[1].includes('. ') ? `<p class="tx">${E(s[1].split('. ')[1])}</p>` : ''}</div>${acts}`;
   if (!d) { m.innerHTML = top + `<div class="pan"><p class="mut">${state === 'load' ? 'Carregant…' : 'Aquesta prelectura encara no està feta. Demana-la a Claude al xat amb els conceptes que vols i apareixerà aquí.'}</p></div>`; return; }
   const a = rows(d.a), b = rows(d.b);
-  m.innerHTML = top + `<div class="pan map"><h2>El mapa</h2><ol>${rows(d.map).map(x => `<li>${F(x)}</li>`).join('')}</ol></div><div class="${cover ? 'cov' : ''}" id="cons"><h2>Els teus conceptes</h2>${a.map((c, i) => con(c, 'a' + i + '-' + E(c.id || i))).join('')}${b.length ? `<h2>Afegits pels teus errors</h2>${b.map((c, i) => con(c, 'b' + i + '-' + E(c.id || i))).join('')}` : ''}</div>`;
+  m.innerHTML = top + `<div class="tile map"><h2>El mapa</h2><ol>${rows(d.map).map(x => `<li>${F(x)}</li>`).join('')}</ol></div><div class="${cover ? 'cov' : ''}" id="cons"><h2>Els teus conceptes</h2>${a.map((c, i) => con(c, 'a' + i + '-' + E(c.id || i))).join('')}${b.length ? `<h2>Afegits pels teus errors</h2>${b.map((c, i) => con(c, 'b' + i + '-' + E(c.id || i))).join('')}` : ''}</div>`;
 }
 $('pre').addEventListener('click', async e => {
   const k = e.target.closest('.mk'), b = e.target.closest('.body');
@@ -196,10 +156,15 @@ $('fE').onsubmit = async e => {
   } catch (x) { $('eE').textContent = 'No s’ha pogut desar. Torna-ho a provar.'; }
   b.disabled = false;
 };
-window.APP = { home, toCua, subnav };
+window.APP = { home, toCua };
 
-route(); rail(true);
-{ const ro = new ResizeObserver(es => es.forEach(e => rail(true, e.target))); RAIL.forEach(o => ro.observe(o.el)); document.fonts?.ready.then(() => rail(true)); }
+/* ---------- traç de pinzell ---------- */
+{ let q = 29; const R = () => (q = (q * 16807) % 2147483647) / 2147483647, f = v => v.toFixed(1), N = 40; let d = '', l = 14, e = 380; for (let i = 0; i < N; i++) { const t = i / (N - 1), c = Math.abs(t - .5) * 2; l += (R() - .5) * 16; e += (R() - .5) * 30; l = Math.max(2, Math.min(26, l)); e = Math.max(352, Math.min(398, e));
+  const hair = (a, b, y, h) => { const Y = x => y + 5 - x / 400 * 12 + Math.sin(x / 400 * Math.PI) * -5, m = (a + b) / 2, z = Y(m) * 2 - (Y(a) + Y(b)) / 2; d += `M${f(a)} ${f(Y(a))}Q${f(m)} ${f(z - h / 2)} ${f(b)} ${f(Y(b))}Q${f(m)} ${f(z + h / 2 + h)} ${f(a)} ${f(Y(a) + h * .7)}z`; };
+  const a = l + c ** 3 * (20 + R() * 46) + (1 - t) * 10, b = e - c ** 3 * (24 + R() * 80) - t * 14, y = 6 + t * 88; hair(a, b, y, 3.5 + R() * 1.2); hair(a + 150, b - 6, y, 3.4); if (R() < .4) hair(b + 3 + R() * 8, b + 12 + R() * 22, y, 1.3); if (R() < .25) hair(a - 16 - R() * 10, a - 3, y, 1.2); }
+  $('brp').setAttribute('d', d); }
+
+route();
 const tm = setTimeout(() => { if (state === 'load') { state = 'off'; if (view === 'prelectura') pre(); } }, 15000);
 (async () => {
   db = await appDb(); if (!db) { state = 'off'; draw(); return; }

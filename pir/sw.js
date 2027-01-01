@@ -1,5 +1,5 @@
 // Desa l'app al dispositiu perquè s'obri sense connexió
-const V = 'pir-05c66cb6cb', FILES = ["./", "app.js", "copia.js", "icon-180.png", "icon-192.png", "icon-512.png", "local.js", "manifest.webmanifest", "manrope.woff2", "pdf.min.js", "pdf.worker.min.js", "support.js"];
+const V = 'pir-a2e9c62174', FILES = ["./", "app.js", "archivo.woff2", "copia.js", "icon-180.png", "icon-192.png", "icon-512.png", "local.js", "manifest.webmanifest", "pdf.min.js", "pdf.worker.min.js", "support.js"];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pir-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

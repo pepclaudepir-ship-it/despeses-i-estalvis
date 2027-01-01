@@ -7,108 +7,104 @@
 <meta name="theme-color" content="#101010"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PIR"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="local.js"></script><script src="support.js"></script>
 <style>
-@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@property --la{syntax:"<color>";inherits:true;initial-value:#8c8c91}@property --lb{syntax:"<color>";inherits:true;initial-value:#6e6e75}@property --lc{syntax:"<color>";inherits:true;initial-value:#5a5a60}
-:root{color-scheme:dark;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--f:Manrope,system-ui,sans-serif;
---t-1:500 13px/16px var(--f);--t0:500 16px/24px var(--f);--t1:700 20px/24px var(--f);--f2:800 25px/32px var(--f);--t4:800 39px/48px var(--f);--t5:800 49px/56px var(--f);--t7:800 76px/80px var(--f);
---ink:#f5f5f3;--neg:#e3aaa3;--bad:#e3aaa3;--badfill:#c9655c;--est:#5aa68c;--line:#ffffff1a;--tinte:255,255,255;--brillo:#ffffff1f;--sombra:#00000047;--g1:linear-gradient(180deg,#ffffff16,#ffffff0a);--g2:#ffffff12;--campo:#00000052;--pil:.15;--pilv:.1;--caida:.4;--hh:64px;--ease:cubic-bezier(.3,.8,.3,1)}
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--ink:#fff;--line:#ffffff24;--soft:#ffffff12;--est:#5aa68c;--bad:#e3aaa3;--badfill:#c9655c;--g:max(18px,3.2vw);
+--sp:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);--out:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html{scroll-padding-block:96px 120px;-webkit-text-size-adjust:100%}
-html,body{height:auto!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--t0);font-variant-numeric:tabular-nums;overflow-x:clip;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px));transition:--la 1.2s,--lb 1.2s,--lc 1.2s}
-h1,h2,h3,p{margin:0}h1{font:var(--t4);letter-spacing:-.02em;text-wrap:balance}h2{font:var(--f2);letter-spacing:-.01em;text-wrap:balance}h3{font:var(--t1);overflow-wrap:anywhere}
-.mut{color:var(--mut)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
-/* llum ambiental */
-.amb{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.amb i{position:absolute;width:110vmax;height:110vmax;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 28%,transparent) 45%,transparent);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.amb .a{--c:var(--la);left:-50vmax;top:-55vmax;opacity:.32}.amb .b{--c:var(--lb);right:-60vmax;top:-20vmax;opacity:.3}.amb .c{--c:var(--lc);left:-20vmax;bottom:-75vmax;opacity:.32}
-[data-v=simulacres] .amb .a{transform:translate(22vmax,-4vmax)}[data-v=simulacres] .amb .b{transform:translate(-8vmax,14vmax)}[data-v=simulacres] .amb .c{transform:translate(14vmax,-6vmax)}
-[data-v=errors] .amb .a{transform:translate(44vmax,2vmax)}[data-v=errors] .amb .b{transform:translate(-20vmax,26vmax)}[data-v=errors] .amb .c{transform:translate(-16vmax,-10vmax)}
-[data-v=prelectura] .amb .a{transform:translate(64vmax,-6vmax)}[data-v=prelectura] .amb .b{transform:translate(-34vmax,6vmax)}[data-v=prelectura] .amb .c{transform:translate(30vmax,-4vmax)}
-/* vidre: 1 panell, 2 bloc interior, 3 full */
-.pan,.card,.glass{background:var(--g1);border:1px solid var(--line);border-radius:24px;padding:var(--s3);box-shadow:inset 0 1px 0 var(--brillo),0 16px 48px var(--sombra)}
-.glass{-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
-.card .card,.pan .card{background:var(--g2);border-radius:16px;padding:var(--s2);box-shadow:none}
-dialog{color:var(--ink);width:min(560px,100vw);max-width:none;max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);background:color-mix(in srgb,var(--pop) 82%,transparent);border-radius:32px 32px 0 0;margin:auto auto 0;padding:var(--s3);padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px));box-shadow:inset 0 1px 0 var(--brillo),0 -16px 64px var(--sombra);-webkit-backdrop-filter:blur(40px) saturate(160%);backdrop-filter:blur(40px) saturate(160%)}
-dialog[open]{animation:puja .42s var(--ease)}@keyframes puja{from{transform:translateY(100%)}}dialog::backdrop{background:#05060980}
-.grab{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s2)}.grab button{width:48px;padding:0;display:grid;place-items:center}
-/* capçalera i contingut */
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);height:calc(var(--hh) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--s2) 0;background:color-mix(in srgb,var(--hd) 62%,transparent);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
-header h1{font:var(--f2)}.logo{display:block;letter-spacing:-.03em}.logo b{color:var(--acc);font-weight:inherit}.pill{font:var(--t0);font-weight:700;color:var(--mut);white-space:nowrap}
-main{max-width:1264px;margin:auto;padding-inline:var(--s2);position:relative}main>[data-view]{position:relative}
-main>.entra{animation:entra .42s var(--ease)}main>.surt{position:fixed;z-index:0;pointer-events:none;animation:surt .42s var(--ease) forwards}@keyframes entra{from{transform:translateX(calc(var(--dir)*100vw))}}@keyframes surt{to{transform:translateX(calc(var(--dir)*-100vw))}}
-/* escena de la portada, a sang i per sota de la capçalera */
-.esc{position:absolute;z-index:-1;top:calc(-1*var(--hh) - 1px - env(safe-area-inset-top,0px));left:50%;width:100vw;height:560px;margin-left:-50vw;pointer-events:none;-webkit-mask:linear-gradient(#000 30%,transparent 84%);mask:linear-gradient(#000 30%,transparent 84%)}
-.esc .e1{fill:var(--e1)}.esc .e2{fill:var(--e2)}.esc .e3{fill:var(--e3)}.esc .e4{fill:var(--e4)}.esc .l{fill:none;stroke:var(--e3);stroke-width:5;stroke-linecap:round}.esc .x{fill:none;stroke:var(--e4);stroke-width:7;stroke-linecap:round}
-.hero{display:grid;gap:var(--s4);padding-block:var(--s6) var(--s4)}.vh{padding-block:var(--s6) var(--s4)}
-.sm{font:var(--t0);color:var(--t2)}.br{font:var(--t5);letter-spacing:-.03em;margin-top:var(--s1);white-space:nowrap}.h{font:var(--f2);letter-spacing:-.01em;text-wrap:balance}.tx{max-width:46ch;margin-top:var(--s2);color:var(--t2)}.tx:empty{display:none}
-.head{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s1)}.head button{flex:none}
-.trio{display:grid;gap:var(--s2)}.trio+.trio,#bk{margin-top:var(--s2)}
-/* controls */
-button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:48px;border:1px solid var(--line);border-radius:16px;padding:0 var(--s2);background:var(--g2);font-weight:800;cursor:pointer;transition:transform .2s var(--ease),background .2s}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
-@media(hover:hover){button:hover{background:#ffffff24}}
-button.p,button.p:hover,.btn.pri,.btn.primary,.btn.pri:hover,.btn.primary:hover{background:var(--y);border-color:transparent;color:var(--on)}
-.btn{font-size:16px}.btn.ghost{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}.btn.danger,.acts .del{background:color-mix(in srgb,var(--neg) 12%,transparent);border-color:color-mix(in srgb,var(--neg) 24%,transparent);color:var(--neg)}.btn.small{min-height:40px;font:var(--t-1);font-weight:800;border-radius:12px;padding:0 12px}
-.acts{display:flex;gap:var(--s1);flex-wrap:wrap}.acts .p{flex:1 0 160px}
-input,select,textarea{width:100%;min-height:48px;border:1px solid rgba(var(--tinte),.18);border-radius:16px;background:var(--campo);padding:0 var(--s2);font-size:16px}textarea{padding-block:12px;resize:vertical}input::placeholder,textarea::placeholder{color:var(--m2);opacity:1}input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0}select option,select optgroup{background:var(--pop);color:#fff}
-input[type=date]{-webkit-appearance:none;appearance:none;display:block;line-height:46px;text-align:left}::-webkit-date-and-time-value{text-align:left;margin:0}input[type=file]{padding-block:10px}input[type=checkbox],input[type=radio]{width:24px;min-height:24px;accent-color:var(--y)}
-form{display:grid;gap:var(--s2)}form>label{display:grid;gap:var(--s1);font:var(--t-1);color:var(--mut)}form>label>*{color:var(--ink)}.err{color:var(--neg);font-weight:700}.err:empty{display:none}
-/* llistes: tota la fila es toca */
-.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--s2);align-items:center;align-content:center;width:100%;min-height:64px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--s1) 0;font-weight:500}.pr:first-child{border-top:0}.pr b{font-weight:700;overflow-wrap:anywhere}.pr .v{grid-area:1/2/3/3;font-weight:700;white-space:nowrap;text-align:right}.pr .s{font:var(--t-1);color:var(--mut);margin-top:4px}@media(hover:hover){.pr:hover{background:#ffffff0a}}
-.track{display:block;height:8px;position:relative;background:rgba(var(--tinte),.12);border-radius:4px;margin:12px 0 4px}.track i{display:block;position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--acc)}.track u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
-table{border-collapse:collapse;width:100%;font:var(--t-1)}td,th{text-align:right;padding:var(--s1);border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
-#toast{position:fixed;z-index:8;left:50%;translate:-50% 0;bottom:calc(112px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 20px;width:max-content;max-width:calc(100vw - 32px);font-weight:700}
-/* barra i selectors: rail de vidre líquid */
-#dock{position:fixed;z-index:6;left:var(--s2);right:var(--s2);bottom:calc(var(--s2) + env(safe-area-inset-bottom,0px));padding:var(--s1);border-radius:36px;border:1px solid var(--line);background:color-mix(in srgb,var(--pop) 72%,transparent);box-shadow:inset 0 1px 0 var(--brillo),0 16px 40px var(--sombra);-webkit-backdrop-filter:blur(32px) saturate(160%);backdrop-filter:blur(32px) saturate(160%)}
-.rl button{background:none!important;border:0;border-radius:99px;color:var(--mut);transform:none!important;white-space:nowrap}
-#dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;padding:0;font:var(--t-1);font-weight:600}
-.seg{position:relative;background:rgba(var(--tinte),.08);border-radius:24px;padding:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:var(--s2)}.seg::-webkit-scrollbar{display:none}.seg button{height:40px;min-height:40px;padding:0 var(--s2);font-weight:600}
-.rl{position:relative;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:auto}#dock .rl{grid-auto-columns:minmax(0,1fr)}.seg .rl{width:max-content;min-width:100%}.rl.cl{position:absolute;z-index:2;pointer-events:none;visibility:hidden}
-#dock .cl button,#dock [aria-current]{color:var(--acc)}#dock .cl svg,#dock [aria-current] svg{fill:currentColor;fill-opacity:.24}#dock.mv .rl:not(.cl) button{color:var(--mut)}#dock.mv .rl:not(.cl) svg{fill:none}
-.seg .cl button,.seg [aria-current]{color:var(--ink)}.seg.mv .rl:not(.cl) button{color:var(--mut)}
-.th{--L:0;position:absolute;z-index:0;left:0;top:0;border-radius:99px;pointer-events:none;background:rgba(var(--tinte),calc(var(--pil) - var(--pilv)*var(--L)));box-shadow:inset 0 1px 1px rgba(255,255,255,calc(.14 + .5*var(--L))),inset 0 -2px 4px rgba(255,255,255,calc(.3*var(--L))),inset 0 0 12px rgba(255,255,255,calc(.16*var(--L))),0 6px 16px rgba(0,0,0,calc(var(--caida)*var(--L)))}
-.th::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;opacity:var(--L);background:conic-gradient(from 200deg,#ffffffbf,var(--acc),#ffffff99,#ffffff59,var(--acc),#ffffff99,var(--y),#ffffffbf);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-body[data-exam][data-v=simulacres] #dock,body[data-exam] #svn{display:none}body[data-exam] #simu{padding-top:var(--s2)}body[data-exam][data-v=simulacres]{padding-bottom:var(--s4)}
-@media(max-width:899px){.esc{opacity:.55}.esc .ma{transform:translateX(400px)}}@media(min-width:900px){:root{--hh:80px}header{padding-inline:max(var(--s2),calc((100vw - 1232px)/2))}.br{font:var(--t7)}.esc{height:720px}
-.hero{grid-template-columns:minmax(0,1fr) 416px;align-items:center;min-height:640px;gap:var(--s8)}.trio{grid-template-columns:7fr 5fr}.acts .p{flex:0 1 auto;padding-inline:var(--s4)}dialog{border-radius:32px;margin:auto}#toast{bottom:var(--s4)}body{padding-bottom:var(--s8)}
-#dock{top:calc(var(--s1) + env(safe-area-inset-top,0px));bottom:auto;left:50%;right:auto;transform:translateX(-50%);padding:4px;height:64px;border-radius:32px}#dock .rl{grid-auto-columns:auto}#dock button{flex-direction:row;gap:var(--s1);height:54px;padding:0 20px;font:var(--t0);font-weight:600}#dock svg{width:20px;height:20px}}
-@media(prefers-reduced-transparency:reduce){.glass,header,#dock,dialog{background:var(--pop)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,header,#dock,dialog{background:var(--pop)}}
-/* entrada */
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:var(--bg);animation:out .4s .9s ease-in forwards}#intro p{font:var(--t7);letter-spacing:-.04em}#intro b{font-weight:inherit;color:var(--m2)}@keyframes out{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}#intro{display:none}}
-/* inici */
-#eN{display:block;font:var(--t4);letter-spacing:-.02em;margin-top:var(--s1)}#eS{color:var(--mut)}
-#hEv{display:flex;gap:var(--s2);height:232px;margin-top:var(--s3);position:relative}#hEv button{flex:1;padding:0;background:none;border:0;display:flex;flex-direction:column;gap:var(--s1);font:var(--t-1);font-weight:700;color:var(--mut)}#hEv .col{flex:1;display:flex;align-items:flex-end;width:100%}#hEv .col i{display:block;position:relative;width:100%;max-width:112px;margin:auto auto 0;background:rgba(var(--tinte),.14);border-radius:8px 8px 0 0;font-style:normal}#hEv .col b{position:absolute;inset:var(--s1) 0 auto;text-align:center}#hEv [aria-pressed=true]{color:var(--ink)}#hEv [aria-pressed=true] .col i{background:var(--y);color:var(--on)}#hEv .goal{position:absolute;inset:0 0 24px;pointer-events:none;z-index:1}#hEv .goal i{position:absolute;left:0;right:0;bottom:calc(var(--goal)*100%);border-bottom:2px dashed var(--m2);font:var(--t-1);font-weight:700;color:var(--t2);padding-bottom:4px}
-#eK{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin:var(--s3) 0 0}#eK dt{font:var(--t-1);color:var(--mut)}#eK dd{margin:4px 0 0;font:var(--t1)}
-#bk p{max-width:64ch;margin:var(--s1) 0 var(--s2)}#bk p:empty{display:none}#bk #bkM{margin:var(--s2) 0 0;font-weight:700}
-body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{display:none}body[data-buit] [data-view=inici]>:not(#bk):not(.esc),body[data-buit] #dock{display:none}body[data-buit] #bk{margin-top:12vh}
-/* simulacres */
-#simu a,#cua a{color:var(--acc)}#simu h1{font:var(--t4)!important;letter-spacing:-.02em}#simu .serif{font-family:inherit;font-weight:800!important;letter-spacing:-.01em}#simu .lbl{font:var(--t-1);color:var(--mut)}#simu,#cua{line-height:1.5}#simu button span{font-weight:500}#simu .serif{line-height:1.25}#simu p{text-wrap:pretty}#simu [role=radiogroup] button{font-weight:600}#simu aside button[aria-label]{min-height:40px!important;font-weight:700}#simu details summary{color:var(--acc)!important}#simu table td,#simu table th{text-align:right}#simu table td:first-child,#simu table th:first-child{text-align:left}
-#simu .vh{padding-block:var(--s3) var(--s4)}body:not([data-sv=home]) #simu>.esc{display:none}#svn{margin-top:var(--s2)}@media(pointer:coarse){#simu .kbdhint{display:none}}
-
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.42 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:108%;overflow-x:clip;font-variant-numeric:tabular-nums;padding-bottom:130px}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(21px,2.2vw,28px);line-height:1.05;font-weight:900;font-stretch:122%;text-transform:uppercase;letter-spacing:-.025em}h3{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.mut{color:var(--mut)}.s{font-size:14px}
+button,input,select{font:inherit;color:inherit;font-stretch:inherit}
+button{min-height:44px;border:0;border-radius:14px;padding:0 18px;background:#ffffff1c;font-weight:800;cursor:pointer;transition:transform .35s var(--sp),background .2s,color .2s,opacity .2s}
+.head button,.acts button,.up{text-transform:uppercase;font-size:14px;font-stretch:115%;letter-spacing:-.01em}
+button:active{transform:scale(.95)}button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){button:hover{background:#ffffff30}}
+button.p,button.p:hover{background:var(--y);color:var(--on)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select{width:100%;min-height:48px;border:2px solid transparent;border-radius:14px;background:#ffffff14;padding:0 14px;font-size:16px;transition:border-color .2s}input::placeholder{color:var(--m2)}input:focus{outline:0;border-color:var(--y)}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+#bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(70% 60% at 78% 8%,var(--b1),transparent),radial-gradient(60% 70% at 8% 100%,var(--b2),transparent),linear-gradient(160deg,var(--b3),var(--bg) 75%)}
+#bg svg{position:absolute;inset:-6% 0;width:100%;height:118%;transform:translateY(calc(var(--sc,0)*-50px))}
+#dim{position:fixed;inset:0;z-index:-1;background:var(--bg);opacity:calc(var(--sc,0)*.6);pointer-events:none}body:not([data-v=inici]) #dim{opacity:.5}
+header{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g);background:linear-gradient(var(--hd),color-mix(in srgb,var(--hd) 88%,transparent) 60%,transparent)}
+h1{line-height:0}.logo{width:112px;height:auto;display:block;overflow:visible}.logo path,#intro path{fill:#fff}.logo path.e{fill:var(--y)}
+.pills{display:flex;gap:8px}.pill{border-radius:99px;background:#ffffff14;border:1.5px solid #ffffff38;display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;padding:0 15px 0 18px;white-space:nowrap}.pill .ic{width:17px;height:17px;stroke-width:2.6;transition:rotate .35s var(--sp)}.pill[aria-expanded=true] .ic{rotate:180deg}#add{border-color:var(--y)}#mes{display:block}
+.glass{background:linear-gradient(160deg,var(--gl1),var(--gl2));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid #ffffff21;border-radius:28px;box-shadow:0 20px 60px #0006}
+main{padding-inline:var(--g);max-width:1560px;margin:auto}
+.sm{font-size:16px;font-weight:700}.br{position:relative;display:inline-block;isolation:isolate;margin:22px 0 30px;padding:.06em .36em .1em .2em;color:#fff;max-width:100%;font-weight:900;font-stretch:118%;font-size:clamp(62px,8.2vw,128px);line-height:1;letter-spacing:-.06em;white-space:nowrap;touch-action:pan-y}
+.br svg{position:absolute;z-index:-1;left:-.3em;top:-.2em;width:calc(100% + 1.12em);height:calc(100% + .42em);overflow:visible;pointer-events:none;fill:url(#br1);opacity:.82}
+.h{font-size:clamp(33px,4.5vw,68px);line-height:1;font-weight:900;font-stretch:122%;letter-spacing:-.045em;text-transform:uppercase;max-width:13ch;text-wrap:balance}.h i{font-style:normal;color:var(--y);margin-left:.06em}
+.tx:empty{display:none}.tx{font-size:17px;font-weight:600;max-width:46ch;margin-top:18px;text-shadow:0 1px 12px var(--bg)}.tag{display:inline-block;margin-top:16px;background:#ffffff26;border-radius:8px;padding:5px 11px;font-size:13px;font-weight:800;font-stretch:118%;text-transform:uppercase}
+.neg .br svg{fill:url(#br2)}.ent .br svg{animation:wipe .75s .12s cubic-bezier(.6,0,.2,1) both}@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
+.ent .br{animation:up .65s .05s var(--out) both}.ent .sm,.ent .h,.ent .tx,.ent .tag,.ent .glass,.ent .in2{animation:up .65s var(--out) both}.ent .h{animation-delay:.12s}.ent .tx,.ent .tag{animation-delay:.2s}.ent .glass,.ent .in2{animation-delay:.16s}@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:clamp(20px,5vw,90px);align-items:center;min-height:calc(100vh - 150px);min-height:calc(100svh - 150px);padding-block:clamp(20px,9vh,110px) 30px;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.glass.pn{padding:24px 14px 14px}.pn .head{padding:0 12px;margin-bottom:8px}.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;background:none;padding:9px 12px;font-weight:500;align-items:center}.pr b{font-size:18px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}.pr .v{font-size:19px;font-weight:800;text-align:right}.pr .s{color:var(--t2)}.pr .s+.s{text-align:right;font-weight:600}.pr .over{color:var(--bad)!important}.pr .ok{color:#a3cfb2!important}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:18px;flex-wrap:wrap}
+.trio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}.tile{border-radius:28px;padding:clamp(20px,2.4vw,32px)}
+.spend{background:var(--y);color:var(--on);display:flex;flex-direction:column}.spend .n,.save .n{font-size:clamp(42px,5vw,76px);font-weight:900;font-stretch:116%;line-height:1.05;letter-spacing:-.05em;white-space:nowrap}.sub{font-weight:650}#sp{display:block;width:100%;height:clamp(110px,13vw,190px);margin-top:16px;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.pan{background:var(--pan);border:1px solid #ffffff14;border-radius:28px;padding:clamp(16px,2.2vw,30px)}.save{background:var(--est);color:#04211b;margin-bottom:14px}
+.vh{padding-block:clamp(20px,5vh,60px) 34px}
+.track{display:block;height:10px;position:relative;background:#ffffff1f;border-radius:3px;grid-column:2/-1}.track i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--desp);transition:width .9s var(--out),background .3s;min-width:4px}@starting-style{.track i{width:0!important}}
+.track u{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--pan);transition:left .5s var(--out)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-top:8px}
+.rad{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:0;margin:0;padding:4px;background:#ffffff14;border-radius:16px;isolation:isolate}.rad::before{content:"";position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:12px;background:var(--y);transform:translateX(calc(var(--i,0)*100%));transition:transform .5s var(--sp)}
+.rad label{position:relative}.rad input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0;height:100%;margin:0}.rad span{display:grid;place-items:center;min-height:44px;padding:0 14px;font-size:15px;font-weight:800;transition:color .25s}.rad :checked+span{color:var(--on)}.rad :focus-visible+span{outline:3px solid #fff;border-radius:12px}
+.rad:has(label:nth-child(2) :checked){--i:1}.rad:has(label:nth-child(3) :checked){--i:2}.rad:has(label:nth-child(4) :checked){--i:3}
+#dock{position:fixed;z-index:5;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));translate:-50% 0;display:grid;grid-template-columns:var(--c,1fr 0fr 0fr 0fr);width:84px;padding:7px;border-radius:99px;background:var(--dk);transition:width .5s var(--out),grid-template-columns .5s var(--out)}#dock.open{grid-template-columns:1fr 1fr 1fr 1fr;width:min(780px,calc(100vw - 20px))}
+#dock button:not([aria-current]){visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}#dock.open button{overflow:visible}#dock.open button:not([aria-current]){visibility:visible;opacity:1;transition:opacity .3s .15s}#dock:not(.open) button{font-size:10.5px!important;font-stretch:66%!important;letter-spacing:0!important;min-height:68px!important;padding:0}#dock button{transition:min-height .5s var(--out),opacity .2s,visibility .2s}
+#dock button{background:none;min-width:0;overflow:hidden;white-space:nowrap;display:grid;justify-items:center;align-content:center;gap:4px;min-height:62px;padding:0 2px;border-radius:99px;font-size:13px;text-transform:uppercase;font-stretch:112%;letter-spacing:-.02em;position:relative}#dock [aria-current],#dock [aria-current]:hover{color:var(--on);background:none}#dock .ic{width:24px;height:24px}
+#dk{position:absolute;inset:7px auto 7px 7px;width:calc(100% - 14px);border-radius:99px;background:var(--y);transition:transform .5s var(--out),width .5s var(--out)}#dock.open #dk{width:calc((100% - 14px)/4);transform:translateX(calc(var(--i,0)*100%))}
+dialog{border:1px solid #ffffff1f;border-radius:30px;background:var(--pop);color:var(--ink);padding:0;width:min(490px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;opacity:0;transform:translateY(30px) scale(.95);transition:transform .45s var(--out),opacity .25s,overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]{opacity:1;transform:translateY(var(--dy,0px))}@starting-style{dialog[open]{opacity:0;transform:translateY(30px) scale(.95)}}dialog::backdrop{background:#000;opacity:0;transition:opacity .35s,overlay .45s allow-discrete,display .45s allow-discrete}dialog[open]::backdrop{opacity:.7}@starting-style{dialog[open]::backdrop{opacity:0}}
+.grab{display:flex;align-items:center;justify-content:space-between;padding:16px 14px 6px 24px;touch-action:none}.grab button{width:44px;padding:0;display:grid;place-items:center}
+form{display:grid;gap:16px;padding:6px 20px 20px}form>label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{min-height:54px}.acts .p{flex:1 0 150px}.acts .del{flex:0 1 auto}#mCb{scroll-margin-top:12px}.acts .del{color:var(--bad)}.err{color:var(--bad);font-weight:700;font-size:15px}.err:empty{display:none}
+#toast{position:fixed;z-index:8;left:50%;bottom:112px;translate:-50% 0;display:flex;align-items:center;gap:4px;background:#fff;color:#111;border-radius:16px;padding:4px 8px 4px 20px;width:max-content;max-width:calc(100vw - 24px);min-height:52px;font-weight:700;transition:transform .5s var(--sp),opacity .3s}@starting-style{#toast{transform:translateY(40px) scale(.9);opacity:0}}#toast button{background:none;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:min(23vh,190px);gap:30px}.trio{grid-template-columns:minmax(0,1fr)}.br{font-size:clamp(56px,17vw,112px)}.br.l{font-size:clamp(40px,12.2vw,84px)}.h{font-size:clamp(33px,10vw,58px)}}
+@media(max-width:640px){.exp .in{padding-left:16px}.tools .rad{width:100%}.rad span{padding:0 2px;font-size:14px;font-stretch:88%}#year{padding-left:44px}.logo{width:84px}#dock button{font-stretch:68%;font-size:12.5px;letter-spacing:0;min-height:56px;padding:0}.pill{padding:0 13px 0 15px;gap:5px}#add .ic{display:none}
+dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:94dvh;opacity:1;transform:translateY(100%)}@starting-style{dialog[open]{opacity:1;transform:translateY(100%)}}.grab{position:relative;padding-top:24px}.grab::before{content:"";position:absolute;top:10px;left:50%;margin-left:-22px;width:44px;height:5px;border-radius:9px;background:#ffffff59}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
+html{-webkit-text-size-adjust:100%}header{padding-top:calc(10px + env(safe-area-inset-top,0px))}body{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}#toast{bottom:calc(112px + env(safe-area-inset-bottom,0px))}@media(max-width:640px){form{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 /* un color base per secció */
-body{--bg:#0a0a0a;--pop:#1d1d1d;--pan:#171717;--y:#ffffff;--ya:#ffffff30;--on:#0a0a0a;--mut:#cecece;--m2:#c1c1c1;--m3:#bdbdbd;--t2:#dedede;--yl:#ffffff;--d2:#a8a8a8;--hd:#101010;--b1:#575757;--b2:#3a3a3a;--b3:#242424;--b4:#6a6a6a;--gl1:#ffffff26;--gl2:#ffffff14;--dk:#262626d9;--k1:#707070;--k2:#5a5a5a;--k3:#4c4c4c;--w1:#ffffff;--w2:#9a9a9a;--w3:#ffffff;--acc:#ffffff;--la:#9a9a9a;--lb:#6a6a6a;--lc:#575757;--e1:#242424;--e2:#3a3a3a;--e3:#575757;--e4:#6a6a6a}
-body[data-v=simulacres]{--bg:#0c1813;--pop:#1a2c24;--pan:#14241d;--y:#43775c;--ya:#43775c4d;--on:#ffffff;--mut:#c6d4cc;--m2:#bac9c1;--m3:#b5c0ba;--t2:#d3dfd8;--yl:#dfe9e3;--d2:#9fb3a8;--hd:#11211a;--b1:#376350;--b2:#294d3e;--b3:#1a3429;--b4:#42755f;--gl1:#8fc4a826;--gl2:#3f755a26;--dk:#192e25d9;--k1:#5f8f78;--k2:#507c67;--k3:#466e5b;--w1:#b8d6c6;--w2:#5f9479;--w3:#dcebe3;--acc:#b8d6c6;--la:#5f9479;--lb:#42755f;--lc:#376350;--e1:#1a3429;--e2:#294d3e;--e3:#376350;--e4:#42755f}
-body[data-v=errors]{--bg:#1b0f10;--pop:#331f20;--pan:#291819;--y:#9c4a46;--ya:#9c4a464d;--on:#ffffff;--mut:#dbcbc9;--m2:#d2c0bd;--m3:#c6b7b5;--t2:#e8dad8;--yl:#dfada7;--d2:#b88a85;--hd:#261415;--b1:#70393a;--b2:#572c2d;--b3:#3a1e1f;--b4:#804344;--gl1:#d69a9526;--gl2:#80464326;--dk:#341d1ed9;--k1:#9a5f5b;--k2:#86504d;--k3:#764644;--w1:#dcb8b4;--w2:#a0615d;--w3:#f0dfdd;--acc:#dfada7;--la:#a0615d;--lb:#804344;--lc:#70393a;--e1:#3a1e1f;--e2:#572c2d;--e3:#70393a;--e4:#804344}
-body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--ya:#4a729c4d;--on:#ffffff;--mut:#c6d0dc;--m2:#bac5d4;--m3:#b5becb;--t2:#d3dce8;--yl:#a9c5e3;--d2:#8ba7c6;--hd:#101d31;--b1:#35547a;--b2:#28435f;--b3:#182a43;--b4:#41648e;--gl1:#8fb0d626;--gl2:#3f628c26;--dk:#182943d9;--k1:#5f7fa3;--k2:#4f6e91;--k3:#456283;--w1:#b5cbe4;--w2:#5f83ab;--w3:#dbe6f2;--acc:#a9c5e3;--la:#5f83ab;--lb:#41648e;--lc:#35547a;--e1:#182a43;--e2:#28435f;--e3:#35547a;--e4:#41648e}
+body{--bg:#0a0a0a;--pop:#1d1d1d;--pan:#171717;--y:#ffffff;--ya:#ffffff30;--on:#0a0a0a;--mut:#bdbdbd;--m2:#b0b0b0;--m3:#949494;--t2:#dedede;--yl:#ffffff;--d2:#a8a8a8;--hd:#101010;--b1:#575757;--b2:#3a3a3a;--b3:#242424;--b4:#6a6a6a;--gl1:#ffffff26;--gl2:#ffffff14;--dk:#262626d9;--k1:#707070;--k2:#5a5a5a;--k3:#4c4c4c;--w1:#ffffff;--w2:#9a9a9a;--w3:#ffffff;--desp:#ffffff}
+body[data-v=simulacres]{--bg:#0c1813;--pop:#1a2c24;--pan:#14241d;--y:#43775c;--ya:#43775c4d;--on:#ffffff;--mut:#b3c5bb;--m2:#a7bab0;--m3:#87998f;--t2:#d3dfd8;--yl:#dfe9e3;--d2:#9fb3a8;--hd:#11211a;--b1:#376350;--b2:#294d3e;--b3:#1a3429;--b4:#42755f;--gl1:#8fc4a826;--gl2:#3f755a26;--dk:#192e25d9;--k1:#5f8f78;--k2:#507c67;--k3:#466e5b;--w1:#b8d6c6;--w2:#5f9479;--w3:#dcebe3;--desp:#dfe9e3}
+body[data-v=errors]{--bg:#1b0f10;--pop:#331f20;--pan:#291819;--y:#9c4a46;--ya:#9c4a464d;--on:#ffffff;--mut:#cfbab7;--m2:#c5aeab;--m3:#a38b88;--t2:#e8dad8;--yl:#dfada7;--d2:#b88a85;--hd:#261415;--b1:#70393a;--b2:#572c2d;--b3:#3a1e1f;--b4:#804344;--gl1:#d69a9526;--gl2:#80464326;--dk:#341d1ed9;--k1:#9a5f5b;--k2:#86504d;--k3:#764644;--w1:#dcb8b4;--w2:#a0615d;--w3:#f0dfdd;--desp:#9c4a46}
+body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--ya:#4a729c4d;--on:#ffffff;--mut:#b3c0d1;--m2:#a7b5c8;--m3:#8796ab;--t2:#d3dce8;--yl:#a9c5e3;--d2:#8ba7c6;--hd:#101d31;--b1:#35547a;--b2:#28435f;--b3:#182a43;--b4:#41648e;--gl1:#8fb0d626;--gl2:#3f628c26;--dk:#182943d9;--k1:#5f7fa3;--k2:#4f6e91;--k3:#456283;--w1:#b5cbe4;--w2:#5f83ab;--w3:#dbe6f2;--desp:#4a729c}
 /* PIR: peces pròpies */
-#cua{--paper:transparent;--sheet:var(--pan);--muted:var(--mut);--soft:#ffffff12;--accent:var(--y);--accent-ink:var(--on);--accent-bg:var(--ya);--treat:#d9b065;--treat-bg:#d9b0652b;--conc:#93cbb6;--conc-bg:#5aa68c33;--ok:#93cbb6;--danger:#e3aaa3;--danger-bg:#c9655c29;--f-display:inherit;--f-ui:inherit;--f-read:inherit;--f-num:inherit}
-#cua .eyebrow{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.logo{font-size:25px;line-height:1;font-weight:900;font-stretch:125%;letter-spacing:-.05em;transform:skewX(-11deg);display:block;width:auto!important}.logo b,#intro b{color:var(--y);font-weight:inherit}
+.pill.cd{min-height:44px;cursor:default;align-items:center;padding:0 16px}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;background:radial-gradient(120% 75% at 50% 112%,var(--b4),var(--b3) 60%,var(--bg));animation:out .45s 1.25s ease-in forwards}#intro p{font-size:min(30vw,190px);line-height:1;font-weight:900;font-stretch:125%;letter-spacing:-.05em;transform:skewX(-11deg);filter:drop-shadow(0 0 9px var(--y))}#intro span,#intro b{opacity:0;animation:on .5s calc(.15s + var(--k)*.16s) forwards}
+@keyframes on{0%{opacity:0}20%{opacity:.7}35%{opacity:.15}60%{opacity:.9}72%{opacity:.5}100%{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
+button{font-variant-numeric:inherit}textarea{font:inherit;color:inherit;width:100%;min-height:48px;border:2px solid transparent;border-radius:14px;background:#ffffff14;padding:12px 14px;font-size:16px;resize:vertical}textarea:focus{outline:0;border-color:var(--y)}select option,select optgroup{background:var(--pop);color:#fff}input[type=file]{padding:10px}
+body[data-exam][data-v=simulacres] #dock,body[data-exam][data-v=simulacres] .subnav{display:none}body[data-exam][data-v=simulacres]{padding-bottom:40px}
+.pr{width:100%}.glass .pr,.pan .pr{background:none}.pr:hover{background:#ffffff12}.pr .s{font-size:14px;color:var(--mut)}.pr .v{white-space:nowrap}.pan .pr{padding-inline:4px}.pr .track{margin-top:6px}
+.trio+.trio{margin-top:14px}#hEv{display:flex;gap:clamp(6px,1.4vw,18px);height:clamp(190px,20vw,270px);margin-top:20px;position:relative}#hEv button{flex:1;padding:0;background:none;color:inherit;display:flex;flex-direction:column;gap:6px;border-radius:12px;font-size:14px}#hEv .col{flex:1;display:flex;align-items:flex-end;width:100%}#hEv .col i{display:block;position:relative;width:100%;max-width:110px;margin:auto auto 0;background:#00000038;border-radius:8px 8px 0 0;font-style:normal;transition:background .2s}#hEv [aria-pressed=true] .col i{background:var(--on);color:var(--y)}#hEv .col b{position:absolute;inset:8px 0 auto;text-align:center;font-weight:800}#hEv .goal{position:absolute;inset:0 0 27px;pointer-events:none;z-index:1}#hEv .goal i{position:absolute;left:0;right:0;bottom:calc(var(--goal)*100%);border-bottom:2px dashed #8a8a8a;font:700 13px Archivo,sans-serif;padding-bottom:2px}
+#eK{display:flex;flex-wrap:wrap;gap:12px 26px;margin:18px 0 0}#eK dt{font-size:14px;font-weight:600}#eK dd{margin:0;font-size:24px;font-weight:900;font-stretch:112%;letter-spacing:-.04em}.pan .head button{flex:none}#bk{margin-top:14px}#bk p{max-width:64ch;margin:12px 0 18px}#bk p:empty{display:none}#bk #bkM{margin:16px 0 0;font-weight:700}
+body[data-local] #genBtn,body[data-local] #dupBtn,body[data-local] [data-regen]{display:none}body[data-buit] [data-view=inici]>:not(#bk),body[data-buit] #dock{display:none}body[data-buit] #bk{margin-top:12vh}
+.subnav,.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:6px var(--g) 14px}.subnav::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}.subnav button,.tabs a{flex:none;min-height:44px;padding:0 17px;border-radius:99px;background:#ffffff14;border:1.5px solid #ffffff26;font-size:15px;font-weight:700;color:#fff;text-decoration:none;display:flex;align-items:center;white-space:nowrap}.tabs a[aria-current]{background:var(--y);color:var(--on)}
+/* Simulacres i llibreta: components comuns */
+.card{background:var(--pan);border:1px solid #ffffff14;border-radius:28px;padding:clamp(18px,2.2vw,28px);box-sizing:border-box}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;background:#ffffff1c;border:0;color:#fff;font-weight:800;font-size:15px}.btn.pri,.btn.primary,.btn.pri:hover,.btn.primary:hover{background:var(--y);color:var(--on)}.btn.ghost{background:none;text-decoration:underline;text-underline-offset:3px}.btn.danger{color:var(--bad)}.btn.small{font-size:14px;padding:0 14px}
+#simu a,#cua a:not(.tabs a){color:var(--yl)}#simu h1{font-size:clamp(30px,5vw,54px)!important;line-height:1;font-weight:900;font-stretch:120%;letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}#simu .serif,#pre h3{font-family:inherit;font-weight:900!important;font-stretch:114%;letter-spacing:-.035em}#simu h2.serif{letter-spacing:-.025em;font-stretch:122%}#simu .lbl,#cua .eyebrow{font-size:14px;font-weight:700;color:var(--mut)}
+#simu p{text-wrap:pretty}#simu [role=radiogroup] button{font-weight:600}#simu aside button[aria-label]{min-height:34px!important;font-weight:700}#simu details summary{color:var(--yl)!important}
+@media(pointer:coarse){#simu .kbdhint{display:none}}
+#simu table td,#simu table th{text-align:right}#simu table td:first-child,#simu table th:first-child{text-align:left}
+#cua{--paper:transparent;--sheet:var(--pan);--ink:#fff;--muted:var(--mut);--line:#ffffff24;--soft:#ffffff12;--accent:var(--y);--accent-ink:var(--on);--accent-bg:var(--ya);--treat:#d9b065;--treat-bg:#d9b0652b;--conc:#93cbb6;--conc-bg:#5aa68c33;--ok:#93cbb6;--danger:#e3aaa3;--danger-bg:#c9655c29;--f-display:inherit;--f-ui:inherit;--f-read:inherit;--f-num:inherit}
+#cua .wrap{display:flex;flex-direction:column;gap:18px}#cua .panel{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:14px}#cua form{padding:0}#cua form.addRow{gap:8px}#cua form.quick{padding:clamp(18px,2.2vw,28px)}
+#cua .eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
 #cua .muted{color:var(--muted)}
 #cua .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 #cua .examBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #cua .examBar select{max-width:100%;min-width:220px}
 #cua .panel{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 #cua .stats{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline}
-#cua .stat b{font-family:var(--f-num);font-size:25px;font-weight:500;display:block}
-#cua .stat span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+#cua .stat b{font-family:var(--f-num);font-size:1.35rem;font-weight:500;display:block}
+#cua .stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
 #cua .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #cua .field{display:flex;flex-direction:column;gap:4px;min-width:0}
-#cua .field label{font-size:13px;color:var(--muted);font-weight:500}
-#cua .hint{font-size:13px;color:var(--muted)}
-#cua .msg{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--accent-bg)}
+#cua .field label{font-size:.78rem;color:var(--muted);font-weight:500}
+#cua .hint{font-size:.85rem;color:var(--muted)}
+#cua .msg{font-size:.9rem;padding:8px 12px;border-radius:8px;background:var(--accent-bg)}
 #cua .msg.err{background:var(--danger-bg);color:var(--danger)}
 #cua .areas{display:flex;flex-direction:column}
 #cua details.area{border-top:1px solid var(--line)}
@@ -118,13 +114,13 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 #cua details.area>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
 #cua details.area[open]>summary::before{transform:rotate(45deg)}
 #cua details.area>summary .nm{flex:1;font-weight:500;min-width:0}
-#cua details.area>summary .nm .sub{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-#cua .count{font-family:var(--f-num);font-size:13px;min-width:28px;text-align:center;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+#cua details.area>summary .nm .sub{display:block;font-weight:400;font-size:.8rem;color:var(--muted)}
+#cua .count{font-family:var(--f-num);font-size:.8rem;min-width:28px;text-align:center;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
 #cua .count.has{background:var(--accent-bg);color:var(--accent)}
 #cua .areaBody{padding:4px 18px 18px 37px;display:flex;flex-direction:column;gap:12px}
 #cua .addRow{display:grid;grid-template-columns:1fr 150px 80px auto;gap:8px;align-items:start}
 #cua .addRow textarea{grid-column:1/-1;min-height:38px}
-#cua .kind{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:8px;white-space:nowrap}
+#cua .kind{display:inline-flex;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:5px;white-space:nowrap}
 #cua .kind.tratamiento{background:var(--treat-bg);color:var(--treat)}
 #cua .kind.concepto{background:var(--conc-bg);color:var(--conc)}
 #cua .kind.auto{background:var(--soft);color:var(--muted)}
@@ -132,46 +128,46 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 #cua ul.items li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:var(--soft)}
 #cua ul.items .txt{flex:1;min-width:0}
 #cua ul.items .txt small{display:block;color:var(--muted)}
-#cua .done{color:var(--ok);font-size:13px;white-space:nowrap}
+#cua .done{color:var(--ok);font-size:.78rem;white-space:nowrap}
 #cua .sheetHead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 #cua .scheme{display:flex;flex-direction:column;gap:26px}
 #cua .scheme section{display:flex;flex-direction:column;gap:12px}
 #cua .scheme section>h2{padding-bottom:6px;border-bottom:2px solid var(--ink);display:flex;gap:10px;align-items:baseline}
-#cua .scheme section>h2 .count{font-size:13px}
+#cua .scheme section>h2 .count{font-size:.75rem}
 #cua .scheme{gap:12px}
-#cua details.sec{background:var(--sheet);border:1px solid var(--line);border-radius:16px}
+#cua details.sec{background:var(--sheet);border:1px solid var(--line);border-radius:12px}
 #cua details.sec>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 16px}
 #cua details.sec>summary::-webkit-details-marker{display:none}
 #cua details.sec>summary::before{content:"";align-self:center;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
 #cua details.sec[open]>summary::before{transform:rotate(45deg)}
-#cua details.sec>summary h2{font-size:20px}
+#cua details.sec>summary h2{font-size:1.1rem}
 #cua details.sec>summary .hint{flex-basis:100%;padding-left:17px}
 #cua details.sec[open]>summary{border-bottom:2px solid var(--ink)}
 #cua .secBody{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 #cua .secTools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 #cua .entry{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-#cua .entry.tratamiento{}
-#cua .entry.concepto{}
+#cua .entry.tratamiento{border-left:4px solid var(--treat)}
+#cua .entry.concepto{border-left:4px solid var(--conc)}
 #cua .entryHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #cua .entryHead h3{flex:1;min-width:0}
-#cua .read{font-family:var(--f-read);font-size:16px;line-height:1.55;max-width:68ch}
+#cua .read{font-family:var(--f-read);font-size:1.02rem;line-height:1.55;max-width:68ch}
 #cua .read p{margin:0}
-#cua .tx{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-family:var(--f-read);font-size:16px;max-width:76ch}
-#cua .tx dt{font-family:var(--f-ui);font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--treat);font-weight:600;padding-top:3px}
+#cua .tx{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-family:var(--f-read);font-size:1rem;max-width:76ch}
+#cua .tx dt{font-family:var(--f-ui);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--treat);font-weight:600;padding-top:3px}
 #cua .tx dd{margin:0;min-width:0}
 #cua .tx ol{margin:0;padding-left:1.2em}
-#cua .trap{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+#cua .trap{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 #cua .trap b{color:var(--ink)}
 #cua .pending{color:var(--muted);font-style:italic;font-family:var(--f-read)}
-#cua .seen{font-size:13px;color:var(--muted)}
+#cua .seen{font-size:.8rem;color:var(--muted)}
 #cua .empty{padding:36px 24px;text-align:left;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 #cua .empty ol{margin:0;padding-left:1.2em;color:var(--muted);max-width:60ch}
-#cua .confirm{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+#cua .confirm{display:inline-flex;gap:6px;align-items:center;font-size:.85rem}
 #cua .entry.rep{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
-#cua .repb{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:8px;background:var(--danger);color:var(--sheet);white-space:nowrap}
-#cua .hot{border:1px solid var(--danger);background:var(--danger-bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+#cua .repb{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:var(--danger);color:var(--sheet);white-space:nowrap}
+#cua .hot{border:1px solid var(--danger);background:var(--danger-bg);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 #cua .hot>h2{color:var(--danger)}
-#cua details.exs{background:var(--sheet);border:1px solid var(--line);border-radius:16px}
+#cua details.exs{background:var(--sheet);border:1px solid var(--line);border-radius:12px}
 #cua details.exs>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px}
 #cua details.exs>summary::-webkit-details-marker{display:none}
 #cua details.exs>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
@@ -180,26 +176,26 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 #cua details.exs[open]>summary{border-bottom:1px solid var(--line)}
 #cua .exsBody{padding:16px 18px}
 #cua .exList{display:flex;flex-direction:column;gap:10px}
-#cua .dupq{border:1px dashed var(--danger);border-radius:8px;padding:8px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cua .dupq{border:1px dashed var(--danger);border-radius:8px;padding:8px 10px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #cua .dupq b{color:var(--danger)}
 #cua .dupb{display:inline-flex;gap:6px;flex-wrap:wrap}
 #cua .quick{display:flex;flex-direction:column;gap:12px}
 #cua .quickRow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
 #cua .quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #cua .quickGrid .wide{grid-column:1/-1}
-#cua .qbox{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-family:var(--f-read);font-size:16px;line-height:1.45;min-width:0}
+#cua .qbox{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--f-read);font-size:.98rem;line-height:1.45;min-width:0}
 #cua .qbox ol{margin:6px 0 0;padding-left:1.4em}
 #cua .qbox li.ok{color:var(--ok);font-weight:600}
 #cua .qbox li.ua{color:var(--danger);text-decoration:line-through}
-#cua .qbox .qn{font-family:var(--f-num);font-size:13px;color:var(--muted)}
+#cua .qbox .qn{font-family:var(--f-num);font-size:.8rem;color:var(--muted)}
 #cua .hits{display:flex;flex-direction:column;gap:4px}
-#cua .hits button{text-align:left;border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:6px 10px;font-size:13px}
+#cua .hits button{text-align:left;border:1px solid var(--line);background:var(--sheet);border-radius:8px;padding:6px 10px;font-size:.88rem}
 #cua .hits button:hover{border-color:var(--accent)}
-#cua details.qd{font-size:13px}
-#cua details.qd>summary{cursor:pointer;color:var(--accent);font-size:13px;list-style:none}
+#cua details.qd{font-size:.9rem}
+#cua details.qd>summary{cursor:pointer;color:var(--accent);font-size:.82rem;list-style:none}
 #cua details.qd>summary::-webkit-details-marker{display:none}
 #cua details.qd .qbox{margin-top:6px}
-#cua .chip{display:inline-flex;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:8px;background:var(--accent-bg);color:var(--accent)}
+#cua .chip{display:inline-flex;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:var(--accent-bg);color:var(--accent)}
 #cua .filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
 #cua .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media (max-width:620px){#cua .quickRow,#cua .quickGrid{grid-template-columns:1fr}
@@ -209,34 +205,40 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 #cua .tx{grid-template-columns:1fr}
 }
 
-#cua .eyebrow{text-transform:none;letter-spacing:0;font:var(--t-1);color:var(--mut)}#cua .stat b{font:var(--f2)}#cua .stat span,#cua .kind,#cua .chip,#cua .repb,#cua .tx dt{text-transform:none;letter-spacing:0;font:var(--t-1);font-weight:700}#cua .kind,#cua .chip,#cua .repb{padding:4px 8px;border-radius:8px}#cua .repb{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}#cua .count{font:var(--t-1);font-weight:800;padding:4px 8px}#cua .count.has{color:var(--ink)}
-#cua .wrap,#cua #cmain{display:flex;flex-direction:column;gap:var(--s2)}#cua .wrap>.vh{padding-bottom:var(--s2)}#cua .seg{margin:0}#cua .vh .tx{display:block;font:var(--t0);max-width:46ch}
-#cua .panel{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}#cua form{padding:0}#cua form.addRow{gap:var(--s1)}#cua form.quick{padding:var(--s3)}
-#cua .areas{padding:var(--s1) 0}#cua details.area>summary{min-height:64px;padding:var(--s1) var(--s3)}#cua details.area>summary .nm{font-weight:700}#cua details.sec,#cua details.exs,#cua .hot{border-radius:24px;background:var(--g1);border:1px solid var(--line)}#cua details.sec[open]>summary{border-bottom:1px solid var(--line)}#cua details.sec>summary,#cua details.exs>summary{padding:var(--s2) var(--s3);min-height:64px}#cua .hot{padding:var(--s3)}#cua .hot>h2{color:var(--ink)}#cua .secBody,#cua .exsBody{padding:var(--s2)}#cua .exsBody details.sec{border-radius:16px;background:var(--g2)}
-#cua .entry,#cua .entry.rep,#cua .entry.tratamiento,#cua .entry.concepto{border:0;border-radius:16px;background:var(--g2);box-shadow:none;padding:var(--s2)}#cua .exsBody .card{border-color:var(--line)}#cua .entryHead h3{flex:1 1 240px}#cua h3{font:var(--t1)}#cua .hint{color:var(--mut)}#cua .filebtn{overflow:hidden}#cua .filebtn input{min-height:100%}#cua .empty{padding:var(--s3)}#cua details.qd>summary{color:var(--acc);font-weight:700}#cua summary{text-decoration:none;margin:0}#cua .msg,#cua .qbox,#cua .dupq,#cua ul.items li,#cua .hits button{border-radius:16px;padding:12px var(--s2)}#cua details.sec>summary h2{font:var(--t1)}#cua .trap{border-top:1px solid var(--line)}
-/* prelectura */
-#pre .vh.as .h{font:var(--t4);letter-spacing:-.02em}#pre .acts{margin:0 0 var(--s3)}#pre .acts [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#pre .list{padding:var(--s1) var(--s3)}#pre .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px var(--s2);align-items:center;align-content:center;width:100%;min-height:64px;text-align:left;background:none;border:0;border-radius:0;padding:12px 0;font-weight:500}#pre .sub+.sub{border-top:1px solid var(--line)}#pre .sub b{font-weight:700;overflow-wrap:anywhere;hyphens:auto}#pre .sub small{font:var(--t-1);color:var(--mut)}#pre .sub i{font:var(--t-1);grid-area:1/2/3/3;text-align:right;color:var(--mut)}#pre .sub.ok i b{color:var(--ink);font:var(--t0);font-weight:700}
-#pre .map ol{margin:var(--s2) 0 0;padding-left:1.4em}#pre .map li{margin:var(--s1) 0}#pre h2{margin:var(--s4) 0 var(--s2)}#pre .map h2{margin:0}#pre section{margin-bottom:var(--s2)}#pre .hd{display:flex;gap:var(--s2);align-items:flex-start;justify-content:space-between}#pre h3{padding-top:12px}#pre .mk{flex:none;font:var(--t-1);font-weight:800}#pre .mk[aria-pressed=true]{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}
-#pre .why{color:var(--mut);margin-top:4px}#pre .body ul{margin:var(--s2) 0 0;padding-left:1.15em}#pre .body li{margin:var(--s1) 0}#pre .body ul ul{margin:4px 0}#pre .trap{margin-top:var(--s2);color:var(--neg);font-weight:600}#pre .body{position:relative}#pre td,#pre th{text-align:left;vertical-align:top;white-space:normal;border:0;border-bottom:1px solid var(--line);padding:var(--s1);font:var(--t-1)}#pre th{color:var(--mut)}#pre .scroll{margin-top:var(--s2)}
-#pre .cov .body:not(.on){cursor:pointer;border-radius:16px;background:var(--g2);min-height:64px;margin-top:var(--s2);overflow:hidden}#pre .cov .body:not(.on)>*{visibility:hidden}#pre .cov .body:not(.on)::after{content:"Digues-ho de memòria i toca per comprovar";position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);text-align:center;padding:var(--s1)}
-#dE .qq{color:var(--mut)}
-#cua #examBar{flex-wrap:wrap;align-items:end}#cua #examBar>*{flex:1 1 260px}#cua #examBar>button,#cua #examBar>.btn{flex:0 0 auto}
-
+#cua .stat b{font-weight:900;font-size:26px;font-stretch:112%;letter-spacing:-.04em}#cua .stat span,#cua .kind,#cua .chip,#cua .repb,#cua .tx dt{text-transform:none;letter-spacing:0;font-size:13px}#cua .repb{background:var(--bad);color:#3a0b06}#cua .count{font-size:14px;font-weight:800}#cua .count.has{color:#fff}#cua .tx dt{color:var(--treat)}#cua .areas{padding:6px 0}#cua details.area>summary .nm{font-weight:700;font-size:17px}#cua details.sec,#cua details.exs{border-radius:22px}#cua .hot{border-radius:28px}#cua .entry{border-radius:20px;background:#ffffff0d}#cua .hint{color:var(--mut)}#cua .filebtn{overflow:hidden}#cua .filebtn input{min-height:100%}#cua h3{font-size:18px}#cua .empty{padding:28px}#cua .entryHead h3{flex:1 1 240px}#cua details.qd>summary{color:var(--yl)}#cua .exsBody .card{border-color:#ffffff1c}#cua summary{text-decoration:none;margin:0}
+#cua .eyebrow{text-transform:none;letter-spacing:0;font-size:14px}[data-view=inici] .pan .head{flex-wrap:nowrap}#cua .vh .tx{display:block;font-family:inherit;font-size:17px;max-width:46ch}@media(min-width:800px){main .acts .p{flex:0 1 auto;padding-inline:34px}}
+/* Prelectura */
+#pre .h{font-size:clamp(27px,7.9vw,60px);max-width:none}
+#pre .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;width:100%;text-align:left;background:none;border-radius:18px;padding:13px 10px;font-weight:500}#pre .sub:hover{background:#ffffff12}#pre .sub+.sub{border-top:1px solid #ffffff12}#pre .sub b{font-size:18px;font-weight:700}#pre .sub small{font-size:14px;color:var(--mut)}#pre .sub i{font-style:normal;grid-area:1/2/3/3;text-align:right;font-size:14px;color:var(--mut)}#pre .sub.ok i b{color:#93cbb6;font-size:16px}
+#pre .list{padding:10px}#pre .map{background:var(--y);color:var(--on);margin-bottom:14px}#pre .map ol{margin:14px 0 0;padding-left:1.3em;font-size:17px;font-weight:600}#pre .map li{margin:7px 0}#pre .map b{font-weight:900}
+#pre section{margin-bottom:12px}#pre .hd{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}#pre h3{font-size:21px;line-height:1.15;padding-top:8px}#pre .mk{flex:none;font-size:14px;padding:0 14px}#pre .mk[aria-pressed=true]{background:var(--bad);color:#3a0b06}
+#pre .why{color:var(--mut);font-size:15px;margin-top:4px}#pre ul{margin:12px 0 0;padding-left:1.15em;font-size:17px}#pre li{margin:5px 0}#pre ul ul{margin:3px 0;font-size:16px}#pre .trap{margin-top:12px;color:var(--bad);font-weight:600}#pre .body{position:relative}#pre td,#pre th{text-align:left;vertical-align:top;white-space:normal;border:1px solid #ffffff24;padding:8px 10px;font-size:15px}#pre th{background:#ffffff12}#pre .scroll{margin-top:12px}
+#pre .cov .body:not(.on){cursor:pointer;border-radius:16px;background:#ffffff12;min-height:64px;margin-top:12px;overflow:hidden}#pre .cov .body:not(.on)>*{visibility:hidden}#pre .cov .body:not(.on)::after{content:"Digues-ho de memòria i toca per comprovar";position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);text-align:center;padding:10px}
+#pre .acts{margin:20px 0 26px}#pre .acts [aria-pressed=true]{background:#fff;color:#111}#pre h2{margin:26px 4px 14px}#pre .map h2{margin:0}
+#dE{width:min(560px,calc(100vw - 24px))}#dE .qq{color:var(--mut);font-size:15px}@media(max-width:640px){#dE{width:100vw}#pre td,#pre th{font-size:14px;padding:7px}}
 </style></head><body data-v="inici">
 <div id="intro" aria-hidden="true"><p><span style="--k:0">P</span><span style="--k:1">I</span><b style="--k:2">R</b></p></div><script>try{if(sessionStorage.introP)document.getElementById("intro").remove();else sessionStorage.introP=1}catch{}</script>
-<div class="amb" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<div id="bg" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--w1)" stop-opacity=".34"/><stop offset=".55" stop-color="var(--w2)" stop-opacity=".1"/><stop offset="1" stop-color="var(--w2)" stop-opacity="0"/></linearGradient><linearGradient id="br1" x2="1" y2=".25"><stop stop-color="var(--k1)"/><stop offset=".55" stop-color="var(--k2)"/><stop offset="1" stop-color="var(--k3)"/></linearGradient><linearGradient id="br2" x2="1" y2=".25"><stop stop-color="#cf6a62"/><stop offset=".55" stop-color="#b3524c"/><stop offset="1" stop-color="#9c4643"/></linearGradient></defs><g fill="url(#g1)" stroke="var(--w3)" stroke-opacity=".38" stroke-width="1.5"><path d="M-40 330C260 120 520 560 860 330S1380 20 1660 190V1060H-40z"/><path d="M-40 560C240 740 560 360 900 520S1400 700 1660 420V1060H-40z"/><path d="M-40 800C300 620 620 900 980 740S1460 640 1660 760V1060H-40z"/></g></svg></div><div id="dim"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="brp"/></svg>
 <header><h1 aria-label="PIR"><span class="logo" aria-hidden="true">PI<b>R</b></span></h1><div class="pills"><span class="pill cd" id="cd"></span></div></header>
 <main>
-<div data-view="inici"><svg class="esc" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path class="e2" d="M0 520H1440V720H0z"/><g class="ma"><path class="e1" d="M778 232L560 640H1100L882 232z"/><path class="e3" d="M762 232a68 68 0 01136 0z"/><path class="l" d="M830 164V0"/><ellipse class="e4" cx="830" cy="232" rx="68" ry="9"/><rect class="e3" x="740" y="482" width="200" height="38" rx="6"/><rect class="e2" x="756" y="448" width="166" height="34" rx="6"/><rect class="e4" x="734" y="416" width="184" height="32" rx="6"/></g></svg><div class="hero"><div><p class="sm" id="hS"></p><div class="br"><span id="hN"></span></div><p class="h">per a l’examen</p><p class="tx" id="hT"></p></div><div class="glass pn"><div class="head"><h2>Avui</h2></div><div id="hA"></div></div></div>
-<div class="trio"><div class="pan"><h2 id="eM">Encert</h2><span class="n" id="eN"></span><span class="sub" id="eS"></span><div id="hEv" role="group" aria-label="Percentatge d’encert de cada mes. Toca un mes per veure’n les dades"></div><dl id="eK"></dl></div><div class="pan"><div class="head"><h2>Per reforçar</h2></div><div id="hW"></div></div></div>
+<div data-view="inici"><div class="hero"><div><p class="sm" id="hS"></p><div class="br"><span id="hN"></span><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#brp"/></svg></div><p class="h">per a l’examen</p><p class="tx" id="hT"></p></div><div class="glass pn"><div class="head"><h2>Avui</h2></div><div id="hA"></div></div></div>
+<div class="trio"><div class="tile spend"><h2 id="eM">Encert</h2><span class="n" id="eN"></span><span class="sub" id="eS"></span><div id="hEv" role="group" aria-label="Percentatge d’encert de cada mes. Toca un mes per veure’n les dades"></div><dl id="eK"></dl></div><div class="pan"><div class="head"><h2>Per reforçar</h2></div><div id="hW"></div></div></div>
 <div class="trio"><div class="pan"><div class="head"><h2 id="hEt">El que més falles</h2><button data-h="errors-tots">Tots</button></div><div id="hE"></div></div><div class="pan"><div class="head"><h2 id="hLt">Exàmens</h2><button data-h="simulacres">Tots</button></div><div id="hL"></div></div></div>
 <div class="pan" id="bk"><h2 id="bkT">Passa-ho al mòbil</h2><p class="mut" id="bkX">Desa el fitxer amb les preguntes, els resultats, els errors i les prelectures, i carrega’l a l’app PIR del mòbil. Després pots tornar a portar aquí el que hagis fet al mòbil: carrega’n la còpia i s’hi afegirà.</p><div class="acts"><button id="bkS" class="p">Desa les dades</button><button id="bkL">Carrega una còpia</button></div><input type="file" id="bkF" accept=".json,application/json" hidden aria-label="Fitxer de la còpia"><p id="bkM" role="status"></p></div></div>
-<div data-view="simulacres" id="simu" hidden><svg class="esc" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><g transform="translate(250 130) scale(.8)"><g transform="rotate(9 1180 300)"><rect class="e2" x="1000" y="70" width="360" height="520" rx="24"/><rect class="e3" x="1040" y="112" width="180" height="18" rx="9"/><g transform="translate(1128 180)"><circle class="e4" cx="0" cy="0" r="15"/><circle class="e1" cx="52" cy="0" r="15"/><circle class="e1" cx="104" cy="0" r="15"/><circle class="e1" cx="156" cy="0" r="15"/><circle class="e1" cx="0" cy="46" r="15"/><circle class="e1" cx="52" cy="46" r="15"/><circle class="e1" cx="104" cy="46" r="15"/><circle class="e1" cx="156" cy="46" r="15"/><circle class="e1" cx="0" cy="92" r="15"/><circle class="e1" cx="52" cy="92" r="15"/><circle class="e1" cx="104" cy="92" r="15"/><circle class="e1" cx="156" cy="92" r="15"/><circle class="e1" cx="0" cy="138" r="15"/><circle class="e1" cx="52" cy="138" r="15"/><circle class="e1" cx="104" cy="138" r="15"/><circle class="e1" cx="156" cy="138" r="15"/><circle class="e4" cx="0" cy="184" r="15"/><circle class="e1" cx="52" cy="184" r="15"/><circle class="e1" cx="104" cy="184" r="15"/><circle class="e1" cx="156" cy="184" r="15"/><circle class="e1" cx="0" cy="230" r="15"/><circle class="e1" cx="52" cy="230" r="15"/><circle class="e1" cx="104" cy="230" r="15"/><circle class="e1" cx="156" cy="230" r="15"/><circle class="e1" cx="0" cy="276" r="15"/><circle class="e1" cx="52" cy="276" r="15"/><circle class="e1" cx="104" cy="276" r="15"/><circle class="e1" cx="156" cy="276" r="15"/><circle class="e1" cx="0" cy="322" r="15"/><circle class="e1" cx="52" cy="322" r="15"/><circle class="e1" cx="104" cy="322" r="15"/><circle class="e1" cx="156" cy="322" r="15"/></g></g><g transform="rotate(38 900 420)"><rect class="e3" x="884" y="230" width="36" height="250"/><path class="e4" d="M884 480h36l-18 52z"/><rect class="e1" x="884" y="206" width="36" height="28" rx="8"/></g></g></svg><div class="seg" id="svn" role="group" aria-label="Vistes dels simulacres"><div class="rl"><button type="button" data-sv="home">Tauler</button><button type="button" data-sv="config">Nou simulacre</button><button type="button" data-sv="history">Els meus exàmens</button><button type="button" data-sv="areas">Projecció per àrea</button><button type="button" data-sv="evo">Evolució per assignatura</button><button type="button" data-sv="repaso">Repàs</button><button type="button" data-sv="bank">Banc i importació</button></div></div><x-dc>
+<div data-view="simulacres" id="simu" hidden><x-dc>
 
 <div style="display: flex; flex-direction: column">
 
-
+<nav class="subnav" aria-label="Seccions">
+    <button style="{{navHome}}" onClick="{{goHome}}">Tauler</button>
+    <button style="{{navConfig}}" onClick="{{goConfig}}">Nou simulacre</button>
+    <button style="{{navHistory}}" onClick="{{goHistory}}">Els meus exàmens</button>
+    <button style="{{navAreas}}" onClick="{{goAreas}}">Projecció per àrea</button>
+    <button style="{{navEvo}}" onClick="{{goEvo}}">Evolució per assignatura</button>
+    <button style="{{navRepaso}}" onClick="{{goRepaso}}">Repàs</button>
+    <button style="{{navBank}}" onClick="{{goBank}}">Banc i importació</button>
+  </nav>
 
 <div>
 
@@ -250,24 +252,24 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; flex-direction: column; gap: 20px">
-    <div class="vh"><p class="sm">{{storageLabel}}</p><div class="br"><span>{{kpiGlobal}}</span></div><p class="h"><span>d’encert global</span></p><p class="tx">{{kpiGlobalGoal}}. {{kpiGlobalSub}}.</p><div class="acts" style="margin-top: 22px"><button class="p" onClick="{{quickFull}}">Simulacre de 210</button><button onClick="{{goConfig}}">Tria’n un altre</button></div></div><sc-if value="{{hasPaused}}" hint-placeholder-val="{{ false }}">
-      <div class="card" style="border: 1px solid #d9b065; background: #d3a56c24; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
-        <div><div class="lbl" style="color: #e0c48b">Simulacre en pausa</div><div style="font-size: 16px; font-weight: 600; margin-top: 4px">{{pausedTitle}}</div><div style="font-size: 13px; color: var(--mut); margin-top: 2px">{{pausedInfo}}</div></div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn" onClick="{{resumeExam}}">Continua</button><button class="btn danger" onClick="{{discardPaused}}">Descarta</button></div>
+    <div class="vh"><p class="sm">{{storageLabel}}</p><div class="br"><span>{{kpiGlobal}}</span><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#brp"></use></svg></div><p class="h"><span>d’encert global</span></p><p class="tx">{{kpiGlobalGoal}}. {{kpiGlobalSub}}.</p><div class="acts" style="margin-top: 22px"><button class="p" onClick="{{quickFull}}">Simulacre de 210</button><button onClick="{{goConfig}}">Tria’n un altre</button></div></div><sc-if value="{{hasPaused}}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="border: 2px solid #d9b065; background: #d3a56c24; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+        <div><div class="lbl" style="color: #e0c48b">Simulacre en pausa</div><div style="font-size: 16px; font-weight: 600; margin-top: 4px">{{pausedTitle}}</div><div style="font-size: 14px; color: var(--mut); margin-top: 2px">{{pausedInfo}}</div></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap"><button class="btn pri" onClick="{{resumeExam}}">Continua</button><button class="btn danger" onClick="{{discardPaused}}">Descarta</button></div>
       </div>
     </sc-if>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
-      <div class="card" style="border: 1px solid #ffffff3d"><div class="lbl">{{kpiMonthLbl}}</div><div class="serif" style="{{kpiMonthStyle}}">{{kpiMonth}}</div><div style="{{kpiMonthGoalStyle}}">{{kpiMonthGoal}}</div><div style="font-size: 13px; color: var(--mut)">{{kpiMonthSub}}</div></div>
-      <div class="card"><div class="lbl">Simulacres fets</div><div class="serif" style="font-size: 39px; font-weight: 700; margin-top: 6px">{{kpiCount}}</div></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+      <div class="card" style="border: 2px solid #ffffff3d"><div class="lbl">{{kpiMonthLbl}}</div><div class="serif" style="{{kpiMonthStyle}}">{{kpiMonth}}</div><div style="{{kpiMonthGoalStyle}}">{{kpiMonthGoal}}</div><div style="font-size: 13px; color: var(--mut)">{{kpiMonthSub}}</div></div>
+      <div class="card"><div class="lbl">Simulacres fets</div><div class="serif" style="font-size: 36px; font-weight: 700; margin-top: 6px">{{kpiCount}}</div></div>
       <div class="card"><div class="lbl">Últim examen · % d’encert</div><div class="serif" style="{{kpiLastStyle}}">{{kpiLast}}</div><div style="font-size: 13px; color: var(--mut)">{{kpiLastSub}}</div></div>
-      <div class="card"><div class="lbl">Projecció (mitjana dels últims 3 de 200 preguntes)</div><div class="serif" style="font-size: 39px; font-weight: 700; margin-top: 6px">{{kpiProj}}</div><div style="font-size: 13px; color: var(--mut)">punts sobre 600 (200 preguntes)</div></div>
-      <div class="card"><div class="lbl">Millor resultat</div><div class="serif" style="font-size: 39px; font-weight: 700; margin-top: 6px">{{kpiBest}}</div><div style="font-size: 13px; color: var(--mut)">punts sobre 600 (200 preguntes)</div></div>
+      <div class="card"><div class="lbl">Projecció (mitjana dels últims 3 de 200 preguntes)</div><div class="serif" style="font-size: 36px; font-weight: 700; margin-top: 6px">{{kpiProj}}</div><div style="font-size: 13px; color: var(--mut)">punts sobre 600 (200 preguntes)</div></div>
+      <div class="card"><div class="lbl">Millor resultat</div><div class="serif" style="font-size: 36px; font-weight: 700; margin-top: 6px">{{kpiBest}}</div><div style="font-size: 13px; color: var(--mut)">punts sobre 600 (200 preguntes)</div></div>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
       <div class="card" style="flex: 1 1 100%; min-width: 0">
-        <h2 class="serif" style="margin: 0; font-size: 25px">Evolució</h2>
+        <h2 class="serif" style="margin: 0; font-size: 22px">Evolució</h2>
         <sc-if value="{{noHistory}}" hint-placeholder-val="{{ false }}">
           <p style="color: var(--mut)">Encara no hi ha simulacres.</p>
         </sc-if>
@@ -278,18 +280,18 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
             </div>
           </sc-for>
         </div>
-        <div style="font-size: 13px; color: var(--mut)">Nota de cada simulacre: % de la puntuació màxima amb +3 / −1 (últims 12) · en verd, els que superen l’objectiu d’encert</div>
+        <div style="font-size: 12px; color: var(--mut)">Nota de cada simulacre: % de la puntuació màxima amb +3 / −1 (últims 12) · en verd, els que superen l’objectiu d’encert</div>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px">
           <sc-for list="{{historyRows}}" as="h" hint-placeholder-count="4">
             <div style="{{h.rowStyle}}">
-              <div style="min-width: 0"><div style="font-weight: 500">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 13px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="font-size: 13px; color: var(--mut)">{{h.date}}</div></div>
+              <div style="min-width: 0"><div style="font-weight: 500">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="font-size: 12px; color: var(--mut)">{{h.date}}</div></div>
               <div style="text-align: right; max-width: 48%"><div style="{{h.netStyle}}">{{h.net}}</div><div style="{{h.detailStyle}}">{{h.detail}}</div></div>
             </div>
           </sc-for>
         </div>
       </div>
       <div class="card" style="flex: 1 1 100%; min-width: 0">
-        <h2 class="serif" style="margin: 0; font-size: 25px">Resum mensual</h2>
+        <h2 class="serif" style="margin: 0; font-size: 22px">Resum mensual</h2>
         <p style="margin: 6px 0 0; font-size: 13px; color: var(--mut)">{{mNote}}</p>
         <sc-if value="{{mEmpty}}" hint-placeholder-val="{{ false }}"><p style="color: var(--mut)">Encara no hi ha exàmens corregits.</p></sc-if>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px">
@@ -299,16 +301,16 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{m.label}}</span><span style="{{m.tagStyle}}">{{m.tag}}</span></div>
                 <div style="display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; align-items: baseline">
                   <div><div class="lbl">% d’encert mitjà</div><div class="serif" style="{{m.pctStyle}}">{{m.pct}}</div></div>
-                  <div><div class="lbl">Encerts mitjans</div><div class="serif" style="font-size: 25px; font-weight: 700; color: #93cbb6">{{m.ok}}</div></div>
-                  <div><div class="lbl">Errors mitjans</div><div class="serif" style="font-size: 25px; font-weight: 700; color: #e3aaa3">{{m.ko}}</div></div>
+                  <div><div class="lbl">Encerts mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #93cbb6">{{m.ok}}</div></div>
+                  <div><div class="lbl">Errors mitjans</div><div class="serif" style="font-size: 22px; font-weight: 700; color: #e3aaa3">{{m.ko}}</div></div>
                 </div>
-                <div style="font-size: 13px; color: var(--m2); margin-top: 6px">{{m.detail}}</div>
+                <div style="font-size: 12px; color: var(--m2); margin-top: 6px">{{m.detail}}</div>
               </div>
-              <div style="flex: 0 1 230px; min-width: 200px; padding: 12px 14px; border-radius: 16px; background: #ffffff12; border: 1px dashed #ffffff3d">
+              <div style="flex: 0 1 230px; min-width: 200px; padding: 12px 14px; border-radius: 10px; background: #ffffff12; border: 1px dashed #ffffff3d">
                 <div class="lbl">Rendiment recomanat</div>
-                <div class="serif" style="font-size: 25px; font-weight: 700; color: var(--yl); margin-top: 2px">{{m.tPct}}</div>
+                <div class="serif" style="font-size: 22px; font-weight: 700; color: var(--yl); margin-top: 2px">{{m.tPct}}</div>
                 <div style="font-size: 13px; color: var(--t2)">{{m.tCounts}}</div>
-                <div style="font-size: 13px; color: var(--m2); margin-top: 4px">{{m.tNote}}</div>
+                <div style="font-size: 12px; color: var(--m2); margin-top: 4px">{{m.tNote}}</div>
               </div>
             </div>
           </sc-for>
@@ -321,7 +323,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 
 <sc-if value="{{isConfig}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 18px">
-    <h1 class="serif" style="margin: 0; font-size: 39px">Nou simulacre</h1>
+    <h1 class="serif" style="margin: 0; font-size: 32px">Nou simulacre</h1>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
       <sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
         <button style="{{m.style}}" onClick="{{m.pick}}">
@@ -368,7 +370,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
           </sc-for>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px">
-          <label for="nq" style="font-size: 13px; font-weight: 500">Nombre de preguntes</label>
+          <label for="nq" style="font-size: 14px; font-weight: 500">Nombre de preguntes</label>
           <input id="nq" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="{{cfgN}}" onChange="{{setN}}" onBlur="{{blurN}}" onFocus="{{focusN}}" style="width: 90px; font-size: 16px">
           <div style="display: flex; gap: 6px; flex-wrap: wrap">
             <sc-for list="{{nChips}}" as="c"><button style="{{c.style}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
@@ -403,7 +405,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
     <div style="display: flex; gap: 12px; flex-wrap: wrap">
       <button class="btn pri" onClick="{{startExam}}" disabled="{{cfgDisabled}}">Comença</button>
       <button class="btn" onClick="{{goHome}}">Cancel·la</button>
-      <span style="align-self: center; color: #e3aaa3; font-size: 13px">{{cfgError}}</span>
+      <span style="align-self: center; color: #e3aaa3; font-size: 14px">{{cfgError}}</span>
     </div>
   </div>
 </sc-if>
@@ -413,16 +415,16 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
   <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
     <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
       <div class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px">
-        <div><div class="lbl">{{exTitle}}</div><div style="font-size: 13px; color: var(--t2); margin-top: 2px">{{exProgress}}</div></div>
+        <div><div class="lbl">{{exTitle}}</div><div style="font-size: 14px; color: var(--t2); margin-top: 2px">{{exProgress}}</div></div>
         <div style="{{timerStyle}}">{{timerText}}</div>
       </div>
 
       <div class="card" style="padding: 26px">
         <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline">
-          <div class="serif" style="font-size: 25px; font-weight: 700">Pregunta {{qNum}}<span style="font-size: 13px; font-weight: 500; color: #e0c48b">{{qReserve}}</span></div>
+          <div class="serif" style="font-size: 22px; font-weight: 700">Pregunta {{qNum}}<span style="font-size: 14px; font-weight: 500; color: #e0c48b">{{qReserve}}</span></div>
           <button style="{{flagStyle}}" onClick="{{toggleFlag}}" aria-pressed="{{qFlagged}}">{{flagText}}</button>
         </div>
-        <p style="font-size: 20px; line-height: 1.5; margin: 14px 0 20px">{{qText}}</p>
+        <p style="font-size: 18px; line-height: 1.5; margin: 14px 0 20px">{{qText}}</p>
         <div style="display: flex; flex-direction: column; gap: 10px" role="radiogroup" aria-label="Opcions de resposta">
           <sc-for list="{{qOpts}}" as="o" hint-placeholder-count="4">
             <button style="{{o.style}}" onClick="{{o.pick}}" role="radio" aria-checked="{{o.sel}}">
@@ -438,11 +440,11 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
           </div>
           <button class="btn ghost" onClick="{{clearAns}}">Deixa en blanc</button>
         </div>
-        <div class="kbdhint" style="margin-top: 12px; font-size: 13px; color: var(--m2)">Teclat: ← → per canviar de pregunta · 1-4 per respondre · 0 o Retrocés per deixar en blanc</div>
+        <div class="kbdhint" style="margin-top: 12px; font-size: 12px; color: var(--m2)">Teclat: ← → per canviar de pregunta · 1-4 per respondre · 0 o Retrocés per deixar en blanc</div>
         <div style="margin-top: 18px; border-top: 1px dashed #ffffff26; padding-top: 14px">
           <button class="btn ghost" onClick="{{ntToggle}}" aria-expanded="{{ntOpenAttr}}" style="padding-left: 0">{{ntBtn}}</button>
           <sc-if value="{{ntOpen}}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 14px; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 16px">
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 14px; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 10px">
               <div style="display: flex; flex-wrap: wrap; gap: 6px">
                 <sc-for list="{{ntTags}}" as="g"><button style="{{g.style}}" onClick="{{g.toggle}}" aria-pressed="{{g.on}}">{{g.label}}</button></sc-for>
               </div>
@@ -450,7 +452,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
               <input id="ntConc" type="text" autocomplete="off" value="{{ntConc}}" onChange="{{ntSetConc}}" style="font-size: 16px; padding: 10px; border: 1px solid #ffffff26; border-radius: 8px">
               <label style="font-size: 13px; font-weight: 600; color: var(--t2)" for="ntText">Nota</label>
               <textarea id="ntText" rows="3" value="{{ntText}}" onChange="{{ntSetText}}" style="font-size: 16px; padding: 10px; border: 1px solid #ffffff26; border-radius: 8px; resize: vertical; font-family: inherit"></textarea>
-              <div style="font-size: 13px; color: var(--m2)">{{ntStatus}}</div>
+              <div style="font-size: 12px; color: var(--m2)">{{ntStatus}}</div>
             </div>
           </sc-if>
         </div>
@@ -459,7 +461,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 
     <aside class="card" style="flex: 1 1 320px; min-width: 0; padding: 16px" aria-label="Full de respostes">
       <div class="lbl">Full de respostes</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--mut); margin: 8px 0 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--mut); margin: 8px 0 12px">
         <span><span style="display: inline-block; width: 10px; height: 10px; background: var(--y); border-radius: 3px"></span> resposta</span>
         <span><span style="display: inline-block; width: 10px; height: 10px; background: #d9b065; border-radius: 3px"></span> marcada</span>
         <span><span style="display: inline-block; width: 10px; height: 10px; border: 1px solid #ffffff26; border-radius: 3px"></span> en blanc</span>
@@ -470,12 +472,12 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         </sc-for>
       </div>
       <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
-        <button class="btn" onClick="{{askFinish}}">Entrega l’examen</button>
+        <button class="btn pri" onClick="{{askFinish}}">Entrega l’examen</button>
         <button class="btn" onClick="{{pauseExam}}">Pausa i continua més tard</button>
         <button class="btn danger" onClick="{{askAbandon}}">Abandona</button>
       </div>
       <sc-if value="{{confirmFinish}}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 12px; padding: 14px; background: #ffffff12; border-radius: 16px; font-size: 13px">
+        <div style="margin-top: 12px; padding: 14px; background: #ffffff12; border-radius: 10px; font-size: 14px">
           <div>{{finishMsg}}</div>
           <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap">
             <button class="btn pri" onClick="{{finishExam}}">Sí, corregeix</button>
@@ -484,7 +486,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         </div>
       </sc-if>
       <sc-if value="{{confirmAbandon}}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 12px; padding: 14px; background: #c9655c33; border-radius: 16px; font-size: 13px">
+        <div style="margin-top: 12px; padding: 14px; background: #c9655c33; border-radius: 10px; font-size: 14px">
           <div>Si abandones es perdran les respostes. També pots pausar-lo i continuar més tard des del tauler.</div>
           <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap">
             <button class="btn pri" onClick="{{pauseExam}}">Pausa</button>
@@ -503,7 +505,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
       <div>
         <div class="lbl">{{rsTitle}}</div>
-        <h1 class="serif" style="margin: 4px 0 0; font-size: 39px">{{rsHeadline}}</h1>
+        <h1 class="serif" style="margin: 4px 0 0; font-size: 34px">{{rsHeadline}}</h1>
         <p style="margin: 6px 0 0; color: var(--mut)">{{rsSub}}</p>
         <p style="{{rsGoalStyle}}">{{rsGoal}}</p>
       </div>
@@ -514,14 +516,14 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
-      <div class="card"><div class="lbl">Encerts</div><div class="serif" style="font-size: 39px; font-weight: 700; color: #93cbb6">{{rsOk}}</div></div>
-      <div class="card"><div class="lbl">Errors</div><div class="serif" style="font-size: 39px; font-weight: 700; color: #e3aaa3">{{rsKo}}</div></div>
-      <div class="card"><div class="lbl">En blanc</div><div class="serif" style="font-size: 39px; font-weight: 700">{{rsBl}}</div></div>
-      <div class="card"><div class="lbl">Punts</div><div class="serif" style="font-size: 39px; font-weight: 700; color: var(--yl)">{{rsNet}}</div></div>
-      <div class="card"><div class="lbl">Temps</div><div class="serif" style="font-size: 39px; font-weight: 700">{{rsTime}}</div></div>
+      <div class="card"><div class="lbl">Encerts</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #93cbb6">{{rsOk}}</div></div>
+      <div class="card"><div class="lbl">Errors</div><div class="serif" style="font-size: 32px; font-weight: 700; color: #e3aaa3">{{rsKo}}</div></div>
+      <div class="card"><div class="lbl">En blanc</div><div class="serif" style="font-size: 32px; font-weight: 700">{{rsBl}}</div></div>
+      <div class="card"><div class="lbl">Punts</div><div class="serif" style="font-size: 32px; font-weight: 700; color: var(--yl)">{{rsNet}}</div></div>
+      <div class="card"><div class="lbl">Temps</div><div class="serif" style="font-size: 32px; font-weight: 700">{{rsTime}}</div></div>
     </div>
     <div class="card">
-      <h2 class="serif" style="margin: 0 0 4px; font-size: 25px">Gràfiques de resultats</h2>
+      <h2 class="serif" style="margin: 0 0 4px; font-size: 22px">Gràfiques de resultats</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--t2); margin: 6px 0 14px">
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #5aa68c"></span>Correctes</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c9655c"></span>Fallades</span>
@@ -532,7 +534,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         <div style="flex: 1 1 260px; min-width: 0; max-width: 380px">
           <div style="font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 8px; text-align: center">Resultats globals</div>
           <div style="display: flex; gap: 6px">
-            <div style="position: relative; width: 30px; height: 230px; font-size: 13px; color: var(--m2)">
+            <div style="position: relative; width: 30px; height: 230px; font-size: 11px; color: var(--m2)">
               <sc-for list="{{chG.ticks}}" as="t"><div style="{{t.lblStyle}}">{{t.v}}</div></sc-for>
             </div>
             <div style="position: relative; flex: 1; height: 230px; border-bottom: 1px solid #ffffff26">
@@ -540,21 +542,21 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
               <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; padding: 0 8px">
                 <sc-for list="{{chG.bars}}" as="b">
                   <div style="flex: 1; max-width: 56px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center" title="{{b.tip}}">
-                    <div style="font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 3px">{{b.v}}</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 3px">{{b.v}}</div>
                     <div style="{{b.style}}"></div>
                   </div>
                 </sc-for>
               </div>
             </div>
           </div>
-          <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; justify-content: space-around; gap: 10px; padding: 6px 8px 0; font-size: 13px; color: var(--mut); text-align: center"><sc-for list="{{chG.bars}}" as="b"><div style="flex: 1; max-width: 56px">{{b.label}}</div></sc-for></div></div>
+          <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; justify-content: space-around; gap: 10px; padding: 6px 8px 0; font-size: 11px; color: var(--mut); text-align: center"><sc-for list="{{chG.bars}}" as="b"><div style="flex: 1; max-width: 56px">{{b.label}}</div></sc-for></div></div>
         </div>
         <div style="flex: 3 1 420px; min-width: 0">
           <div style="font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 8px; text-align: center">Resultats per àrees</div>
           <div style="overflow-x: auto; padding-top: 10px">
             <div style="min-width: 520px">
               <div style="display: flex; gap: 6px">
-                <div style="position: relative; width: 30px; height: 230px; font-size: 13px; color: var(--m2)">
+                <div style="position: relative; width: 30px; height: 230px; font-size: 11px; color: var(--m2)">
                   <sc-for list="{{chA.ticks}}" as="t"><div style="{{t.lblStyle}}">{{t.v}}</div></sc-for>
                 </div>
                 <div style="position: relative; flex: 1; height: 230px; border-bottom: 1px solid #ffffff26">
@@ -562,7 +564,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                   <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px">
                     <sc-for list="{{chA.bars}}" as="b">
                       <div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-width: 0" title="{{b.tip}}">
-                        <div style="font-size: 13px; font-weight: 600; color: #fff; text-align: center; margin-bottom: 3px; white-space: nowrap">{{b.top}}</div>
+                        <div style="font-size: 11px; font-weight: 600; color: #fff; text-align: center; margin-bottom: 3px; white-space: nowrap">{{b.top}}</div>
                         <div style="{{b.col}}">
                           <div style="{{b.blS}}"></div><div style="{{b.koS}}"></div><div style="{{b.okS}}"></div>
                         </div>
@@ -571,17 +573,17 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                   </div>
                 </div>
               </div>
-              <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; gap: 6px; padding: 6px 4px 0; font-size: 13px; color: var(--mut); text-align: center"><sc-for list="{{chA.bars}}" as="b"><div style="flex: 1; min-width: 0" title="{{b.name}}">{{b.abbr}}</div></sc-for></div></div>
+              <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; gap: 6px; padding: 6px 4px 0; font-size: 11px; color: var(--mut); text-align: center"><sc-for list="{{chA.bars}}" as="b"><div style="flex: 1; min-width: 0" title="{{b.name}}">{{b.abbr}}</div></sc-for></div></div>
             </div>
           </div>
-          <div style="font-size: 13px; color: var(--m2); margin-top: 8px">{{chA.key}}</div>
+          <div style="font-size: 12px; color: var(--m2); margin-top: 8px">{{chA.key}}</div>
         </div>
       </div>
     </div>
     <div class="card">
-      <h2 class="serif" style="margin: 0 0 12px; font-size: 25px">Resultat per àrea</h2>
+      <h2 class="serif" style="margin: 0 0 12px; font-size: 22px">Resultat per àrea</h2>
       <div style="overflow-x: auto">
-        <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px">
           <thead><tr style="text-align: left; color: var(--mut)"><th style="padding: 8px">Àrea</th><th style="padding: 8px">Preg.</th><th style="padding: 8px">Encerts</th><th style="padding: 8px">Errors</th><th style="padding: 8px">Blanc</th><th style="padding: 8px">Punts</th><th style="padding: 8px">% d’encert</th></tr></thead>
           <tbody>
             <sc-for list="{{rsAreas}}" as="r" hint-placeholder-count="6">
@@ -599,11 +601,11 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 <sc-if value="{{isAreas}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 16px">
     <div>
-      <h1 class="serif" style="margin: 0; font-size: 39px">Projecció per àrea</h1>
+      <h1 class="serif" style="margin: 0; font-size: 32px">Projecció per àrea</h1>
       <p style="margin: 6px 0 0; color: var(--mut)">Barra gran: % d’encert sobre les preguntes respostes (encerts ÷ (encerts + errors); les que són en blanc no compten). A sota, els punts nets (+3 per encert, −1 per error). Barra petita: % de preguntes sense respondre.</p>
     </div>
     <sc-if value="{{hasWeak}}" hint-placeholder-val="{{ false }}">
-      <div style="padding: 12px 14px; background: #d3a56c2b; border-radius: 16px; font-size: 16px; color: #ffe0a8">Àrees per reforçar: <strong>{{weakText}}</strong></div>
+      <div style="padding: 12px 14px; background: #d3a56c2b; border-radius: 10px; font-size: 15px; color: #ffe0a8">Àrees per reforçar: <strong>{{weakText}}</strong></div>
     </sc-if>
     <div class="card" style="padding: 26px">
       <sc-if value="{{noAreaData}}" hint-placeholder-val="{{ false }}">
@@ -613,10 +615,10 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
       <div style="display: grid; grid-template-columns: 1fr; gap: 4px">
         <sc-for list="{{areaRows}}" as="r" hint-placeholder-count="6">
           <div style="{{r.rowStyle}}">
-            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div style="font-size: 16px; font-weight: 600"><span style="color: var(--m2); font-variant-numeric: tabular-nums; margin-right: 6px">{{r.rank}}</span>{{r.name}}<sc-if value="{{r.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 13px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="{{r.pctStyle}}">{{r.pctText}}</div></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><div style="font-size: 16px; font-weight: 600"><span style="color: var(--m2); font-variant-numeric: tabular-nums; margin-right: 6px">{{r.rank}}</span>{{r.name}}<sc-if value="{{r.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div><div style="{{r.pctStyle}}">{{r.pctText}}</div></div>
             <div style="position: relative; height: 16px; background: #ffffff1f; border-radius: 8px; overflow: hidden"><div style="{{r.bar}}"></div><div style="{{r.mark}}" title="Objectiu d’encert"></div></div>
             <div style="display: flex; gap: 12px; align-items: center"><div style="flex: 1; height: 7px; background: #ffffff1c; border-radius: 4px; overflow: hidden"><div style="{{r.blBar}}"></div></div><div style="font-size: 13px; color: var(--mut); white-space: nowrap">{{r.blText}}</div></div>
-            <div style="font-size: 13px; color: var(--m2)">{{r.detail}}</div>
+            <div style="font-size: 12px; color: var(--m2)">{{r.detail}}</div>
           </div>
         </sc-for>
       </div>
@@ -628,7 +630,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 <sc-if value="{{isHistory}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 16px">
     <div>
-      <h1 class="serif" style="margin: 0; font-size: 39px">Els meus exàmens</h1>
+      <h1 class="serif" style="margin: 0; font-size: 32px">Els meus exàmens</h1>
       <p style="margin: 6px 0 0; color: var(--mut)">Tots els simulacres corregits. Obre’ls per tornar a veure el resultat i repassar els errors.</p>
     </div>
     <sc-if value="{{noHistory}}" hint-placeholder-val="{{ false }}">
@@ -657,13 +659,13 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
     <sc-for list="{{histList}}" as="h" hint-placeholder-count="5">
       <div class="card" style="{{h.cardStyle}}">
         <div style="min-width: 0">
-          <div style="font-size: 16px; font-weight: 600">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 13px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div>
+          <div style="font-size: 16px; font-weight: 600">{{h.title}}<sc-if value="{{h.goal}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #5aa68c; color: #04211B; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 2px; white-space: nowrap">✓ Objectiu</span></sc-if></div>
           <div style="font-size: 13px; color: var(--mut); margin-top: 2px">{{h.date}}</div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
-          <div style="text-align: right"><div style="{{h.pctStyle}}">{{h.pct}}</div><div style="font-size: 13px; color: var(--mut)">{{h.detail}}</div></div>
+          <div style="text-align: right"><div style="{{h.pctStyle}}">{{h.pct}}</div><div style="font-size: 12px; color: var(--mut)">{{h.detail}}</div></div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button class="btn" onClick="{{h.errors}}" disabled="{{h.noDetail}}">Mira els errors ({{h.ko}})</button>
+            <button class="btn pri" onClick="{{h.errors}}" disabled="{{h.noDetail}}">Mira els errors ({{h.ko}})</button>
             <button class="btn" onClick="{{h.open}}">Resultat</button>
           </div>
         </div>
@@ -676,7 +678,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 <sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 16px">
     <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
-      <h1 class="serif" style="margin: 0; font-size: 25px">Revisió</h1>
+      <h1 class="serif" style="margin: 0; font-size: 28px">Revisió</h1>
       <div style="display: flex; flex-wrap: wrap; gap: 6px">
         <sc-for list="{{rvFilters}}" as="f" hint-placeholder-count="4">
           <button style="{{f.style}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button>
@@ -686,7 +688,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
     <div style="display: flex; justify-content: flex-end; margin-top: -6px"><button class="btn" onClick="{{toggleRvCh}}">{{rvChText}}</button></div>
     <sc-if value="{{rvShowCh}}" hint-placeholder-val="{{ false }}">
     <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 class="serif" style="margin: 0 0 4px; font-size: 25px">Encerts i errors per assignatura</h2><span style="font-size: 13px; color: var(--t2)">{{rvScoreLine}}</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><h2 class="serif" style="margin: 0 0 4px; font-size: 22px">Encerts i errors per assignatura</h2><span style="font-size: 13px; color: var(--t2)">{{rvScoreLine}}</span></div>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--t2); margin: 6px 0 14px">
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #5aa68c"></span>Correctes</span>
         <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c9655c"></span>Fallades</span>
@@ -697,7 +699,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         <div style="flex: 1 1 260px; min-width: 0; max-width: 380px">
           <div style="font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 8px; text-align: center">Resultats globals</div>
           <div style="display: flex; gap: 6px">
-            <div style="position: relative; width: 30px; height: 230px; font-size: 13px; color: var(--m2)">
+            <div style="position: relative; width: 30px; height: 230px; font-size: 11px; color: var(--m2)">
               <sc-for list="{{chG.ticks}}" as="t"><div style="{{t.lblStyle}}">{{t.v}}</div></sc-for>
             </div>
             <div style="position: relative; flex: 1; height: 230px; border-bottom: 1px solid #ffffff26">
@@ -705,21 +707,21 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
               <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; padding: 0 8px">
                 <sc-for list="{{chG.bars}}" as="b">
                   <div style="flex: 1; max-width: 56px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center" title="{{b.tip}}">
-                    <div style="font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 3px">{{b.v}}</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 3px">{{b.v}}</div>
                     <div style="{{b.style}}"></div>
                   </div>
                 </sc-for>
               </div>
             </div>
           </div>
-          <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; justify-content: space-around; gap: 10px; padding: 6px 8px 0; font-size: 13px; color: var(--mut); text-align: center"><sc-for list="{{chG.bars}}" as="b"><div style="flex: 1; max-width: 56px">{{b.label}}</div></sc-for></div></div>
+          <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; justify-content: space-around; gap: 10px; padding: 6px 8px 0; font-size: 11px; color: var(--mut); text-align: center"><sc-for list="{{chG.bars}}" as="b"><div style="flex: 1; max-width: 56px">{{b.label}}</div></sc-for></div></div>
         </div>
         <div style="flex: 3 1 420px; min-width: 0">
           <div style="font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 8px; text-align: center">Resultats per àrees</div>
           <div style="overflow-x: auto; padding-top: 10px">
             <div style="min-width: 520px">
               <div style="display: flex; gap: 6px">
-                <div style="position: relative; width: 30px; height: 230px; font-size: 13px; color: var(--m2)">
+                <div style="position: relative; width: 30px; height: 230px; font-size: 11px; color: var(--m2)">
                   <sc-for list="{{chA.ticks}}" as="t"><div style="{{t.lblStyle}}">{{t.v}}</div></sc-for>
                 </div>
                 <div style="position: relative; flex: 1; height: 230px; border-bottom: 1px solid #ffffff26">
@@ -727,7 +729,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                   <div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px">
                     <sc-for list="{{chA.bars}}" as="b">
                       <div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-width: 0" title="{{b.tip}}">
-                        <div style="font-size: 13px; font-weight: 600; color: #fff; text-align: center; margin-bottom: 3px; white-space: nowrap">{{b.top}}</div>
+                        <div style="font-size: 11px; font-weight: 600; color: #fff; text-align: center; margin-bottom: 3px; white-space: nowrap">{{b.top}}</div>
                         <div style="{{b.col}}">
                           <div style="{{b.blS}}"></div><div style="{{b.koS}}"></div><div style="{{b.okS}}"></div>
                         </div>
@@ -736,10 +738,10 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                   </div>
                 </div>
               </div>
-              <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; gap: 6px; padding: 6px 4px 0; font-size: 13px; color: var(--mut); text-align: center"><sc-for list="{{chA.bars}}" as="b"><div style="flex: 1; min-width: 0" title="{{b.name}}">{{b.abbr}}</div></sc-for></div></div>
+              <div style="display: flex; gap: 6px"><div style="width: 30px"></div><div style="flex: 1; display: flex; gap: 6px; padding: 6px 4px 0; font-size: 11px; color: var(--mut); text-align: center"><sc-for list="{{chA.bars}}" as="b"><div style="flex: 1; min-width: 0" title="{{b.name}}">{{b.abbr}}</div></sc-for></div></div>
             </div>
           </div>
-          <div style="font-size: 13px; color: var(--m2); margin-top: 8px">{{chA.key}}</div>
+          <div style="font-size: 12px; color: var(--m2); margin-top: 8px">{{chA.key}}</div>
         </div>
       </div>
     </div>
@@ -754,16 +756,16 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
           <span style="{{rvStatusStyle}}">{{rvStatus}}</span>
         </div>
         <div style="font-size: 13px; color: var(--mut); margin-top: 4px">{{rvArea}}{{rvReserveNote}}</div>
-        <p style="font-size: 20px; line-height: 1.5; margin: 14px 0 18px">{{rvText}}</p>
+        <p style="font-size: 18px; line-height: 1.5; margin: 14px 0 18px">{{rvText}}</p>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <sc-for list="{{rvOpts}}" as="o" hint-placeholder-count="4">
             <div style="{{o.style}}"><span style="font-weight: 600; min-width: 22px">{{o.n}}.</span><span style="flex: 1 1 72%; min-width: 0">{{o.text}}</span><span style="font-size: 13px; font-weight: 600">{{o.tag}}</span></div>
           </sc-for>
         </div>
         <sc-if value="{{rvHasExpl}}" hint-placeholder-val="{{ true }}">
-          <div style="margin-top: 16px; padding: 14px; background: #ffffff12; border-radius: 16px; font-size: 16px; line-height: 1.5"><strong>Explicació.</strong> {{rvExpl}}</div>
+          <div style="margin-top: 16px; padding: 14px; background: #ffffff12; border-radius: 10px; font-size: 15px; line-height: 1.5"><strong>Explicació.</strong> {{rvExpl}}</div>
         </sc-if>
-        <div style="font-size: 13px; color: var(--m2); margin-top: 10px">Font: {{rvSrc}}</div>
+        <div style="font-size: 12px; color: var(--m2); margin-top: 10px">Font: {{rvSrc}}</div>
         <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap">
           <button class="btn" onClick="{{rvPrev}}">← Anterior</button>
           <button class="btn pri" onClick="{{rvNext}}">Següent →</button>
@@ -771,11 +773,11 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
           <button class="btn" onClick="{{rvToCua}}" disabled="{{rvInCua}}">{{rvCuaText}}</button>
           <button class="btn danger" onClick="{{rvToggleAnnul}}" title="Si la pregunta o la correcció és errònia, s’anul·la i puntua la següent de reserva">{{rvAnnulText}}</button>
         </div>
-        <div class="kbdhint" style="margin-top: 10px; font-size: 13px; color: var(--m2)">Teclat: ← → per canviar de pregunta</div>
+        <div class="kbdhint" style="margin-top: 10px; font-size: 12px; color: var(--m2)">Teclat: ← → per canviar de pregunta</div>
         <div style="margin-top: 18px; border-top: 1px dashed #ffffff26; padding-top: 14px">
           <button class="btn ghost" onClick="{{ntToggle}}" aria-expanded="{{ntOpenAttr}}" style="padding-left: 0">{{ntBtn}}</button>
           <sc-if value="{{ntOpen}}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 14px; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 16px">
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 14px; background: #ffffff0d; border: 1px solid #ffffff26; border-radius: 10px">
               <div style="display: flex; flex-wrap: wrap; gap: 6px">
                 <sc-for list="{{ntTags}}" as="g"><button style="{{g.style}}" onClick="{{g.toggle}}" aria-pressed="{{g.on}}">{{g.label}}</button></sc-for>
               </div>
@@ -783,7 +785,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
               <input id="ntConc" type="text" autocomplete="off" value="{{ntConc}}" onChange="{{ntSetConc}}" style="font-size: 16px; padding: 10px; border: 1px solid #ffffff26; border-radius: 8px">
               <label style="font-size: 13px; font-weight: 600; color: var(--t2)" for="ntText">Nota</label>
               <textarea id="ntText" rows="3" value="{{ntText}}" onChange="{{ntSetText}}" style="font-size: 16px; padding: 10px; border: 1px solid #ffffff26; border-radius: 8px; resize: vertical; font-family: inherit"></textarea>
-              <div style="font-size: 13px; color: var(--m2)">{{ntStatus}}</div>
+              <div style="font-size: 12px; color: var(--m2)">{{ntStatus}}</div>
             </div>
           </sc-if>
         </div>
@@ -796,7 +798,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 <sc-if value="{{isEvo}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 18px">
     <div>
-      <h1 class="serif" style="margin: 0; font-size: 39px">Evolució per assignatura</h1>
+      <h1 class="serif" style="margin: 0; font-size: 32px">Evolució per assignatura</h1>
       <p style="margin: 6px 0 0; color: var(--mut)">% d’encert (encerts ÷ (encerts + errors)) al llarg del temps. Tria una o més assignatures per comparar-les.</p>
     </div>
     <div class="card" style="display: flex; flex-direction: column; gap: 12px">
@@ -814,7 +816,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
       <sc-if value="{{evEmpty}}" hint-placeholder-val="{{ false }}"><p style="color: var(--mut); margin: 0">{{evEmptyMsg}}</p></sc-if>
       <sc-if value="{{evHas}}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px">
-          <sc-for list="{{evLegend}}" as="l"><div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="{{l.swatch}}"></span><span style="font-weight: 600">{{l.label}}</span><span style="color: var(--mut)">{{l.last}}</span><span style="{{l.deltaStyle}}">{{l.delta}}</span></div></sc-for>
+          <sc-for list="{{evLegend}}" as="l"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span style="{{l.swatch}}"></span><span style="font-weight: 600">{{l.label}}</span><span style="color: var(--mut)">{{l.last}}</span><span style="{{l.deltaStyle}}">{{l.delta}}</span></div></sc-for>
         </div>
         <div style="overflow-x: auto"><div style="position: relative; min-width: 560px">
           <svg viewBox="0 0 900 340" style="width: 100%; min-width: 560px; height: auto; display: block" role="img" aria-label="Evolució del % d’encert per assignatura">
@@ -833,7 +835,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
           <div style="{{evGoalLblStyle}}">{{evGoalLabel}}</div>
           <sc-for list="{{evX}}" as="x"><div style="{{x.style}}">{{x.label}}</div></sc-for>
         </div></div>
-        <div style="font-size: 13px; color: var(--m2); margin-top: 8px">{{evNote}}</div>
+        <div style="font-size: 12px; color: var(--m2); margin-top: 8px">{{evNote}}</div>
       </sc-if>
     </div>
   </div>
@@ -843,7 +845,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 <sc-if value="{{isRepaso}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 18px">
     <div>
-      <h1 class="serif" style="margin: 0; font-size: 39px">Repàs</h1>
+      <h1 class="serif" style="margin: 0; font-size: 32px">Repàs</h1>
       <p style="margin: 6px 0 0; color: var(--mut)">El que has anotat fent exàmens: conceptes que confons i preguntes ordenades per assignatura i tema, amb l’essencial per repassar.</p>
     </div>
     <sc-if value="{{rpEmpty}}" hint-placeholder-val="{{ false }}">
@@ -852,7 +854,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
     <sc-if value="{{rpHas}}" hint-placeholder-val="{{ true }}">
       <div class="card" style="display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
-          <div style="font-size: 13px; color: var(--t2)">{{rpSummary}}</div>
+          <div style="font-size: 14px; color: var(--t2)">{{rpSummary}}</div>
           <sc-if value="{{rpCanAi}}" hint-placeholder-val="{{ true }}">
             <button class="btn pri" onClick="{{rpAnalyze}}" disabled="{{rpAiBusy}}">{{rpAiText}}</button>
           </sc-if>
@@ -862,22 +864,22 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         <div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="lbl" style="align-self: center; margin-right: 4px">Assignatura</span><sc-for list="{{rpAreaF}}" as="f"><button style="{{f.style}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button></sc-for></div>
       </div>
       <div class="card">
-        <h2 class="serif" style="margin: 0 0 4px; font-size: 25px">Conceptes que confons</h2>
+        <h2 class="serif" style="margin: 0 0 4px; font-size: 22px">Conceptes que confons</h2>
         <p style="margin: 0 0 12px; font-size: 13px; color: var(--mut)">Els que has escrit tu i els que Claude ha detectat en analitzar les teves notes.</p>
         <sc-if value="{{rpNoConc}}" hint-placeholder-val="{{ false }}"><p style="color: var(--m2); margin: 0">Encara no hi ha conceptes. Escriu-los al camp «Conceptes que confonc» de cada nota, o analitza les notes amb Claude.</p></sc-if>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <sc-for list="{{rpConc}}" as="c" hint-placeholder-count="3">
-            <div style="padding: 12px 14px; border: 1px solid #ffffff26; border-radius: 16px; background: #d3a56c1c">
-              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between"><span style="font-weight: 600; font-size: 16px">{{c.pair}}</span><span style="font-size: 13px; color: var(--m2)">{{c.meta}}</span></div>
-              <div style="font-size: 13px; color: var(--t2); margin-top: 4px; line-height: 1.45">{{c.diff}}</div>
+            <div style="padding: 12px 14px; border: 1px solid #ffffff26; border-left: 5px solid #d3a56c; border-radius: 10px; background: #d3a56c1c">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between"><span style="font-weight: 600; font-size: 16px">{{c.pair}}</span><span style="font-size: 12px; color: var(--m2)">{{c.meta}}</span></div>
+              <div style="font-size: 14px; color: var(--t2); margin-top: 4px; line-height: 1.45">{{c.diff}}</div>
             </div>
           </sc-for>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px">
         <sc-for list="{{rpRows}}" as="r" hint-placeholder-count="4">
-          <sc-if value="{{r.isArea}}" hint-placeholder-val="{{ false }}"><h2 class="serif" style="margin: 14px 0 0; font-size: 25px">{{r.area}} <span style="font-size: 13px; font-weight: 500; color: var(--m2)">· {{r.count}}</span></h2></sc-if>
-          <sc-if value="{{r.isTema}}" hint-placeholder-val="{{ false }}"><div style="font-weight: 600; font-size: 16px; color: var(--yl); margin: 6px 0 0; text-transform: uppercase; letter-spacing: .04em">{{r.tema}} <span style="font-weight: 500; color: var(--m2)">· {{r.count}}</span></div></sc-if>
+          <sc-if value="{{r.isArea}}" hint-placeholder-val="{{ false }}"><h2 class="serif" style="margin: 14px 0 0; font-size: 24px">{{r.area}} <span style="font-size: 14px; font-weight: 500; color: var(--m2)">· {{r.count}}</span></h2></sc-if>
+          <sc-if value="{{r.isTema}}" hint-placeholder-val="{{ false }}"><div style="font-weight: 600; font-size: 15px; color: var(--yl); margin: 6px 0 0; text-transform: uppercase; letter-spacing: .04em">{{r.tema}} <span style="font-weight: 500; color: var(--m2)">· {{r.count}}</span></div></sc-if>
           <sc-if value="{{r.isCard}}" hint-placeholder-val="{{ true }}">
             <div class="card" style="padding: 16px 18px">
               <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between">
@@ -885,13 +887,13 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
                 <span style="{{r.stStyle}}">{{r.st}}</span>
               </div>
               <p style="font-size: 16px; line-height: 1.45; margin: 10px 0 8px">{{r.q}}</p>
-              <div style="font-size: 13px; line-height: 1.45; color: #93cbb6"><strong>Correcta:</strong> {{r.correct}}</div>
-              <sc-if value="{{r.showUser}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; line-height: 1.45; color: #e3aaa3; margin-top: 2px"><strong>La teva resposta:</strong> {{r.user}}</div></sc-if>
-              <sc-if value="{{r.hasConc}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; margin-top: 6px; color: #e0c48b"><strong>Confons:</strong> {{r.conc}}</div></sc-if>
-              <sc-if value="{{r.hasText}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; margin-top: 6px; color: var(--t2); white-space: pre-wrap"><strong>La teva nota:</strong> {{r.text}}</div></sc-if>
-              <sc-if value="{{r.hasKey}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; padding: 12px; background: #ffffff12; border-radius: 8px; font-size: 13px; line-height: 1.5"><strong>Per repassar.</strong> {{r.key}}</div></sc-if>
+              <div style="font-size: 14px; line-height: 1.45; color: #93cbb6"><strong>Correcta:</strong> {{r.correct}}</div>
+              <sc-if value="{{r.showUser}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; line-height: 1.45; color: #e3aaa3; margin-top: 2px"><strong>La teva resposta:</strong> {{r.user}}</div></sc-if>
+              <sc-if value="{{r.hasConc}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; margin-top: 6px; color: #e0c48b"><strong>Confons:</strong> {{r.conc}}</div></sc-if>
+              <sc-if value="{{r.hasText}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; margin-top: 6px; color: var(--t2); white-space: pre-wrap"><strong>La teva nota:</strong> {{r.text}}</div></sc-if>
+              <sc-if value="{{r.hasKey}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; padding: 12px; background: #ffffff12; border-radius: 8px; font-size: 14px; line-height: 1.5"><strong>Per repassar.</strong> {{r.key}}</div></sc-if>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px">
-                <span style="font-size: 13px; color: var(--m2)">{{r.src}}</span>
+                <span style="font-size: 12px; color: var(--m2)">{{r.src}}</span>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap">
                   <sc-if value="{{rpCanAi}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{r.analyze}}" disabled="{{rpAiBusy}}" style="min-height: 36px; padding: 6px 12px; font-size: 13px">{{r.aiBtn}}</button></sc-if>
                   <button class="btn" onClick="{{r.remove}}" style="min-height: 36px; padding: 6px 12px; font-size: 13px">{{r.delText}}</button>
@@ -908,34 +910,34 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 
 <sc-if value="{{isBank}}" hint-placeholder-val="{{ false }}">
   <div style="display: flex; flex-direction: column; gap: 18px">
-    <h1 class="serif" style="margin: 0; font-size: 39px">Banc i importació</h1>
+    <h1 class="serif" style="margin: 0; font-size: 32px">Banc i importació</h1>
     <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
       <div class="card" style="flex: 1 1 340px; min-width: 0">
         <h2 class="serif" style="margin: 0 0 4px; font-size: 20px">Preguntes per àrea</h2>
         <p style="margin: 0 0 12px; font-size: 13px; color: var(--mut)">Banc propi generat a partir dels teus esquemes de Drive + preguntes importades amb clau.</p>
         <sc-for list="{{bankRows}}" as="b" hint-placeholder-count="8">
-          <div style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #ffffff26; font-size: 13px"><span>{{b.name}}</span><span style="color: var(--t2)">{{b.count}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #ffffff26; font-size: 14px"><span>{{b.name}}</span><span style="color: var(--t2)">{{b.count}}</span></div>
         </sc-for>
       </div>
 
       <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
         <div class="card">
           <h2 class="serif" style="margin: 0 0 4px; font-size: 20px">Importa un examen (PDF)</h2>
-          <p style="margin: 0 0 14px; font-size: 13px; color: var(--mut)">Puja un quadern PIR o un simulacre amb el format «1. Enunciat / 1. 2. 3. 4. opcions». Les preguntes es detecten soles. Si tens la plantilla, enganxa-la perquè es corregeixi (format «1-3 2-4 …» o una seqüència de 210 xifres; fes servir x per a les anul·lades).</p>
+          <p style="margin: 0 0 14px; font-size: 14px; color: var(--mut)">Puja un quadern PIR o un simulacre amb el format «1. Enunciat / 1. 2. 3. 4. opcions». Les preguntes es detecten soles. Si tens la plantilla, enganxa-la perquè es corregeixi (format «1-3 2-4 …» o una seqüència de 210 xifres; fes servir x per a les anul·lades).</p>
           <div style="display: flex; flex-direction: column; gap: 12px">
-            <label style="font-size: 13px; font-weight: 500" for="pdfin">Fitxer PDF</label>
+            <label style="font-size: 14px; font-weight: 500" for="pdfin">Fitxer PDF</label>
             <input id="pdfin" type="file" accept="application/pdf" onChange="{{onPdf}}">
             <details>
-              <summary style="cursor: pointer; font-size: 13px; color: var(--yl)">O enganxa el text de l’examen</summary>
+              <summary style="cursor: pointer; font-size: 14px; color: var(--yl)">O enganxa el text de l’examen</summary>
               <textarea rows="6" value="{{impText}}" onChange="{{onImpText}}" placeholder="1. Enunciat…&#10;1. Opció&#10;2. Opció…" style="margin-top: 8px"></textarea>
               <button class="btn" style="margin-top: 8px" onClick="{{parsePasted}}">Detecta les preguntes</button>
             </details>
             <div style="{{impStatusStyle}}">{{impStatus}}</div>
             <sc-if value="{{impReady}}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; flex-direction: column; gap: 10px">
-                <label for="impname" style="font-size: 13px; font-weight: 500">Nom de l’examen</label>
+                <label for="impname" style="font-size: 14px; font-weight: 500">Nom de l’examen</label>
                 <input id="impname" type="text" value="{{impName}}" onChange="{{onImpName}}">
-                <label for="impkey" style="font-size: 13px; font-weight: 500">Plantilla de respostes (opcional)</label>
+                <label for="impkey" style="font-size: 14px; font-weight: 500">Plantilla de respostes (opcional)</label>
                 <textarea id="impkey" rows="3" value="{{impKey}}" onChange="{{onImpKey}}" placeholder="1-4 2-1 3-3 …"></textarea>
                 <div style="font-size: 13px; color: var(--mut)">{{impPreview}}</div>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -950,7 +952,7 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
         <div class="card">
           <h2 class="serif" style="margin: 0 0 12px; font-size: 20px">Exàmens importats</h2>
           <sc-if value="{{noImported}}" hint-placeholder-val="{{ false }}">
-            <p style="margin: 0; color: var(--mut); font-size: 13px">Encara cap.</p>
+            <p style="margin: 0; color: var(--mut); font-size: 14px">Encara cap.</p>
           </sc-if>
           <sc-for list="{{importedRows}}" as="x" hint-placeholder-count="3">
             <div style="border-top: 1px solid #ffffff26; padding: 10px 0; display: flex; flex-direction: column; gap: 8px">
@@ -978,12 +980,11 @@ body[data-v=prelectura]{--bg:#0b1524;--pop:#17263c;--pan:#122034;--y:#4a729c;--y
 </div>
 </div>
 </x-dc></div>
-<div data-view="errors" id="cua" hidden><svg class="esc" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><g transform="rotate(-8 1180 300)"><rect class="e1" x="1012" y="86" width="360" height="500" rx="24"/><rect class="e2" x="996" y="70" width="360" height="500" rx="24"/><path class="l" d="M980 120h36"/><path class="l" d="M980 176h36"/><path class="l" d="M980 232h36"/><path class="l" d="M980 288h36"/><path class="l" d="M980 344h36"/><path class="l" d="M980 400h36"/><path class="l" d="M980 456h36"/><path class="l" d="M980 512h36"/><path class="l" d="M1120 160h170"/><path class="x" d="M1060 147l26 26m0-26l-26 26"/><path class="l" d="M1120 250h120"/><path class="x" d="M1060 237l26 26m0-26l-26 26"/><path class="l" d="M1120 340h190"/><path class="x" d="M1060 327l26 26m0-26l-26 26"/><path class="l" d="M1120 430h140"/><path class="x" d="M1060 417l26 26m0-26l-26 26"/></g></svg><div class="wrap"><div class="vh" style="padding-bottom:0"><p class="sm">Llibreta d’errors</p><div class="br"><span id="cuaN">0</span></div><p class="h">errors apuntats</p><p class="tx">Apunta per assignatura el que falles i Claude et prepara l’esquema: els tractaments pas a pas i els conceptes en dues o tres línies.</p></div><div class="examBar" id="examBar"></div><div id="notice" hidden></div><div id="newExam" class="card panel" hidden></div><div class="seg" id="cst" role="group" aria-label="Vistes de la llibreta"><div class="rl"><button type="button" data-h="errors">Apunta errors</button><button type="button" data-h="errors-esquema">Esquema de l’examen</button><button type="button" data-h="errors-tots">Tots els exàmens</button></div></div><div id="cmain"></div></div></div>
+<div data-view="errors" id="cua" hidden><div class="wrap"><div class="vh" style="padding-bottom:0"><p class="sm">Llibreta d’errors</p><div class="br"><span id="cuaN">0</span><svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><use href="#brp"/></svg></div><p class="h">errors apuntats</p><p class="tx">Apunta per assignatura el que falles i Claude et prepara l’esquema: els tractaments pas a pas i els conceptes en dues o tres línies.</p></div><div class="examBar" id="examBar"></div><div id="notice" hidden></div><div id="newExam" class="card panel" hidden></div><div id="cmain"></div></div></div>
 <div data-view="prelectura" id="pre" hidden></div>
 </main>
-<nav id="dock" aria-label="Seccions"><div class="rl"><button data-h="inici"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>Inici</button><button data-h="simulacres"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 9l1.5 1.5L13 8M9 15l1.5 1.5L13 14M15 9.5h.5M15 15.5h.5"/></svg>Simulacres</button><button data-h="errors"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h13v17H6zM3.5 8H8M3.5 12H8M3.5 16H8M11.5 9.5l4.5 5M16 9.5l-4.5 5"/></svg>Errors</button><button data-h="prelectura"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"/></svg>Prelectura</button></div></nav>
+<nav id="dock" class="glass" aria-label="Seccions"><i id="dk"></i><button data-h="inici"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>Inici</button><button data-h="simulacres"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 9l1.5 1.5L13 8M9 15l1.5 1.5L13 14M15 9.5h.5M15 15.5h.5"/></svg>Simulacres</button><button data-h="errors"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3.5h13v17H6zM3.5 8H8M3.5 12H8M3.5 16H8M11.5 9.5l4.5 5M16 9.5l-4.5 5"/></svg>Errors</button><button data-h="prelectura"><svg class="ic" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"/></svg>Prelectura</button></nav>
 <dialog id="dE" aria-labelledby="dET"><div class="grab"><h2 id="dET">A la llibreta</h2><button id="dEx" aria-label="Tanca"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="fE" novalidate><p class="qq" id="dEq"></p><label>Concepte fallat<input id="eT" maxlength="200" autocomplete="off" placeholder="p. ex. Capgras vs Fregoli"></label><label>Assignatura<select id="eA"></select></label><label>Nota (opcional)<textarea id="eO" rows="2" maxlength="600" placeholder="Amb què ho has confós…"></textarea></label><p class="err" id="eE" role="alert"></p><div class="acts"><button class="p">Desa l’error</button></div></form></dialog>
-<template id="ePre"><svg class="esc" viewBox="0 0 1440 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path class="e1" d="M1130 190C1040 130 930 130 820 150v330c110-20 220-16 310 40 90-56 200-60 310-40V150c-110-20-220-20-310 40z"/><path class="e2" d="M1130 170C1050 116 950 110 850 128v320c100-16 200-10 280 44z"/><path class="e3" d="M1130 170c80-54 180-60 280-42v320c-100-16-200-10-280 44z"/><path class="e4" d="M1330 118h44v150l-22-22-22 22z"/><path class="l" d="M900 190c60-6 120 2 180 28M900 250c60-6 120 2 180 28M900 310c60-6 120 2 180 28"/></svg></template>
 <div id="toast" role="status" hidden></div>
 <script>
 // Base de dades comuna. L'històric importat és a la col·lecció «packs» ({c: col·lecció, items: {id: dades}});
@@ -1357,14 +1358,14 @@ class Component extends DCLogic {
     var xOf = function (i) { return nB === 1 ? (X0 + X1) / 2 : X0 + (X1 - X0) * i / (nB - 1); };
     var yOf = function (p) { return Y0 - (Y0 - Y1) * p / 100; };
     var pct = function (n, d) { return (n / d * 100).toFixed(3) + '%'; };
-    vals.evGrid = [0, 20, 40, 60, 80, 100].map(function (v) { return { y: yOf(v), label: v + ' %', lblStyle: 'position: absolute; left: 0; width: ' + pct(56, 900) + '; text-align: right; top: ' + pct(yOf(v), 340) + '; transform: translateY(-50%); font-size: 13px; color: var(--m2); padding-right: 4px; box-sizing: border-box' }; });
-    var goal = this.goalAcc(); vals.evGoalY = yOf(goal); vals.evGoalTy = yOf(goal) - 6; vals.evGoalLabel = 'Objectiu ' + this.fmt(goal, 1) + ' %'; vals.evGoalLblStyle = 'position: absolute; right: ' + pct(900 - 884, 900) + '; top: ' + pct(yOf(goal), 340) + '; transform: translateY(-120%); font-size: 13px; font-weight: 600; color: #93cbb6; background: #0a2050d9; padding: 0 4px';
+    vals.evGrid = [0, 20, 40, 60, 80, 100].map(function (v) { return { y: yOf(v), label: v + ' %', lblStyle: 'position: absolute; left: 0; width: ' + pct(56, 900) + '; text-align: right; top: ' + pct(yOf(v), 340) + '; transform: translateY(-50%); font-size: 12px; color: var(--m2); padding-right: 4px; box-sizing: border-box' }; });
+    var goal = this.goalAcc(); vals.evGoalY = yOf(goal); vals.evGoalTy = yOf(goal) - 6; vals.evGoalLabel = 'Objectiu ' + this.fmt(goal, 1) + ' %'; vals.evGoalLblStyle = 'position: absolute; right: ' + pct(900 - 884, 900) + '; top: ' + pct(yOf(goal), 340) + '; transform: translateY(-120%); font-size: 12px; font-weight: 600; color: #93cbb6; background: #0a2050d9; padding: 0 4px';
     var step = Math.ceil(nB / 12);
-    vals.evX = order.map(function (bk, i) { return { x: xOf(i), label: B[bk].label, show: i % step === 0 || i === nB - 1, style: 'position: absolute; top: ' + pct(312, 340) + '; left: ' + pct(xOf(i), 900) + '; transform: translateX(-50%); font-size: 13px; color: var(--m2); white-space: nowrap' }; }).filter(function (x) { return x.show; });
+    vals.evX = order.map(function (bk, i) { return { x: xOf(i), label: B[bk].label, show: i % step === 0 || i === nB - 1, style: 'position: absolute; top: ' + pct(312, 340) + '; left: ' + pct(xOf(i), 900) + '; transform: translateX(-50%); font-size: 11px; color: var(--m2); white-space: nowrap' }; }).filter(function (x) { return x.show; });
     vals.evLines = series.map(function (sr) { return { color: colorOf(sr.k), d: sr.pts.map(function (p, j) { return (j ? 'L' : 'M') + xOf(p.i).toFixed(1) + ' ' + yOf(p.ok / (p.ok + p.ko) * 100).toFixed(1); }).join(' ') }; });
     vals.evPts = [];
     series.forEach(function (sr) { sr.pts.forEach(function (p) { var pc = p.ok / (p.ok + p.ko) * 100; vals.evPts.push({ x: xOf(p.i), y: yOf(pc), color: colorOf(sr.k), tip: labelOf(sr.k) + ' · ' + B[order[p.i]].label + ': ' + self.fmt(pc, 1) + ' % (' + p.ok + ' A · ' + p.ko + ' E)' + (E.cum ? ' acumulat' : '') }); }); });
-    vals.evLegend = series.map(function (sr) { var last = sr.pts[sr.pts.length - 1], first = sr.pts[0], lp = last.ok / (last.ok + last.ko) * 100, fp = first.ok / (first.ok + first.ko) * 100, dl = lp - fp; return { label: labelOf(sr.k), swatch: 'display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: ' + colorOf(sr.k), last: 'últim: ' + self.fmt(lp, 1) + ' %', delta: sr.pts.length > 1 ? (dl >= 0 ? '▲ ' : '▼ ') + self.fmt(Math.abs(dl), 1) + ' des de l’inici' : '', deltaStyle: 'font-size: 13px; font-weight: 600; color: ' + (dl >= 0 ? '#93cbb6' : '#e3aaa3') }; });
+    vals.evLegend = series.map(function (sr) { var last = sr.pts[sr.pts.length - 1], first = sr.pts[0], lp = last.ok / (last.ok + last.ko) * 100, fp = first.ok / (first.ok + first.ko) * 100, dl = lp - fp; return { label: labelOf(sr.k), swatch: 'display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: ' + colorOf(sr.k), last: 'últim: ' + self.fmt(lp, 1) + ' %', delta: sr.pts.length > 1 ? (dl >= 0 ? '▲ ' : '▼ ') + self.fmt(Math.abs(dl), 1) + ' des de l’inici' : '', deltaStyle: 'font-size: 12px; font-weight: 600; color: ' + (dl >= 0 ? '#93cbb6' : '#e3aaa3') }; });
     vals.evNote = 'Toca un punt per veure’n el detall. Cada punt és el % d’encert ' + (E.cum ? 'acumulat fins a aquell ' : 'd’aquell ') + ({ exam: 'examen', week: 'setmana', month: 'mes' })[E.group] + '. La línia discontínua és l’objectiu d’encert.';
   }
   /* ---------- notas por pregunta y repaso ---------- */
@@ -1461,7 +1462,7 @@ class Component extends DCLogic {
     var rows = [], groups = {};
     list.forEach(function (x) { var a = x.n.a, t = (x.n.ai && x.n.ai.tema) || 'Encara sense classificar'; (groups[a] = groups[a] || {}); (groups[a][t] = groups[a][t] || []).push(x); });
     var aKeys = Object.keys(groups).sort(function (a, b) { return (PL.indexOf(a) < 0 ? 99 : PL.indexOf(a)) - (PL.indexOf(b) < 0 ? 99 : PL.indexOf(b)); });
-    var tagStyle = function (t) { var col = { fallo: ['#A12A1F', '#c9655c33'], duda: ['#7A4B00', '#d3a56c30'], confusion: ['#7A4B00', '#d3a56c30'], nosabia: ['#A12A1F', '#c9655c33'], despiste: ['#33424F', '#ffffff1c'], repasar: ['var(--yl)', 'var(--ya)'] }[t] || ['var(--t2)', '#ffffff1c']; return 'font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + col[0] + '; background: ' + col[1]; };
+    var tagStyle = function (t) { var col = { fallo: ['#A12A1F', '#c9655c33'], duda: ['#7A4B00', '#d3a56c30'], confusion: ['#7A4B00', '#d3a56c30'], nosabia: ['#A12A1F', '#c9655c33'], despiste: ['#33424F', '#ffffff1c'], repasar: ['var(--yl)', 'var(--ya)'] }[t] || ['var(--t2)', '#ffffff1c']; return 'font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + col[0] + '; background: ' + col[1]; };
     aKeys.forEach(function (a) {
       var tk = Object.keys(groups[a]).sort(function (x, y) { if (x === 'Encara sense classificar') return 1; if (y === 'Encara sense classificar') return -1; return x.localeCompare(y, 'es'); });
       var tot = tk.reduce(function (t, k) { return t + groups[a][k].length; }, 0);
@@ -1476,7 +1477,7 @@ class Component extends DCLogic {
             correct: ci >= 0 ? (ci + 1) + '. ' + (n.o || [])[ci] + (n.c < 0 ? ' (segons Claude)' : '') : 'sense clau',
             showUser: n.u != null && n.u >= 0 && n.u !== ci, user: n.u >= 0 ? (n.u + 1) + '. ' + (n.o || [])[n.u] : '',
             tags: (n.tags || []).map(function (t) { return { label: TAGL[t] || t, style: tagStyle(t) }; }),
-            st: st[0], stStyle: 'font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + st[1] + '; background: ' + st[2],
+            st: st[0], stStyle: 'font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; color: ' + st[1] + '; background: ' + st[2],
             hasConc: !!String(n.conc || '').trim(), conc: n.conc, hasText: !!String(n.text || '').trim(), text: n.text,
             hasKey: !!(n.ai && n.ai.clave), key: n.ai ? n.ai.clave : '',
             src: (n.title ? n.title + ' · ' : '') + (n.src || ''),
@@ -1521,14 +1522,14 @@ class Component extends DCLogic {
         var pct = (g.ok + g.ko) ? g.ok / (g.ok + g.ko) * 100 : 0, on = pct >= tPct - 1e-9;
         row.pct = self.fmt(pct, 1) + ' %'; row.ok = self.fmt(g.ok / g.n * 200, 0); row.ko = self.fmt(g.ko / g.n * 200, 0);
         row.detail = g.c + (g.c === 1 ? ' examen' : ' exàmens') + (g.xc ? ' (inclou ' + g.xc + ' tests de ' + g.xl + ')' : '') + ' · ' + g.n + ' preguntes · ' + g.ok + ' A · ' + g.ko + ' E · ' + g.bl + ' B en total' + (cur ? ' · el mes encara no s’ha acabat' : '') + ' · ' + (on ? 'per sobre del ritme recomanat' : 'per sota del ritme recomanat (' + self.fmt(tPct - pct, 1) + ' punts)');
-        row.pctStyle = 'font-size: 25px; font-weight: 800; color: ' + (on ? '#93cbb6' : '#fff');
-        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 16px; border: 1px solid ' + (on ? '#5aa68c66' : '#ffffff26') + '; background: ' + (on ? '#5aa68c26' : '#ffffff12') + (on ? '' : '');
+        row.pctStyle = 'font-size: 26px; font-weight: 800; color: ' + (on ? '#93cbb6' : '#fff');
+        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 10px; border: 1px solid ' + (on ? '#5aa68c66' : '#ffffff26') + '; background: ' + (on ? '#5aa68c26' : '#ffffff12') + (on ? '; border-left: 6px solid #5aa68c' : '');
       } else {
         row.pct = '—'; row.ok = '—'; row.ko = '—'; row.detail = k > nowK ? 'Encara no ha començat' : 'Cap examen aquest mes';
-        row.pctStyle = 'font-size: 25px; font-weight: 800; color: var(--m3)';
-        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 16px; border: 1px solid #ffffff26; background: #ffffff08';
+        row.pctStyle = 'font-size: 26px; font-weight: 800; color: var(--m3)';
+        row.rowStyle = 'display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; padding: 14px; border-radius: 10px; border: 1px solid #ffffff26; background: #ffffff08';
       }
-      row.tagStyle = 'font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ' + (closed ? '#ffffff1f' : (cur ? '#d3a56c30' : '#ffffff1c')) + '; color: ' + (cur ? '#e0c48b' : 'var(--mut)');
+      row.tagStyle = 'font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: ' + (closed ? '#ffffff1f' : (cur ? '#d3a56c30' : '#ffffff1c')) + '; color: ' + (cur ? '#e0c48b' : 'var(--mut)');
       rows.push(row);
     }
     vals.mRows = rows.reverse();
@@ -1814,13 +1815,13 @@ class Component extends DCLogic {
 
   /* ---------- estilos ---------- */
   navStyle(on) { return on ? 'background: var(--y); color: var(--on)' : ''; }
-  toggleStyle(on) { return 'min-height: 44px; padding: 10px 16px; border-radius: 16px; font-size: 13px; font-weight: 800; text-align: left; background: ' + (on ? 'var(--y)' : '#ffffff1c') + '; color: ' + (on ? 'var(--on)' : '#fff'); }
+  toggleStyle(on) { return 'min-height: 44px; padding: 10px 16px; border-radius: 14px; font-size: 14px; font-weight: 800; text-align: left; background: ' + (on ? 'var(--y)' : '#ffffff1c') + '; color: ' + (on ? 'var(--on)' : '#fff'); }
 
   renderVals() {
     var self = this, s = this.state, v = s.view;
     document.body.toggleAttribute('data-exam', v === 'exam' && !!s.exam);
     if (this._h0 !== s.results || this._h1 !== s.paused || this._h2 !== s.loading || this._h3 !== s.exam) { this._h0 = s.results; this._h1 = s.paused; this._h2 = s.loading; this._h3 = s.exam; setTimeout(function () { window.APP && APP.home(); }, 0); }
-    if (this._vw !== v) { this._vw = v; setTimeout(function () { if (document.body.dataset.v === 'simulacres') scrollTo(0, 0); document.body.dataset.sv = v; window.APP && APP.subnav(); }, 0); }
+    if (this._vw !== v) { this._vw = v; setTimeout(function () { if (document.body.dataset.v === 'simulacres') scrollTo(0, 0); document.querySelectorAll('.subnav button').forEach(function (x) { if (x.style.background) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); var n = document.querySelector('.subnav [aria-current]'); if (n) n.parentNode.scrollTo({ left: n.offsetLeft - 40 }); }, 0); }
     var go = function (view) { return function () { self.setState({ view: view, confirm: '', cfgError: '' }); }; };
     var vals = {
       loading: s.loading, loadErr: !!s.loadErr, loadErrMsg: s.loadErr,
@@ -1844,7 +1845,7 @@ class Component extends DCLogic {
     var last = res[res.length - 1];
     vals.kpiLast = last ? this.fmt(this.rAcc(last), 1) + ' %' : '—';
     var GREEN = '#93cbb6';
-    vals.kpiLastStyle = 'font-size: 39px; font-weight: 800; margin-top: 6px; color: ' + (last && this.meetsGoal(last.ok, last.ko) ? GREEN : '#fff');
+    vals.kpiLastStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + (last && this.meetsGoal(last.ok, last.ko) ? GREEN : '#fff');
     vals.kpiLastSub = last ? '% d’encert · ' + last.title + ' · ' + this.fmt(this.rPts(last), 2) + ' de ' + (3 * last.n) + ' pts (' + this.fmt(this.rPct(last), 1) + ' % de la nota màxima)' : 'sense dades';
     var l3 = fulls.slice(-3);
     vals.kpiProj = l3.length ? this.fmt(l3.reduce(function (a, r) { return a + scale(r); }, 0) / l3.length, 1) : '—';
@@ -1863,12 +1864,12 @@ class Component extends DCLogic {
     var mOk = (mA + mE) > 0 && ansPct(mA, mE) >= mNeed - 1e-9;
     vals.kpiMonthLbl = '% d’encert · ' + MNs[nowD.getMonth()];
     vals.kpiMonth = (mA + mE) ? this.fmt(ansPct(mA, mE), 1) + ' %' : '—';
-    vals.kpiMonthStyle = 'font-size: 39px; font-weight: 800; margin-top: 6px; color: ' + ((mA + mE) ? (mOk ? '#93cbb6' : '#fff') : 'var(--m3)');
+    vals.kpiMonthStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + ((mA + mE) ? (mOk ? '#93cbb6' : '#fff') : 'var(--m3)');
     var diffM = (mA + mE) && (gA + gE) ? ansPct(mA, mE) - ansPct(gA, gE) : null;
     vals.kpiMonthGoal = !(mA + mE) ? 'Cap examen aquest mes' : (mOk ? '✓ Objectiu del mes superat (' + this.fmt(mNeed, 1) + ' %)' : 'Objectiu del mes: ' + this.fmt(mNeed, 1) + ' % · falten ' + this.fmt(mNeed - ansPct(mA, mE), 1) + ' punts') + (diffM !== null ? ' · ' + (diffM >= 0 ? '+' : '') + this.fmt(diffM, 1) + ' vs global' : '');
     vals.kpiMonthGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (!(mA + mE) ? 'var(--m2)' : (mOk ? '#93cbb6' : '#e0c48b'));
     vals.kpiMonthSub = (!(mA + mE) && mT ? 'Objectiu del mes: ' + this.fmt(mNeed, 1) + ' % · ' : '') + ((mA + mE + mB) ? mA + ' A · ' + mE + ' E · ' + mB + ' B · ' + mC + (mC === 1 ? ' examen' : ' exàmens') + ' aquest mes' : 'Fes un examen per començar el mes');
-    vals.kpiGlobalStyle = 'font-size: 39px; font-weight: 800; margin-top: 6px; color: ' + (gOk ? '#93cbb6' : 'var(--yl)');
+    vals.kpiGlobalStyle = 'font-size: 36px; font-weight: 800; margin-top: 6px; color: ' + (gOk ? '#93cbb6' : 'var(--yl)');
     vals.kpiGlobalGoal = !(gA + gE) ? 'Objectiu: ' + this.fmt(gNeed, 1) + ' % (150 A / 48 E)' : (gOk ? '✓ Objectiu superat (≥ ' + this.fmt(gNeed, 1) + ' %)' : 'Objectiu: ' + this.fmt(gNeed, 1) + ' % · falten ' + this.fmt(gNeed - ansPct(gA, gE), 1) + ' punts');
     vals.kpiGlobalGoalStyle = 'font-size: 13px; font-weight: 600; margin: 2px 0 4px; color: ' + (gOk ? '#93cbb6' : '#e0c48b');
     vals.kpiGlobalSub = (gA + gE + gB) ? gA + ' A · ' + gE + ' E · ' + gB + ' B de ' + (gA + gE + gB) + ' preguntes (' + this.fmt(gB / (gA + gE + gB) * 100, 1) + ' % en blanc)' : 'sense dades';
@@ -1882,15 +1883,15 @@ class Component extends DCLogic {
     var areaList = (s.areas.length ? s.areas : Object.keys(this.WEIGHTS));
     
     var ROW0 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 0; border-top: 1px solid #ffffff26';
-    var ROW1 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; margin: 4px -14px; background: #5aa68c26; border: 1px solid #5aa68c66; border-radius: 8px';
+    var ROW1 = 'display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; margin: 4px -14px; background: #5aa68c26; border: 1px solid #5aa68c66; border-left: 6px solid #5aa68c; border-radius: 8px';
     var MARK = 'position: absolute; top: 0; bottom: 0; left: ' + this.goalAcc() + '%; width: 2px; background: #fff; opacity: .55';
     vals.goalPctText = this.fmt(this.goalAcc(), 1) + ' %';
     var rows = this.projList(areaList).map(function (key) {
       var g = agg[key], a = self.areaLabel(key);
-      if (!g) return { goal: false, rowStyle: ROW0, mark: 'display: none', name: a, pct: null, pctText: 'sense dades', pctStyle: 'font-size: 16px; color: var(--m2)', bar: 'height: 100%; width: 0', blBar: 'height: 100%; width: 0', blText: '', detail: '' };
+      if (!g) return { goal: false, rowStyle: ROW0, mark: 'display: none', name: a, pct: null, pctText: 'sense dades', pctStyle: 'font-size: 15px; color: var(--m2)', bar: 'height: 100%; width: 0', blBar: 'height: 100%; width: 0', blText: '', detail: '' };
       var n = g[0] + g[1] + g[2], p = ansPct(g[0], g[1]), w = Math.max(0, Math.min(100, p)), bp = n ? g[2] / n * 100 : 0;
       var okG = self.meetsGoal(g[0], g[1]); var col = okG ? '#5aa68c' : (p >= 60 ? 'var(--yl)' : (p >= 40 ? 'var(--d2)' : '#d3a56c'));
-      return { goal: okG, rowStyle: okG ? ROW1 : ROW0, mark: MARK, _n: g[0] + g[1], name: a, pct: (g[0] + g[1]) ? p : null, pctText: (g[0] + g[1]) ? self.fmt(p, 1) + ' %' : '—', pctStyle: 'flex: none; white-space: nowrap; font-family: Manrope, sans-serif; font-size: 25px; font-weight: 800; color: ' + col,
+      return { goal: okG, rowStyle: okG ? ROW1 : ROW0, mark: MARK, _n: g[0] + g[1], name: a, pct: (g[0] + g[1]) ? p : null, pctText: (g[0] + g[1]) ? self.fmt(p, 1) + ' %' : '—', pctStyle: 'flex: none; white-space: nowrap; font-family: Archivo, sans-serif; font-size: 26px; font-weight: 800; color: ' + col,
         bar: 'height: 100%; border-radius: 8px; background: ' + col + '; width: ' + w + '%',
         blBar: 'height: 100%; border-radius: 4px; background: var(--m3); width: ' + Math.min(100, bp) + '%', blText: self.fmt(bp, 1) + ' % sense respondre',
         detail: g[0] + ' encerts · ' + g[1] + ' errors · ' + g[2] + ' en blanc · ' + n + ' preguntes · net ' + self.fmt(self.pts(g[0], g[1]), 1) + ' pts' };
@@ -1908,7 +1909,7 @@ class Component extends DCLogic {
     vals.chartBars = res.slice(-12).map(function (r) { var rp = self.rPct(r); var h = Math.max(2, Math.min(100, rp)); return { style: 'height: ' + h + '%; background: ' + (self.meetsGoal(r.ok, r.ko) ? (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? '#5aa68c' : '#9fd0bf') : (r.mode === 'full' || r.mode === 'imported' || r.mode === 'convfull' ? 'var(--yl)' : 'var(--d2)')) + '; border-radius: 4px 4px 0 0', tip: r.title + ': ' + self.fmt(rp, 1) + ' % de la nota màxima · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' + (self.meetsGoal(r.ok, r.ko) ? ' · objectiu superat' : '') }; });
     if (v === 'evo') this.evoVals(vals, res); else { vals.evAreas = []; vals.evGroups = []; vals.evLegend = []; vals.evGrid = []; vals.evX = []; vals.evLines = []; vals.evPts = []; }
     if (v === 'repaso') this.repasoVals(vals); else { vals.rpRows = []; vals.rpConc = []; vals.rpTagF = []; vals.rpAreaF = []; }
-    vals.historyRows = res.slice(-8).reverse().map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, rowStyle: 'display: flex; justify-content: space-between; gap: 8px; font-size: 13px; border-top: 1px solid #ffffff26; padding: 8px' + (okG ? ' 10px; margin: 0 -10px; background: #5aa68c26; border-radius: 8px' : ' 0 0'), netStyle: 'font-weight: 600; color: ' + (okG ? '#93cbb6' : '#fff'), detailStyle: 'font-size: 13px; color: ' + (okG ? '#93cbb6' : 'var(--mut)'), title: r.title, date: d.toLocaleDateString('ca-ES') + ' · ' + r.n + ' preguntes', net: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts', detail: r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' }; });
+    vals.historyRows = res.slice(-8).reverse().map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, rowStyle: 'display: flex; justify-content: space-between; gap: 8px; font-size: 14px; border-top: 1px solid #ffffff26; padding: 8px' + (okG ? ' 10px; margin: 0 -10px; background: #5aa68c26; border-left: 4px solid #5aa68c; border-radius: 6px' : ' 0 0'), netStyle: 'font-weight: 600; color: ' + (okG ? '#93cbb6' : '#fff'), detailStyle: 'font-size: 12px; color: ' + (okG ? '#93cbb6' : 'var(--mut)'), title: r.title, date: d.toLocaleDateString('ca-ES') + ' · ' + r.n + ' preguntes', net: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts', detail: r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B · ' + self.fmt(self.rAcc(r), 1) + ' % d’encert' }; });
     var HF = s.histFilter || { size: 'all', sort: 'new' };
     var setHF = function (p) { self.setState({ histFilter: Object.assign({}, s.histFilter || { size: 'all', sort: 'new' }, p) }); };
     var examSize = function (r) { return r.it ? r.it.filter(function (e) { return !e[3]; }).length : r.n; };
@@ -1924,14 +1925,14 @@ class Component extends DCLogic {
     vals.hasHistory = res.length > 0;
     vals.histEmptyFilter = res.length > 0 && hres.length === 0;
     vals.histCount = hres.length + (hres.length === 1 ? ' examen' : ' exàmens') + (HF.size === 'all' ? '' : ' de ' + HF.size + ' preguntes') + ' · ordenat per ' + ({ new: 'data (més recents primer)', old: 'data (més antics primer)', accDesc: '% d’encert (de més a menys)', accAsc: '% d’encert (de menys a més)' })[HF.sort];
-    vals.histList = hres.map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, cardStyle: 'display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 20px' + (okG ? '; background: #5aa68c26; border: 1px solid #5aa68c66' : ''), pctStyle: 'font-weight: 800; font-size: 20px; color: ' + (okG ? '#93cbb6' : '#fff'), title: r.title, date: d.toLocaleString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.n + ' preguntes', pct: self.fmt(self.rAcc(r), 1) + ' % d’encert', detail: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts (' + self.fmt(self.rPct(r), 1) + ' % de la nota màxima) · ' + r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B', ko: String(r.ko), noDetail: !r.it, errors: function () { self.openStored(r, 'ko'); }, open: function () { self.openStored(r, null); } }; });
+    vals.histList = hres.map(function (r) { var d = new Date(r.t), okG = self.meetsGoal(r.ok, r.ko); return { goal: okG, cardStyle: 'display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 16px 20px' + (okG ? '; background: #5aa68c26; border: 1px solid #5aa68c66; border-left: 6px solid #5aa68c' : ''), pctStyle: 'font-weight: 800; font-size: 18px; color: ' + (okG ? '#93cbb6' : '#fff'), title: r.title, date: d.toLocaleString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' · ' + r.n + ' preguntes', pct: self.fmt(self.rAcc(r), 1) + ' % d’encert', detail: self.fmt(self.rPts(r), 2) + ' / ' + (3 * r.n) + ' pts (' + self.fmt(self.rPct(r), 1) + ' % de la nota màxima) · ' + r.ok + ' A · ' + r.ko + ' E · ' + r.bl + ' B', ko: String(r.ko), noDetail: !r.it, errors: function () { self.openStored(r, 'ko'); }, open: function () { self.openStored(r, null); } }; });
     vals.quickFull = function () { self.setState({ cfg: Object.assign({}, s.cfg, { mode: 'full' }) }, function () { self.startExam(); }); };
 
     // ---- config
     var cfg = s.cfg;
     var setCfg = function (p) { self.setState({ cfg: Object.assign({}, s.cfg, p), cfgError: '' }); };
     var M = [['full', 'Simulacre complet', '200 preguntes + 10 de reserva, repartides per àrees com al PIR. 4 h 30 min.'], ['areas', 'Pràctica per àrees', 'Tria les àrees i el nombre de preguntes.'], ['failed', 'Repàs de fallades', 'Només preguntes que has fallat i encara no has encertat.'], ['conv', 'Preguntes de convocatòria', 'Només preguntes oficials dels exàmens PIR 2019–2026 (convocatòries 2018–2025).'], ['imported', 'Examen importat', 'Fes un examen real o simulacre que hagis pujat, en l’ordre original.']];
-    vals.modes = M.map(function (m) { var on = cfg.mode === m[0]; return { title: m[1], desc: m[2], pick: function () { setCfg({ mode: m[0] }); }, style: 'text-align: left; min-height: 96px; padding: 16px; border-radius: 16px; border: 1px solid ' + (on ? 'var(--y)' : '#ffffff26') + '; background: ' + (on ? 'var(--ya)' : '#ffffff12') + '; color: #fff' }; });
+    vals.modes = M.map(function (m) { var on = cfg.mode === m[0]; return { title: m[1], desc: m[2], pick: function () { setCfg({ mode: m[0] }); }, style: 'text-align: left; min-height: 96px; padding: 16px; border-radius: 14px; border: 2px solid ' + (on ? 'var(--y)' : '#ffffff26') + '; background: ' + (on ? 'var(--ya)' : '#ffffff12') + '; color: #fff' }; });
     var convYrs = this.convSelYears(), convOne = convYrs.length === 1 && !!(cfg.years || {})[convYrs[0]], convFullOn = cfg.mode === 'conv' && cfg.convFull && convOne;
     vals.cfgShowFailEx = cfg.mode === 'failed';
     var fexSel = cfg.failEx || {};
@@ -1990,7 +1991,7 @@ class Component extends DCLogic {
       vals.exProgress = answered + ' de ' + ex.items.length + ' respostes · ' + flagged + ' marcades';
       var left = ex.limit - (Date.now() - ex.start) / 1000, el = (Date.now() - ex.start) / 1000;
       vals.timerText = ex.timed ? this.fmtTime(left) : this.fmtTime(el);
-      vals.timerStyle = 'font-family: Manrope, sans-serif; font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + (ex.timed && left < 900 ? '#e3aaa3' : '#fff');
+      vals.timerStyle = 'font-family: Archivo, sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + (ex.timed && left < 900 ? '#e3aaa3' : '#fff');
       vals.qNum = String(ex.idx + 1); vals.qReserve = it.reserve ? '  · reserva (no puntúa)' : '';
       vals.qText = it.q;
       this.noteVals(vals, it, function () { var e2 = self.state.exam; return { title: e2.title, u: e2.ans[e2.idx] != null ? e2.ans[e2.idx] : -1 }; });
@@ -2000,8 +2001,8 @@ class Component extends DCLogic {
       vals.qOpts = it.o.map(function (t, i) {
         var sel = ans === i;
         return { n: String(i + 1), text: t, sel: sel ? 'true' : 'false',
-          style: 'display: flex; gap: 14px; align-items: flex-start; min-height: 52px; padding: 12px 16px; border-radius: 16px; font-size: 16px; line-height: 1.45; border: 1px solid ' + (sel ? 'var(--y)' : '#ffffff26') + '; background: ' + (sel ? 'var(--ya)' : '#ffffff12') + '; color: #fff',
-          badge: 'flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; background: ' + (sel ? 'var(--y)' : '#ffffff1c') + '; color: ' + (sel ? '#fff' : 'var(--t2)'),
+          style: 'display: flex; gap: 14px; align-items: flex-start; min-height: 52px; padding: 12px 16px; border-radius: 12px; font-size: 16px; line-height: 1.45; border: 2px solid ' + (sel ? 'var(--y)' : '#ffffff26') + '; background: ' + (sel ? 'var(--ya)' : '#ffffff12') + '; color: #fff',
+          badge: 'flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; background: ' + (sel ? 'var(--y)' : '#ffffff1c') + '; color: ' + (sel ? '#fff' : 'var(--t2)'),
           pick: function () { var a = Object.assign({}, s.exam.ans); if (a[s.exam.idx] === i) delete a[s.exam.idx]; else a[s.exam.idx] = i; self.setState({ exam: Object.assign({}, s.exam, { ans: a }) }); } };
       });
       var setIdx = function (i) { self.setState({ exam: Object.assign({}, s.exam, { idx: Math.max(0, Math.min(s.exam.items.length - 1, i)) }) }); };
@@ -2013,7 +2014,7 @@ class Component extends DCLogic {
         var a = ex.ans[i] !== undefined, f = !!ex.flag[i], cur = i === ex.idx;
         var bg = f ? '#d9b065' : (a ? 'var(--y)' : '#ffffff12'), fg = f ? '#1a1405' : (a ? 'var(--on)' : (q.reserve ? '#e0c48b' : 'var(--t2)'));
         return { n: String(i + 1), aria: 'Ves a la pregunta ' + (i + 1) + (a ? ', respondida' : ', en blanco') + (f ? ', marcada' : ''), go: function () { setIdx(i); },
-          style: 'min-height: 30px; padding: 0; font-size: 13px; font-variant-numeric: tabular-nums; border-radius: 8px; border: ' + (cur ? '2px solid #fff' : '1px solid ' + (q.reserve ? '#d9b06599' : '#ffffff26')) + '; background: ' + bg + '; color: ' + fg };
+          style: 'min-height: 30px; padding: 0; font-size: 11px; font-variant-numeric: tabular-nums; border-radius: 6px; border: ' + (cur ? '2px solid #fff' : '1px solid ' + (q.reserve ? '#d9b06599' : '#ffffff26')) + '; background: ' + bg + '; color: ' + fg };
       });
       var blank = ex.items.filter(function (q, i) { return !q.reserve && ex.ans[i] === undefined; }).length;
       vals.finishMsg = blank ? 'Tens ' + blank + ' preguntes puntuables en blanc. Entregar i corregir?' : 'Entregar i corregir l’examen?';
@@ -2074,7 +2075,7 @@ class Component extends DCLogic {
           var isC = i === q.c, isU = i === q.user, bg = '#ffffff12', bd = '#ffffff26', tag = '';
           if (isC) { bg = '#5aa68c33'; bd = '#5aa68c'; tag = isU ? 'La teva resposta ✓' : 'Correcta'; }
           else if (isU) { bg = '#c9655c33'; bd = '#c9655c'; tag = 'La teva resposta'; }
-          return { n: String(i + 1), text: t, tag: tag, style: 'display: flex; flex-wrap: ' + (tag ? 'wrap' : 'nowrap') + '; gap: 6px 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; font-size: 16px; line-height: 1.45; border: 1px solid ' + bd + '; background: ' + bg };
+          return { n: String(i + 1), text: t, tag: tag, style: 'display: flex; flex-wrap: ' + (tag ? 'wrap' : 'nowrap') + '; gap: 6px 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; font-size: 16px; line-height: 1.45; border: 2px solid ' + bd + '; background: ' + bg };
         });
         vals.rvHasExpl = !!q.e; vals.rvExpl = q.e; vals.rvSrc = q.s || '';
         vals.rvReserveNote = q.reserve ? (q.usedReserve ? ' · pregunta de reserva que sí que puntua (substitueix una d’anul·lada)' : ' · pregunta de reserva') : '';
@@ -2096,7 +2097,7 @@ class Component extends DCLogic {
     vals.onPdf = function (e) { self.onPdf(e); };
     vals.impText = imp.text; vals.onImpText = function (e) { self.setImp({ text: e.target.value }); };
     vals.parsePasted = function () { self.afterParse(self.parseText(s.imp.text || '')); if (!s.imp.name) self.setImp({ name: 'Examen enganxat' }); };
-    vals.impStatus = imp.status; vals.impStatusStyle = 'font-size: 13px; color: ' + (imp.err ? '#e3aaa3' : '#93cbb6');
+    vals.impStatus = imp.status; vals.impStatusStyle = 'font-size: 14px; color: ' + (imp.err ? '#e3aaa3' : '#93cbb6');
     vals.impReady = !!imp.qs;
     vals.impName = imp.name; vals.onImpName = function (e) { self.setImp({ name: e.target.value }); };
     vals.impKey = imp.key; vals.onImpKey = function (e) { self.setImp({ key: e.target.value }); };
@@ -2241,7 +2242,7 @@ class Component extends DCLogic {
 
   /* ---------- main ---------- */
   function render(){
-    window.APP&&APP.home();if(document.body.dataset.v!=='errors')return;S.view={'errors-esquema':'esquema','errors-tots':'global'}[location.hash.slice(1)]||'anotar';$('cuaN').textContent=S.concepts.length;$('cst').hidden=!S.exams.length;
+    window.APP&&APP.home();if(document.body.dataset.v!=='errors')return;S.view={'errors-esquema':'esquema','errors-tots':'global'}[location.hash.slice(1)]||'anotar';$('cuaN').textContent=S.concepts.length;
     buildRep();renderBar();renderNew();
     var e=curExam(),m=$('cmain');
     if(!S.exams.length){
@@ -2249,7 +2250,7 @@ class Component extends DCLogic {
       $('emptyNew').onclick=function(){S.newOpen=true;render();$('nfName')&&$('nfName').focus()};return;
     }
     var cs=conceptsOf(e.id),done=cs.filter(hasSum).length;
-    var tabs='';
+    var tabs='<nav class="tabs" aria-label="Vistes">'+[['anotar','Apunta errors'],['esquema','Esquema de l’examen'],['global','Tots els exàmens']].map(function(t){return '<a href="#'+{anotar:'errors',esquema:'errors-esquema',global:'errors-tots'}[t[0]]+'"'+(S.view===t[0]?' aria-current="page"':'')+'>'+t[1]+'</a>'}).join('')+'</nav>';
     var stats='<div class="card panel"><div class="sheetHead"><div><div class="eyebrow">'+esc(fmtDate(e.date))+(e.src==='externo'?' · <span class="chip">Extern</span>':'')+'</div><h2>'+esc(e.name)+'</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn small filebtn">'+(qsOf(e.id).length?'Canvia el PDF ('+qsOf(e.id).length+' preguntes)':'Puja el PDF de l’examen')+'<input type="file" accept="application/pdf,.pdf" id="exPdf" aria-label="Puja el PDF de l’examen"></label>'+delCtl('exam',e.id,'Elimina l’examen')+'</div></div><div class="hint" id="exPdfSt" hidden></div><div class="stats">'+
       (e.ok!=null?'<div class="stat"><b>'+e.ok+'</b><span>Encerts</span></div>':'')+(e.ko!=null?'<div class="stat"><b>'+e.ko+'</b><span>Errors</span></div>':'')+(e.bl!=null?'<div class="stat"><b>'+e.bl+'</b><span>En blanc</span></div>':'')+
       (e.ok!=null&&e.ko!=null?'<div class="stat"><b>'+(3*e.ok-e.ko)+'</b><span>Punts nets</span></div><div class="stat"><b>'+(e.ok+e.ko?(100*e.ok/(e.ok+e.ko)).toFixed(1).replace('.',',')+'%':'–')+'</b><span>% d’encert</span></div>':'')+
@@ -2258,7 +2259,7 @@ class Component extends DCLogic {
       if(m.dataset.view!=='anotar'||m.dataset.exam!==e.id){m.dataset.view='anotar';m.dataset.exam=e.id;
         m.innerHTML='<div style="display:flex;flex-direction:column;gap:16px"><div id="statsBox"></div>'+tabs+quickShell()+'<div class="card areas" id="areas">'+AREAS.map(function(a,i){return areaShell(a,i)}).join('')+'</div></div>';
         bindAreas(e);bindQuick();
-      }
+      }else{m.querySelector('.tabs').outerHTML=tabs}
       $('statsBox').innerHTML=stats;bindExPdf(e);quickRefresh();
       AREAS.forEach(function(a,i){fillArea(a,i,cs)});bindDel();
     }else{
@@ -2340,7 +2341,7 @@ class Component extends DCLogic {
       '<form class="addRow" id="af'+i+'"><input class="ctext" type="text" id="ac'+i+'" placeholder="Concepte fallat, p. ex. Teràpia de processament cognitiu" aria-label="Concepte fallat a '+esc(a)+'">'+
       '<select id="ak'+i+'" aria-label="Tipus"><option value="auto"'+(k==='auto'?' selected':'')+'>Tipus: automàtic</option><option value="concepto"'+(k==='concepto'?' selected':'')+'>Concepte</option><option value="tratamiento"'+(k==='tratamiento'?' selected':'')+'>Tractament</option></select>'+
       '<input type="number" id="aq'+i+'" min="1" max="210" placeholder="Núm." aria-label="Número de pregunta">'+
-      '<button class="btn" type="submit">Afegeix</button>'+
+      '<button class="btn primary" type="submit">Afegeix</button>'+
       '<textarea id="an'+i+'" rows="1" placeholder="Nota opcional: amb què ho has confós, què has respost…" aria-label="Nota"></textarea></form>'+
       '<ul class="items" id="al'+i+'"></ul></div></details>';
   }
@@ -2382,7 +2383,7 @@ class Component extends DCLogic {
       :'<p class="hint" style="margin:0">Quan fallis un mateix concepte més d’una vegada sortirà destacat aquí dalt.</p>';
     h+='<div class="exList">'+examsSorted().map(function(x){var cs=conceptsOf(x.id);if(!cs.length)return '';
       var nr=cs.filter(function(c){return rep(c).n>1}).length,pend=cs.filter(function(c){return !hasSum(c)}).length;
-      return '<details class="exs" data-ex="'+esc(x.id)+'"'+(S.exOpen[x.id]?' open':'')+'><summary><h3>'+esc(x.name)+'</h3><span class="muted">'+esc(fmtDate(x.date))+'</span><span class="count has">'+cs.length+' concepte'+(cs.length>1?'s':'')+'</span>'+(nr?'<span class="repb">'+nr+' repetit'+(nr>1?'s':'')+'</span>':'')+(pend?'<span class="muted" style="font-size:13px">'+pend+' sense esquema</span>':'')+'</summary>'+
+      return '<details class="exs" data-ex="'+esc(x.id)+'"'+(S.exOpen[x.id]?' open':'')+'><summary><h3>'+esc(x.name)+'</h3><span class="muted">'+esc(fmtDate(x.date))+'</span><span class="count has">'+cs.length+' concepte'+(cs.length>1?'s':'')+'</span>'+(nr?'<span class="repb">'+nr+' repetit'+(nr>1?'s':'')+'</span>':'')+(pend?'<span class="muted" style="font-size:.85rem">'+pend+' sense esquema</span>':'')+'</summary>'+
         '<div class="exsBody">'+(!S.exOpen[x.id]?'':scheme(cs.map(function(c){return {key:c.id,area:c.area,c:c,n:1,exams:[]}})))+'</div></details>'}).join('')+'</div>';
     return h;
   }
