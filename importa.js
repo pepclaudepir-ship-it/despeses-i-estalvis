@@ -152,10 +152,10 @@
       const m0 = x.d.slice(0, 7);
       for (const [i, f] of fix.entries()) {
         if (Math.sign(sg(f)) !== Math.sign(x.a)) continue;
-        const near = [-1, 0, 1].map(o => { const [y, m] = m0.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + o, 1)), ym = `${t.getUTCFullYear()}-${p2(t.getUTCMonth() + 1)}`; return { ym, n: N(`${ym}-${p2(Math.min(f.t === 'i' && norm(f.c) === 'nomina' ? 30 : f.day, new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate()))}`) }; })
+        const end = f.t === 'd', near = (end ? [0] : [-1, 0, 1]).map(o => { const [y, m] = m0.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + o, 1)), ym = `${t.getUTCFullYear()}-${p2(t.getUTCMonth() + 1)}`; return { ym, n: N(`${ym}-${p2(Math.min(f.t === 'i' && norm(f.c) === 'nomina' ? 30 : f.day, new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate()))}`) }; })
           .filter(o => f.from <= o.ym && (!f.to || o.ym <= f.to) && !used.has(i + o.ym)).sort((p, q) => Math.abs(p.n - N(x.d)) - Math.abs(q.n - N(x.d)))[0];
         if (!near) continue;
-        const gap = Math.abs(near.n - N(x.d)), same = sg(f) === x.a, cat = x.v === `${f.t}:${f.t === 'e' ? f.g || '' : f.c}` && !/Altres/.test(x.v) && Math.abs(Math.abs(sg(f)) - Math.abs(x.a)) <= Math.abs(sg(f)) * .25;
+        const gap = end ? 0 : Math.abs(near.n - N(x.d)), same = sg(f) === x.a, cat = x.v === `${f.t}:${f.t === 'e' ? f.g || '' : f.c}` && !/Altres/.test(x.v) && Math.abs(Math.abs(sg(f)) - Math.abs(x.a)) <= Math.abs(sg(f)) * .25;
         if ((same && gap <= 6) || (cat && gap <= 6)) { used.add(i + near.ym); x.dup = 'Ja el tens com a fix'; break; }
       }
     }
