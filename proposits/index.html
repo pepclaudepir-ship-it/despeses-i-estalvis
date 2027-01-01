@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<title>Propòsits</title>
+<meta name="description" content="Els teus propòsits de l'any i el calendari de subscripcions.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a1630"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Propòsits"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="estil.css">
+</head><body>
+<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#050b1c"/><stop offset=".45" stop-color="#0c1d42"/><stop offset=".66" stop-color="#43395c"/><stop offset=".78" stop-color="#c27a57"/></linearGradient>
+<linearGradient id="au" x2="0" y2="1"><stop stop-color="#5fe0b0" stop-opacity="0"/><stop offset=".6" stop-color="#5fe0b0" stop-opacity=".34"/><stop offset="1" stop-color="#5fe0b0" stop-opacity="0"/></linearGradient>
+<filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="400" height="800" fill="url(#sky)"/>
+<path d="M140 40C240 120 300 60 420 130V330C320 240 240 320 120 220Z" fill="url(#au)" filter="url(#bl)"/>
+<g fill="#fff" opacity=".55"><circle cx="40" cy="70" r=".9"/><circle cx="95" cy="160" r=".7"/><circle cx="170" cy="48" r="1"/><circle cx="238" cy="190" r=".7"/><circle cx="300" cy="36" r=".9"/><circle cx="352" cy="230" r=".8"/><circle cx="22" cy="270" r=".8"/><circle cx="205" cy="300" r=".6"/></g>
+<path d="M0 620L60 560 105 596 170 520 232 590 290 545 400 625V800H0Z" fill="#2b2c52"/>
+<path d="M0 680L80 612 140 655 215 600 300 668 400 610V800H0Z" fill="#141d3d"/>
+<path d="M0 740L12 700 22 738 34 690 46 742 60 708 74 748 110 756 180 750 260 758 318 748 330 706 344 744 358 688 372 742 386 700 400 740V800H0Z" fill="#070d1f"/>
+</svg>
+<main id="app"></main>
+<nav id="nav" class="glass" aria-label="Seccions"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body></html>
